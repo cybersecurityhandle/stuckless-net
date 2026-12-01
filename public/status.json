@@ -1,36 +1,36 @@
 {
  "refresh-backtest": {
-  "ranAt": "2026-11-30T22:39:49.231Z",
+  "ranAt": "2026-12-01T22:45:22.075Z",
   "ok": true,
   "summary": "85 managers backtested",
-  "seconds": 19
+  "seconds": 16
  },
  "refresh-13f": {
-  "ranAt": "2026-11-30T22:36:07.488Z",
+  "ranAt": "2026-12-01T22:37:49.859Z",
   "ok": true,
   "summary": "85 managers",
-  "seconds": 130
+  "seconds": 124
  },
  "refresh-fivefactor": {
-  "ranAt": "2026-11-30T22:40:25.842Z",
+  "ranAt": "2026-12-01T22:46:11.710Z",
   "ok": true,
   "summary": "7 managers decomposed",
-  "seconds": 23
+  "seconds": 36
  },
  "refresh-insiders": {
-  "ranAt": "2026-11-30T22:39:29.987Z",
+  "ranAt": "2026-12-01T22:45:05.689Z",
   "ok": true,
-  "summary": "1256 insider buys, 7 superinvestor trades, 69 stakes",
-  "seconds": 201
+  "summary": "1332 insider buys, 8 superinvestor trades, 69 stakes",
+  "seconds": 434
  },
  "refresh-isolation": {
-  "ranAt": "2026-11-30T22:40:02.042Z",
+  "ranAt": "2026-12-01T22:45:35.522Z",
   "ok": true,
   "summary": "84 managers, 861 manager-years, r=-0.061",
-  "seconds": 12
+  "seconds": 13
  },
  "refresh-tss": {
-  "ranAt": "2026-11-30T22:40:35.622Z",
+  "ranAt": "2026-12-01T22:46:21.630Z",
   "ok": true,
   "summary": "158 TSS acquisitions",
   "seconds": 9
@@ -42,9 +42,9 @@
   "seconds": 168
  },
  "refresh-wagn": {
-  "ranAt": "2026-11-30T22:36:08.206Z",
+  "ranAt": "2026-12-01T22:37:50.662Z",
   "ok": true,
-  "summary": "WAGN 2026-11-30: 20 stocks, 5 changed since the 2026-09-30 N-PORT",
+  "summary": "WAGN 2026-12-01: 19 stocks, 6 changed since the 2026-09-30 N-PORT",
   "seconds": 0
  }
 }
