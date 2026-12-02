@@ -108,6 +108,11 @@ const TOKIO_MARINE_FY25: Source = {
   source: "https://www.tokiomarinehd.com/en/ir/event/presentation/2025/f5hrqd0000005mbv-att/4Q_FY2025_Summary_Report_e.pdf",
   sourceLabel: "FY2025 results (Tokio Marine)",
 };
+const CSI_MDA_Q3_2026: Source = {
+  asOf: "2026-09-30",
+  source: "https://www.csisoftware.com/wp-content/uploads/2026/11/CSI-MDA-Q3-2026-Final.pdf",
+  sourceLabel: "Constellation Q3 2026 MD&A",
+};
 const BSP_BERKSHIRE: Source = {
   asOf: "2026-10-14",
   source: "https://www.sec.gov/Archives/edgar/data/2004711/000200471126000018/bsp_ex99-1.htm",
@@ -266,6 +271,24 @@ export const MAJOR_HOLDERS: Record<string, MajorHolder[]> = {
       pct: 0.04,
       note: "$600M at the July 2026 IPO plus $330M on Oct 14, 2026. The October purchase falls in Q4, so it won't appear in a 13F until Feb 2027.",
       ...BSP_BERKSHIRE,
+    },
+  ],
+  // US-listed, but Constellation is an operating company rather than an
+  // institutional manager and files no 13F, so this stake only ever shows up
+  // in its own filings. It is a Section 16 insider of Sabre now, so a new
+  // Form 4 under CIK 1113678 would be the first sign of a change.
+  SABR: [
+    {
+      holder: "Constellation Canadian Holdings Inc.",
+      group: "Constellation Software",
+      short: "Constellation",
+      featured: true,
+      pct: 0.127,
+      ...CSI_MDA_Q3_2026,
+      note:
+        "50,157,523 shares (12.7% of the 395.2M outstanding) for an $86.2M cost basis, per Constellation's Mar 5, 2026 " +
+        "Schedule 13D; one of its two \"PEMS\" minority stakes, carried at $106M at Sep 30, 2026. Sabre put Constellation's " +
+        "nominee Damian McKay on its board and let its new rights plan expire; Constellation agreed to stay under 15%.",
     },
   ],
 };

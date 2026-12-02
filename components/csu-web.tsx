@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { HoldingsWeb, Legend, usePhone, type BranchStyle, type TreeNode } from "@/components/holdings-web";
 import { fmtPct } from "@/components/superinvestors";
-import { ACQUISITION_SPEND, GROUPS, LISTED, NAMED_DEALS, RESULTS, SOURCES, type Ownership, type PortfolioJson } from "@/lib/csu";
+import { ACQUISITION_SPEND, GROUPS, LISTED, NAMED_DEALS, PEMS, PEMS_AS_OF, RESULTS, SOURCES, type Ownership, type PortfolioJson } from "@/lib/csu";
 import type { TssJson } from "@/lib/topicus";
 
 // Everything Constellation Software owns. The web starts at the operating
@@ -12,13 +12,16 @@ import type { TssJson } from "@/lib/topicus";
 // in a zoomable frame (wheel zoom, drag to pan) since ~860 leaves can't be
 // read at page width. The directory below lists every name the groups publish. Colors show
 // how Constellation owns each group; same validated 600-step hues as /berkshire.
+// Its PEMS minority stakes (Sabre, Asseco) hang off the root in violet: they
+// are investments, not groups, so they own nothing on this page.
 
-const BRANCHES: (BranchStyle & { id: Ownership })[] = [
+const BRANCHES: (BranchStyle & { id: Ownership | "pems" })[] = [
   { id: "wholly", label: "Wholly owned groups", color: "var(--color-emerald-600)" },
   { id: "topicus", label: `Topicus (${fmtPct(LISTED.topicus.equity)} owned)`, color: "var(--color-sky-600)" },
   { id: "lumine", label: `Lumine (${fmtPct(LISTED.lumine.equity)} owned)`, color: "var(--color-amber-600)" },
+  { id: "pems", label: "Minority stakes (PEMS)", color: "var(--color-violet-600)" },
 ];
-const COLOR = Object.fromEntries(BRANCHES.map((b) => [b.id, b.color])) as Record<Ownership, string>;
+const COLOR = Object.fromEntries(BRANCHES.map((b) => [b.id, b.color])) as Record<Ownership | "pems", string>;
 
 // Opened groups sit out toward the rim so company links run short
 const OPEN_RINGS = [0, 0.4, 0.74, 0.86];
@@ -189,8 +192,23 @@ function buildTree(counts: Record<string, number>, total: number, open: Set<stri
       `${total.toLocaleString()} companies named by its groups`,
     ],
     // Groups straight off the root, colored by ownership, big and small
-    // alternating so the small groups' labels don't crowd each other
-    children: alternateBySize(GROUPS, counts).map(node),
+    // alternating so the small groups' labels don't crowd each other, then
+    // the minority stakes, which aren't groups and own nothing here
+    children: [
+      ...alternateBySize(GROUPS, counts).map(node),
+      ...PEMS.map((s) => ({
+        id: `pems:${s.ticker}`,
+        label: `${s.company} · ${fmtPct(s.pct)}`,
+        branch: "pems",
+        detail: [
+          s.about,
+          `${fmtPct(s.pct, 2)} of the shares, held through ${s.held}`,
+          `Cost ${usd(s.cost)}, market ${usd(s.market)} at ${PEMS_AS_OF}`,
+        ],
+        href: s.page ?? `/finance?ticker=${encodeURIComponent(s.ticker)}`,
+        hint: s.page ? `Click for everything ${s.company} owns` : `Click for the ${s.ticker} five-factor analysis`,
+      })),
+    ],
   };
 }
 
@@ -207,7 +225,7 @@ export function CsuWeb() {
   const phone = usePhone(); // phones always get the zoomable frame: even 9 groups are too small to read at that width
   const tree = useMemo(() => buildTree(counts, rows.length, open, rows), [counts, rows, open]);
   // Leaf ring big enough for ~14 units per leaf once companies are shown
-  const leaves = GROUPS.reduce((s, g) => s + (open.has(g.id) ? (counts[g.id] ?? 0) : 1), 0);
+  const leaves = GROUPS.reduce((s, g) => s + (open.has(g.id) ? (counts[g.id] ?? 0) : 1), 0) + PEMS.length;
   // On a phone the nine-group web uses a small ring and big type, so its
   // labels fit the frame and read at ~9px
   const rLeaf = open.size ? Math.max(360, Math.round(((leaves + 2.5 * GROUPS.length) * 14) / (2 * Math.PI))) : phone ? 120 : 260;
@@ -242,6 +260,7 @@ export function CsuWeb() {
             </div>
           )}
           <Directory rows={rows} counts={counts} portfolio={data.portfolio} />
+          <Stakes />
           <div className="mt-10 grid gap-10 lg:grid-cols-2">
             <Spend />
             <Deals />
@@ -410,6 +429,72 @@ function Directory({ rows, counts, portfolio }: { rows: Row[]; counts: Record<st
       {portfolio.failed.length > 0 && (
         <p className="mt-2 text-xs text-yellow-500/80">Last refresh couldn&apos;t read: {portfolio.failed.join(", ")} (showing the previous list).</p>
       )}
+    </section>
+  );
+}
+
+// The PEMS table from Constellation's MD&A: minority stakes it holds and
+// engages with instead of buying the company outright
+function Stakes() {
+  return (
+    <section className="mt-10 min-w-0">
+      <h2 className="text-lg font-semibold">Minority stakes (PEMS)</h2>
+      <p className="mt-1 text-xs text-muted-foreground">
+        Constellation calls these Permanent Engaged Minority Shareholder investments: long-term minority positions in listed
+        software companies, instead of buying the whole business. Cost basis and market value at {PEMS_AS_OF} from the{" "}
+        <a href={SOURCES.mda.url} target="_blank" rel="noopener noreferrer" className="hover:text-foreground hover:underline">
+          {SOURCES.mda.label}
+        </a>
+        , which rounds the percentages; the ones here come from the filing linked in each row.
+      </p>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full min-w-[620px] text-sm">
+          <thead>
+            <tr className="text-left text-xs text-muted-foreground">
+              <th className="py-1.5 pr-3 font-medium">Stake</th>
+              <th className="py-1.5 pr-3 text-right font-medium">Since</th>
+              <th className="py-1.5 pr-3 text-right font-medium">Shares</th>
+              <th className="py-1.5 pr-3 text-right font-medium">% held</th>
+              <th className="py-1.5 pr-3 text-right font-medium">Cost</th>
+              <th className="py-1.5 pr-3 text-right font-medium">Market</th>
+              <th className="py-1.5 text-right font-medium">Unrealized</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PEMS.map((s) => (
+              <tr key={s.ticker} className="border-b border-border/30 align-top">
+                <td className="py-1.5 pr-3">
+                  <Link href={`/finance?ticker=${encodeURIComponent(s.ticker)}`} className="font-medium text-emerald-400 hover:underline">
+                    {s.ticker}
+                  </Link>{" "}
+                  {s.page ? (
+                    <Link href={s.page} className="hover:underline">
+                      {s.company}
+                    </Link>
+                  ) : (
+                    s.company
+                  )}
+                  <p className="mt-0.5 max-w-xl text-[11px] text-muted-foreground">
+                    {s.about} · held through {s.held}. {s.note}{" "}
+                    <a href={s.source} target="_blank" rel="noopener noreferrer" className="hover:text-foreground hover:underline">
+                      {s.sourceLabel} ↗
+                    </a>
+                  </p>
+                </td>
+                <td className="py-1.5 pr-3 text-right tabular-nums text-muted-foreground">{s.since}</td>
+                <td className="py-1.5 pr-3 text-right tabular-nums text-muted-foreground">{s.shares.toFixed(1)}M</td>
+                <td className="py-1.5 pr-3 text-right font-medium tabular-nums">{fmtPct(s.pct, 2)}</td>
+                <td className="py-1.5 pr-3 text-right tabular-nums text-muted-foreground">{usd(s.cost)}</td>
+                <td className="py-1.5 pr-3 text-right tabular-nums text-muted-foreground">{usd(s.market)}</td>
+                <td className={`py-1.5 text-right tabular-nums ${s.gain >= 0 ? "text-emerald-400" : "text-red-400"}`}>
+                  {s.gain >= 0 ? "+" : "-"}
+                  {usd(Math.abs(s.gain))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
   );
 }

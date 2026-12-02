@@ -57,6 +57,73 @@ export const LISTED = {
   lumine: { ticker: "LMN.V", equity: 0.614, votes: 0.501 },
 };
 
+// "Permanent Engaged Minority Shareholder" (PEMS) investments: minority
+// stakes Constellation buys and engages with instead of acquiring the whole
+// company. Cost basis, market value and share counts are the Q3 2026 MD&A's
+// PEMS table at 2026-09-30, US$ millions; percentages come from the filing
+// that states them, since that table rounds to whole percent. Refresh with
+// each MD&A, and after any new 13D/13G or Form 4.
+const SABR_13D = "https://www.sec.gov/Archives/edgar/data/1113678/000092189526000627/primary_doc.xml";
+
+export interface Pems {
+  ticker: string;
+  company: string;
+  about: string;
+  since: number; // year first purchased
+  shares: number; // millions
+  pct: number;
+  cost: number; // US$M cost basis
+  market: number; // US$M market value
+  gain: number; // US$M unrealized gain, as the table states it (its own rounding)
+  held: string; // which Constellation entity holds it
+  page?: string; // a page on this site with more
+  note: string;
+  source: string;
+  sourceLabel: string;
+}
+
+export const PEMS_AS_OF = "2026-09-30";
+
+export const PEMS: Pems[] = [
+  {
+    ticker: "SABR",
+    company: "Sabre",
+    about: "travel distribution and airline software, US-listed",
+    since: 2025,
+    shares: 50.2,
+    pct: 0.127,
+    cost: 86,
+    market: 106,
+    gain: 21,
+    held: "Constellation Canadian Holdings",
+    note:
+      "50,157,523 shares, bought in the open market and by settling physically-settled swaps for an $86.2M cost basis " +
+      "(~$1.72 a share). Under a strategic governance agreement of Mar 5, 2026 Sabre put Constellation's nominee Damian " +
+      "McKay on its board and let its new rights plan expire, and Constellation agreed to stay under 15% and vote with " +
+      "the board for the agreed period.",
+    source: SABR_13D,
+    sourceLabel: "Schedule 13D (SEC)",
+  },
+  {
+    ticker: "ACP.WA",
+    company: "Asseco Poland",
+    about: "enterprise and banking software, Warsaw-listed",
+    since: 2025,
+    shares: 19.2,
+    pct: 0.2314,
+    cost: 436,
+    market: 1_093,
+    gain: 657,
+    held: "TSS Europe (Topicus)",
+    page: "/asseco",
+    note:
+      "9.99% bought in Jan 2025, raised to 23.14% in Sep 2025 by buying treasury shares at PLN 85. Equity-accounted, so " +
+      "the balance sheet carries it below the market value above.",
+    source: "https://www.parkiet.com/komunikaty-espi/art45009611-asseco-poland-sa-nadzwyczajne-walne-zgromadzenie-asseco-poland-s-a-znaczacy-akcjonariusze",
+    sourceLabel: "Report 25/2026 (EGM 5%+ holders)",
+  },
+];
+
 // Nine months to 2026-09-30, US$ millions (MD&A)
 export const RESULTS = {
   period: "9 months to Sep 30, 2026",

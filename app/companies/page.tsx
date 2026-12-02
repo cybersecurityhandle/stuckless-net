@@ -14,7 +14,7 @@ const GROUPS: { title: string; pages: { href: string; name: string; about: strin
   {
     title: "Constellation Software family",
     pages: [
-      { href: "/csu", name: "Constellation Software", about: "Every company in its nine operating groups, plus yearly acquisition spend" },
+      { href: "/csu", name: "Constellation Software", about: "Every company in its nine operating groups, its PEMS minority stakes, and yearly acquisition spend" },
       { href: "/topicus", name: "Topicus", about: "The Dutch Topicus business, every TSS deal since 2016, and its listed stakes" },
       { href: "/lumine", name: "Lumine Group", about: "36 communications and media software companies, with the year each was bought" },
       { href: "/sygnity", name: "Sygnity", about: "Topicus's Polish subsidiary and the software companies it has bought since 2024" },
