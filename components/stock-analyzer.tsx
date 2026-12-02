@@ -157,6 +157,17 @@ function fmtCurrency(n: number, currency: string) {
   });
 }
 
+/** Per-share money, which needs its cents: fmtCurrency rounds to whole units
+    and would print a $9.01 EPS as "$9". */
+function fmtPerShare(n: number, currency: string) {
+  return n.toLocaleString("en-US", {
+    style: "currency",
+    currency,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+}
+
 function fmtBig(n: number, currency: string) {
   const abs = Math.abs(n);
   if (abs >= 1e12) return `${currency === "USD" ? "$" : currency}${(n / 1e12).toFixed(1)}T`;
@@ -198,6 +209,212 @@ function getYearView(y: YearData, cal: boolean) {
   const pe = cal ? y.calendarPeMultiple : y.peMultiple;
   const dy = cal ? y.calendarDividendYield : y.dividendYield;
   return { price, pe, dy };
+}
+
+/** The same window with the share count frozen at the start year, which is
+    what earnings growth looks like with no buybacks (or no dilution) in it.
+    Per-share figures are rebased on that count; the counterfactual price holds
+    the end year's actual multiple. It does NOT credit the company for the cash
+    the buybacks spent, so treat the price line as a floor, not a forecast. */
+function ConstantSharesCard({
+  start,
+  end,
+  cal,
+  currency,
+  isUpC,
+}: {
+  start: YearData;
+  end: YearData;
+  cal: boolean;
+  currency: string;
+  isUpC: boolean;
+}) {
+  const n = end.year - start.year;
+  const startShares = start.sharesOutstanding;
+  if (n <= 0 || startShares <= 0 || start.netIncome <= 0 || end.netIncome <= 0) return null;
+
+  const shareChange = end.sharesOutstanding / startShares - 1;
+  if (Math.abs(shareChange) < 0.005) return null; // count barely moved: nothing to strip out
+
+  const buybacks = shareChange < 0;
+  const sv = getYearView(start, cal);
+  const ev = getYearView(end, cal);
+
+  // Per-share figures at the start year's count
+  const startEps = start.netIncome / startShares;
+  const epsHeld = end.netIncome / startShares;
+  const epsActual = end.netIncome / end.sharesOutstanding;
+  const annHeld = annualize(epsHeld / startEps - 1, n); // = net income growth
+  const annActual = annualize(epsActual / startEps - 1, n);
+  const perShareFromCount = epsActual - epsHeld; // dollars of end-year EPS from the share count
+
+  // Counterfactual price: the end year's actual multiple on the held EPS
+  const priceHeld = ev.pe > 0 ? ev.pe * epsHeld : null;
+  const avgDivYield = (sv.dy + ev.dy) / 2;
+  const annTotalHeld =
+    priceHeld != null && sv.price > 0
+      ? annualize(priceHeld / sv.price - 1, n) + avgDivYield
+      : null;
+  const annTotalActual =
+    sv.price > 0 ? annualize(ev.price / sv.price - 1, n) + avgDivYield : null;
+
+  const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-sm">
+          Earnings without {buybacks ? "buybacks" : "share issuance"}
+        </CardTitle>
+        <p className="text-xs text-muted-foreground">
+          The same {n} years with the share count frozen at{" "}
+          {fmtBig(startShares, "")} ({cal ? start.year : start.endDate}), so only the business
+          moves the per-share numbers.
+        </p>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="rounded-md border border-border bg-muted/20 p-3">
+            <p className="text-[10px] uppercase tracking-wide text-muted-foreground/70">
+              As reported
+            </p>
+            <p className="mt-1 text-lg font-medium">{fmtPerShare(epsActual, currency)}</p>
+            <p className="text-[11px] text-muted-foreground">
+              EPS in {end.year} on {fmtBig(end.sharesOutstanding, "")} shares
+            </p>
+            <p className="mt-2 text-sm">
+              <span className="text-muted-foreground">EPS growth </span>
+              <span className="font-medium">{pct(annActual)}</span>
+              <span className="text-muted-foreground">/yr</span>
+            </p>
+            {annTotalActual != null && (
+              <p className="text-[11px] text-muted-foreground">
+                total return {pct(annTotalActual)}/yr at {fmtNum(ev.pe, 1)}x
+              </p>
+            )}
+          </div>
+          <div className="rounded-md border border-border bg-muted/20 p-3">
+            <p className="text-[10px] uppercase tracking-wide text-muted-foreground/70">
+              At {start.year} share count
+            </p>
+            <p className="mt-1 text-lg font-medium">{fmtPerShare(epsHeld, currency)}</p>
+            <p className="text-[11px] text-muted-foreground">
+              same {fmtBig(end.netIncome, currency)} of earnings,{" "}
+              {buybacks ? "spread over the old, larger count" : "on the old, smaller count"}
+            </p>
+            <p className="mt-2 text-sm">
+              <span className="text-muted-foreground">EPS growth </span>
+              <span className="font-medium">{pct(annHeld)}</span>
+              <span className="text-muted-foreground">/yr</span>
+            </p>
+            {annTotalHeld != null && (
+              <p className="text-[11px] text-muted-foreground">
+                total return {pct(annTotalHeld)}/yr at the same {fmtNum(ev.pe, 1)}x
+              </p>
+            )}
+          </div>
+        </div>
+
+        <p className="text-xs text-muted-foreground">
+          {buybacks ? (
+            <>
+              Retiring{" "}
+              <span className="text-foreground">{pct(-shareChange)}</span> of the shares put{" "}
+              <span className="text-emerald-500">{fmtPerShare(perShareFromCount, currency)}</span>{" "}
+              of {end.year}&apos;s{" "}
+              <span className="text-foreground">{fmtPerShare(epsActual, currency)}</span> EPS,
+              which is necessarily that same fraction of it. The business itself compounded
+              earnings at{" "}
+              <span className="text-foreground">{pct(annHeld)}</span>/yr.
+              {priceHeld != null && (
+                <>
+                  {" "}At the same {fmtNum(ev.pe, 1)}x multiple the shares would be{" "}
+                  <span className="text-foreground">{fmtCurrency(priceHeld, currency)}</span> rather
+                  than <span className="text-foreground">{fmtCurrency(ev.price, currency)}</span>.
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              Issuing{" "}
+              <span className="text-foreground">{pct(shareChange)}</span> more shares took{" "}
+              <span className="text-red-400">{fmtPerShare(-perShareFromCount, currency)}</span> off{" "}
+              {end.year}&apos;s EPS, which would have been{" "}
+              <span className="text-foreground">{fmtPerShare(epsHeld, currency)}</span> on the old
+              count. Earnings themselves compounded at{" "}
+              <span className="text-foreground">{pct(annHeld)}</span>/yr.
+              {isUpC && " In an Up-C, some of that count is partnership units swapped for shares, not dilution (see note above)."}
+            </>
+          )}
+        </p>
+
+        <p className="text-[10px] text-muted-foreground/70">
+          A counterfactual, not a valuation.{" "}
+          {buybacks
+            ? "It leaves out the cash the buybacks spent, so the frozen-count company would still hold it, or whatever it bought instead."
+            : "Where the shares paid for the assets that earn the money, as at a REIT or a serial acquirer funding deals with equity, the earnings and the count grew together. That makes this no alternative history, only a measure of how much of the growth the per-share figures kept."}{" "}
+          The multiple is held at the end year&apos;s actual{" "}
+          {fmtNum(ev.pe, 1)}x, dividends per share at what was paid, and the count at the start
+          year&apos;s, which also ignores shares issued for compensation. Growth here divides
+          earnings by the share count rather than reusing the table&apos;s rounded EPS, so it can
+          differ from it by a tenth of a point.
+        </p>
+      </CardContent>
+    </Card>
+  );
+}
+
+/** One year of the five-factor table. `prev` adds a year-over-year share
+    change, which is what the expanded view is for: watching the count shrink
+    (or grow) between the endpoints instead of only at them. */
+function YearRow({
+  y,
+  cal,
+  currency,
+  prev,
+  tag,
+  muted,
+}: {
+  y: YearData;
+  cal: boolean;
+  currency: string;
+  prev?: YearData;
+  tag?: string;
+  muted?: boolean;
+}) {
+  const v = getYearView(y, cal);
+  const shareChg = prev && prev.sharesOutstanding > 0 ? y.sharesOutstanding / prev.sharesOutstanding - 1 : null;
+  return (
+    <tr className={`border-b border-border/50 ${muted ? "text-muted-foreground" : ""}`}>
+      <td className="py-2 pr-3 text-muted-foreground whitespace-nowrap">
+        {cal ? `12/31/${y.year}` : y.endDate}
+        {tag && <span className="ml-1.5 text-[10px] uppercase tracking-wide text-muted-foreground/60">{tag}</span>}
+      </td>
+      <td className="py-2 pr-3">{fmtNum(y.eps)}</td>
+      <td className="py-2 pr-3">{fmtBig(y.netIncome, currency)}</td>
+      <td className="py-2 pr-3">{fmtNum(y.dividendsPerShare)}</td>
+      <td className="py-2 pr-3">{fmtNum(y.salesPerShare)}</td>
+      <td className="py-2 pr-3 font-medium">{fmtBig(y.revenue, currency)}</td>
+      <td className="py-2 pr-3 font-medium whitespace-nowrap">
+        {fmtBig(y.sharesOutstanding, "")}
+        {shareChg != null && (
+          <span
+            className={`ml-1.5 text-[10px] ${
+              shareChg < 0 ? "text-emerald-500/80" : shareChg > 0 ? "text-red-400/80" : "text-muted-foreground/60"
+            }`}
+          >
+            {shareChg >= 0 ? "+" : ""}
+            {(shareChg * 100).toFixed(1)}%
+          </span>
+        )}
+      </td>
+      <td className="py-2 pr-3 font-medium">{fmtPct(y.netMargin)}</td>
+      <td className="py-2 pr-3 font-medium">{fmtNum(v.pe, 1)}x</td>
+      <td className="py-2 pr-3 font-medium">{fmtPct(v.dy)}</td>
+      <td className="py-2 pr-3">{fmtCurrency(v.price, currency)}</td>
+      <td className="py-2"></td>
+    </tr>
+  );
 }
 
 function calcFiveFactors(start: YearData, end: YearData, cal = false): FiveFactorResult {
@@ -269,6 +486,7 @@ export function StockAnalyzer({
   const [endIdx, setEndIdx] = useState(0);
   const [calendarYear, setCalendarYear] = useState(false);
   const [diluted, setDiluted] = useState(false);
+  const [showAllYears, setShowAllYears] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -296,6 +514,11 @@ export function StockAnalyzer({
 
   // Whether calendar year data is actually available
   const calendarAvailable = (stockData?.calendarYears?.length ?? 0) >= 2;
+
+  // Take a row's price/P/E/yield from the calendar* fields only when calendar
+  // mode is on and there is no separate calendar series. When there is, the
+  // active rows already hold calendar values in their normal fields.
+  const calView = calendarYear && !stockData?.calendarYears?.length;
 
   // Reset start/end indices when data basis changes
   useEffect(() => {
@@ -787,6 +1010,18 @@ export function StockAnalyzer({
               Five-factor return attribution after Bloomstran&apos;s Semper Augustus letters. Bold
               columns are the five factors.
             </p>
+            {endIdx - startIdx >= 2 && (
+              <button
+                type="button"
+                onClick={() => setShowAllYears((v) => !v)}
+                aria-expanded={showAllYears}
+                className="mt-2 w-fit rounded-md border border-border bg-card px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {showAllYears
+                  ? "Hide the years in between"
+                  : `Show every year (${endIdx - startIdx + 1}) with share counts`}
+              </button>
+            )}
           </CardHeader>
           <CardContent className="overflow-x-auto">
             <table className="w-full min-w-[800px] text-xs">
@@ -807,44 +1042,28 @@ export function StockAnalyzer({
                 </tr>
               </thead>
               <tbody>
-                {/* Start row */}
-                {(() => { const y = activeYears[startIdx]; const v = getYearView(y, calendarYear && !stockData.calendarYears?.length); return (
-                <tr className="border-b border-border/50">
-                  <td className="py-2 pr-3 text-muted-foreground">
-                    {calendarYear ? `12/31/${y.year}` : y.endDate}
-                  </td>
-                  <td className="py-2 pr-3">{fmtNum(y.eps)}</td>
-                  <td className="py-2 pr-3">{fmtBig(y.netIncome, currency)}</td>
-                  <td className="py-2 pr-3">{fmtNum(y.dividendsPerShare)}</td>
-                  <td className="py-2 pr-3">{fmtNum(y.salesPerShare)}</td>
-                  <td className="py-2 pr-3 font-medium">{fmtBig(y.revenue, currency)}</td>
-                  <td className="py-2 pr-3 font-medium">{fmtBig(y.sharesOutstanding, "")}</td>
-                  <td className="py-2 pr-3 font-medium">{fmtPct(y.netMargin)}</td>
-                  <td className="py-2 pr-3 font-medium">{fmtNum(v.pe, 1)}x</td>
-                  <td className="py-2 pr-3 font-medium">{fmtPct(v.dy)}</td>
-                  <td className="py-2 pr-3">{fmtCurrency(v.price, currency)}</td>
-                  <td className="py-2"></td>
-                </tr>
-                ); })()}
-                {/* End row */}
-                {(() => { const y = activeYears[endIdx]; const v = getYearView(y, calendarYear && !stockData.calendarYears?.length); return (
-                <tr className="border-b border-border/50">
-                  <td className="py-2 pr-3 text-muted-foreground">
-                    {calendarYear ? `12/31/${y.year}` : y.endDate}
-                  </td>
-                  <td className="py-2 pr-3">{fmtNum(y.eps)}</td>
-                  <td className="py-2 pr-3">{fmtBig(y.netIncome, currency)}</td>
-                  <td className="py-2 pr-3">{fmtNum(y.dividendsPerShare)}</td>
-                  <td className="py-2 pr-3">{fmtNum(y.salesPerShare)}</td>
-                  <td className="py-2 pr-3 font-medium">{fmtBig(y.revenue, currency)}</td>
-                  <td className="py-2 pr-3 font-medium">{fmtBig(y.sharesOutstanding, "")}</td>
-                  <td className="py-2 pr-3 font-medium">{fmtPct(y.netMargin)}</td>
-                  <td className="py-2 pr-3 font-medium">{fmtNum(v.pe, 1)}x</td>
-                  <td className="py-2 pr-3 font-medium">{fmtPct(v.dy)}</td>
-                  <td className="py-2 pr-3">{fmtCurrency(v.price, currency)}</td>
-                  <td className="py-2"></td>
-                </tr>
-                ); })()}
+                {/* Endpoints, or every year in the window when expanded */}
+                {showAllYears
+                  ? activeYears.slice(startIdx, endIdx + 1).map((y, i, arr) => (
+                      <YearRow
+                        key={y.year}
+                        y={y}
+                        cal={calView}
+                        currency={currency}
+                        prev={i > 0 ? arr[i - 1] : undefined}
+                        tag={i === 0 ? "start" : i === arr.length - 1 ? "end" : undefined}
+                        muted={i > 0 && i < arr.length - 1}
+                      />
+                    ))
+                  : [startIdx, endIdx].map((idx, i) => (
+                      <YearRow
+                        key={activeYears[idx].year}
+                        y={activeYears[idx]}
+                        cal={calView}
+                        currency={currency}
+                        tag={i === 0 ? "start" : "end"}
+                      />
+                    ))}
                 {/* Growth % row */}
                 <tr className="border-b border-border/50 bg-muted/30">
                   <td className="py-2 pr-3 font-medium text-muted-foreground">Growth %</td>
@@ -907,6 +1126,16 @@ export function StockAnalyzer({
             })()}
           </CardContent>
         </Card>
+      )}
+
+      {stockData && analysis && (
+        <ConstantSharesCard
+          start={activeYears[startIdx]}
+          end={activeYears[endIdx]}
+          cal={calView}
+          currency={currency}
+          isUpC={!!stockData.upC}
+        />
       )}
 
       {stockData && activeYears.length >= 3 && liveReady && (
