@@ -118,7 +118,9 @@ export const PEMS: Pems[] = [
     page: "/asseco",
     note:
       "9.99% bought in Jan 2025, raised to 23.14% in Sep 2025 by buying treasury shares at PLN 85. Equity-accounted, so " +
-      "the balance sheet carries it below the market value above.",
+      "the balance sheet carries it below the market value above. Constellation reports the whole stake because it " +
+      "consolidates Topicus, but owns 31.3% of it, so about $342M of that market value is attributable to " +
+      "Constellation's own shareholders.",
     source: "https://www.parkiet.com/komunikaty-espi/art45009611-asseco-poland-sa-nadzwyczajne-walne-zgromadzenie-asseco-poland-s-a-znaczacy-akcjonariusze",
     sourceLabel: "Report 25/2026 (EGM 5%+ holders)",
   },
