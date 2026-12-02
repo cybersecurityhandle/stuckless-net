@@ -23,6 +23,16 @@ import {
   ReferenceLine,
 } from "recharts";
 
+/* Starting points for a first visit — the analyzer has no default ticker,
+   so without these the page below the search box is blank. */
+const EXAMPLES: { sym: string; note: string }[] = [
+  { sym: "BRK-A", note: "operating + look-through" },
+  { sym: "KO", note: "multiple did the work" },
+  { sym: "AAPL", note: "margin + buybacks" },
+  { sym: "MSFT", note: "all five positive" },
+  { sym: "CSU.TO", note: "serial acquirer" },
+];
+
 // Companies with a page of everything they own
 const HOLDINGS_PAGES: Record<string, { href: string; label: string }> = {
   "CSU.TO": { href: "/csu", label: "Everything Constellation owns" },
@@ -637,6 +647,35 @@ export function StockAnalyzer({
         </CardContent>
       </Card>
 
+      {!stockData && !loading && !error && (
+        <Card>
+          <CardContent className="space-y-4 pt-6 text-sm">
+            <p className="text-muted-foreground">
+              Search any ticker above to break its return into the five factors, or start here:
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {EXAMPLES.map((ex) => (
+                <button
+                  key={ex.sym}
+                  type="button"
+                  onClick={() => selectTicker(ex.sym)}
+                  className="rounded-md border border-border bg-card px-3 py-1.5 text-xs transition-colors hover:border-emerald-500/50 hover:text-emerald-400"
+                >
+                  <span className="font-semibold">{ex.sym}</span>
+                  <span className="ml-1.5 text-muted-foreground">{ex.note}</span>
+                </button>
+              ))}
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Fundamentals come from SEC EDGAR company facts, prices from Yahoo Finance, and the
+              decomposition is an identity rather than a fit: price equals sales per share times
+              net margin times the P/E, so the four price factors multiply back to the actual
+              price change exactly. Dividends are added on top as a yield.
+            </p>
+          </CardContent>
+        </Card>
+      )}
+
       {stockData && HOLDINGS_PAGES[stockData.ticker.toUpperCase()] && (
         <p className="text-sm">
           <Link href={HOLDINGS_PAGES[stockData.ticker.toUpperCase()].href} className="text-emerald-400 hover:underline">
@@ -745,7 +784,8 @@ export function StockAnalyzer({
               {calendarYear ? " (Calendar Year)" : " (Fiscal Year)"}
             </CardTitle>
             <p className="text-xs text-muted-foreground">
-              Semper Augustus five-factor return attribution. Bold columns are the five factors.
+              Five-factor return attribution after Bloomstran&apos;s Semper Augustus letters. Bold
+              columns are the five factors.
             </p>
           </CardHeader>
           <CardContent className="overflow-x-auto">
@@ -837,6 +877,14 @@ export function StockAnalyzer({
                 </tr>
               </tbody>
             </table>
+            <p className="mt-3 text-[10px] text-muted-foreground/70">
+              Yield column: the Growth&nbsp;% row is the change in the dividend yield between the
+              two years; the Annual Avg row is the average of those two years&apos; yields, and that
+              average is the DY term in the formula below. For a long window whose yield rose or
+              fell sharply in between, a two-point average understates what was actually paid.
+              Total Return in the Growth&nbsp;% row adds those dividends without assuming they were
+              reinvested.
+            </p>
             {analysis.annEps != null && analysis.annNetIncome != null && (() => {
               // EPS growth ≈ net income growth − share-count growth; the gap
               // is what buybacks added (or dilution took away) per year
@@ -946,7 +994,15 @@ export function StockAnalyzer({
             <CardHeader>
               <CardTitle className="text-sm">Five-Factor Formula</CardTitle>
               <p className="text-xs text-muted-foreground">
-                Semper Augustus return decomposition
+                Return decomposition after Christopher Bloomstran,{" "}
+                <a
+                  href="https://www.semperaugustus.com/clientletter"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emerald-400 hover:underline"
+                >
+                  Semper Augustus client letters
+                </a>
               </p>
             </CardHeader>
             <CardContent className="space-y-4 text-xs">

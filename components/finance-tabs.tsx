@@ -95,9 +95,17 @@ export function FinanceTabs() {
           <div className="mb-8">
             <h1 className="text-3xl font-bold tracking-tight">Five-Factor Stock Analysis</h1>
             <p className="mt-2 text-muted-foreground">
-              Decompose stock returns into five fundamental drivers using Semper Augustus&apos;s
-              methodology &mdash; dollar sales growth, share count, margin, P/E multiple, and
-              dividend yield.
+              Decompose stock returns into five fundamental drivers, after the method Christopher
+              Bloomstran uses in the{" "}
+              <a
+                href="https://www.semperaugustus.com/clientletter"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-400 hover:underline"
+              >
+                Semper Augustus client letters
+              </a>{" "}
+              &mdash; dollar sales growth, share count, margin, P/E multiple, and dividend yield.
             </p>
           </div>
           <StockAnalyzer externalTicker={analyzerTicker} />
