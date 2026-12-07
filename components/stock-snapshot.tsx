@@ -250,7 +250,9 @@ export function StockSnapshot({ ticker }: { ticker: string }) {
             ) : insiders.loading ? (
               <p className="animate-pulse text-xs text-muted-foreground">Reading Form 4s from EDGAR…</p>
             ) : !insiders.data ? (
-              <p className="text-xs text-muted-foreground">Insider filings unavailable.</p>
+              <p className="text-xs text-muted-foreground">
+                {insiders.notFiler ? <>Not an SEC registrant: no Form 4s.</> : <>EDGAR didn&apos;t answer in time.</>}
+              </p>
             ) : !buys.length ? (
               <p className="text-xs text-muted-foreground">
                 No open-market insider purchases of {fmtValue(MIN_BUY_VALUE)}+ since {insiders.data.from}.

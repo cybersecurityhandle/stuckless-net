@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { filingIndexUrl, MIN_BUY_VALUE, type CompanyInsiderBuy, type CompanyInsidersJson } from "@/lib/insiders";
 import { isForeignListing } from "@/lib/major-holders";
@@ -15,21 +15,30 @@ const ROWS_SHOWN = 15;
 
 // One request per ticker shared by the snapshot card and the section below
 // (the first lookup can take ~20s, so don't run it twice)
-const requests = new Map<string, Promise<CompanyInsidersJson | null>>();
+type InsidersResult = { data: CompanyInsidersJson } | { data: null; notFiler: boolean };
+
+const requests = new Map<string, Promise<InsidersResult>>();
 
 function fetchInsiders(ticker: string) {
   let p = requests.get(ticker);
   if (!p) {
     p = fetch(`/api/stock/insiders?ticker=${encodeURIComponent(ticker)}`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((d: CompanyInsidersJson | null) => {
-        // Incomplete answers aren't cached server-side; let a remount retry
-        if (!d || d.pending) requests.delete(ticker);
-        return d;
+      .then(async (res): Promise<InsidersResult> => {
+        // 404 is the only answer that won't change on a retry: EDGAR has no
+        // CIK for the ticker. A timeout or an SEC hiccup is temporary, and
+        // the server keeps its parsed filings, so asking again is cheap.
+        if (!res.ok) {
+          requests.delete(ticker);
+          return { data: null, notFiler: res.status === 404 };
+        }
+        const d: CompanyInsidersJson = await res.json();
+        // Incomplete answers aren't cached server-side; let a retry finish it
+        if (d.pending) requests.delete(ticker);
+        return { data: d };
       })
       .catch(() => {
         requests.delete(ticker);
-        return null;
+        return { data: null, notFiler: false };
       });
     requests.set(ticker, p);
   }
@@ -42,10 +51,37 @@ export function useCompanyInsiders(ticker: string) {
   const foreign = isForeignListing(ticker);
   const [data, setData] = useState<CompanyInsidersJson | null>(null);
   const [failed, setFailed] = useState(false);
+  const [notFiler, setNotFiler] = useState(false);
+  // Bumped to ask again after a timeout; the first lookup of a big filer can
+  // outlast the request, but it leaves its parsed filings cached behind it
+  const [attempt, setAttempt] = useState(0);
+
   useEffect(() => {
-    if (!foreign) fetchInsiders(ticker).then((d) => (d ? setData(d) : setFailed(true)));
-  }, [ticker, foreign]);
-  return { data, failed, foreign, loading: !foreign && !data && !failed };
+    if (foreign) return;
+    let live = true;
+    fetchInsiders(ticker).then((r) => {
+      if (!live) return;
+      if (r.data) return setData(r.data);
+      setNotFiler(r.notFiler);
+      setFailed(true);
+    });
+    return () => {
+      live = false;
+    };
+  }, [ticker, foreign, attempt]);
+
+  const retry = useCallback(() => {
+    setFailed(false);
+    setAttempt((n) => n + 1);
+  }, []);
+
+  // One automatic second try, only for a temporary failure
+  useEffect(() => {
+    if (!failed || notFiler || attempt > 0) return;
+    const t = setTimeout(retry, 2000);
+    return () => clearTimeout(t);
+  }, [failed, notFiler, attempt, retry]);
+  return { data, failed, notFiler, foreign, retry, loading: !foreign && !data && !failed };
 }
 
 const DAY_MS = 86_400_000;
@@ -80,7 +116,7 @@ const monthYear = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString(undefined, { month: "short", year: "numeric", timeZone: "UTC" });
 
 export function CompanyInsiders({ ticker }: { ticker: string }) {
-  const { data, failed, foreign, loading } = useCompanyInsiders(ticker);
+  const { data, failed, notFiler, foreign, loading, retry } = useCompanyInsiders(ticker);
   const [showSmall, setShowSmall] = useState(false);
   const [showAll, setShowAll] = useState(false);
 
@@ -113,7 +149,21 @@ export function CompanyInsiders({ ticker }: { ticker: string }) {
           Reading {ticker}&apos;s Form 4 filings from SEC EDGAR… the first lookup of a ticker can take ~20 seconds.
         </p>
       )}
-      {failed && <p className="mt-2 text-sm text-muted-foreground">Insider filings unavailable for {ticker} (not an SEC filer, or EDGAR didn&apos;t answer).</p>}
+      {failed && (
+        <p className="mt-2 text-sm text-muted-foreground">
+          {notFiler ? (
+            <>EDGAR has no Form 4 filings for {ticker}: it isn&apos;t an SEC registrant.</>
+          ) : (
+            <>
+              EDGAR didn&apos;t answer in time for {ticker}.{" "}
+              <button type="button" onClick={retry} className="underline underline-offset-2 hover:text-foreground">
+                Try again
+              </button>
+              .
+            </>
+          )}
+        </p>
+      )}
 
       {data && (
         <>
