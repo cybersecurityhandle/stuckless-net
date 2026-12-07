@@ -5,7 +5,7 @@ import lookThroughData from "@/data/lookthrough.json";
 
 export const runtime = "nodejs";
 
-const API_VERSION = "1.24.0"; // 1.24.0 = Nintendo (7974.T) hard-coded 10 years
+const API_VERSION = "1.25.0"; // 1.25.0 = IFRS taxonomy + 20-F/40-F annual reports
 
 // Tickers whose EDGAR filings report share counts for a different share
 // class than the listed ticker. BRK filings carry Class A equivalents;
@@ -241,6 +241,9 @@ function getHardcodedEdgarData(ticker: string) {
   }
   return {
     name: h.name,
+    // Hard-coded series are already in the listing currency and per listed share
+    reportCurrency: "USD",
+    foreignFiler: false,
     yearData: h.yearData,
     calendarYearData: {},
     sharesByYear,
@@ -277,13 +280,32 @@ async function getTickerMap() {
  * Deduplicates by fiscal year end date, keeping the most recently filed value.
  * Earlier concepts in the list take priority when dates overlap.
  */
+// Annual reports: 10-K from domestic filers, 20-F and 40-F from foreign
+// private issuers. The latter tag under the IFRS taxonomy, so both namespaces
+// are read; us-gaap concept names stay ahead of IFRS ones in every list, and a
+// filer that has only one taxonomy is unaffected by the other.
+const ANNUAL_FORMS = new Set(["10-K", "20-F", "40-F"]);
+const XBRL_NAMESPACES = ["us-gaap", "ifrs-full"];
+
+// IFRS filers report in their own currency (On Holding in CHF), so a monetary
+// concept falls back to whatever single currency unit it carries. Returns the
+// unit key to read, or undefined when the concept has nothing comparable.
+function unitKey(concept: any, wanted: string): string | undefined {
+  const keys = Object.keys(concept.units ?? {});
+  if (keys.includes(wanted)) return wanted;
+  if (wanted === "USD") return keys.find((k) => /^[A-Z]{3}$/.test(k));
+  if (wanted === "USD/shares") return keys.find((k) => /^[A-Z]{3}\/shares$/.test(k));
+  return undefined;
+}
+
 function extractEdgar(
   facts: Record<string, any>,
   conceptNames: string[],
   units = "USD",
-  namespaces = ["us-gaap"],
+  namespaces = XBRL_NAMESPACES,
   preferEarliestFiling = false, // For per-share data: use earliest filing to avoid split-restated values
-  filedOut?: Record<string, string> // Receives the filing date of each chosen value
+  filedOut?: Record<string, string>, // Receives the filing date of each chosen value
+  metaOut?: { currency?: string; forms?: Set<string> } // Receives the currency and annual-report forms used
 ): Record<string, number> {
   const result: Record<string, number> = {};
 
@@ -292,10 +314,12 @@ function extractEdgar(
       const nsData = facts[ns] || {};
       const concept = nsData[conceptNames[i]];
       if (!concept) continue;
-      const entries: any[] = concept.units?.[units] || [];
-      // Filter for 10-K filings with annual-length periods (>300 days) or point-in-time (no start)
+      const unit = unitKey(concept, units);
+      if (!unit) continue;
+      const entries: any[] = concept.units?.[unit] || [];
+      // Filter for annual reports with annual-length periods (>300 days) or point-in-time (no start)
       const annuals = entries.filter((e: any) => {
-        if (e.form !== "10-K") return false;
+        if (!ANNUAL_FORMS.has(e.form)) return false;
         if (e.start && e.end) {
           const days = (new Date(e.end).getTime() - new Date(e.start).getTime()) / 86400000;
           if (days < 300) return false; // Skip quarterly entries within 10-K filings
@@ -303,6 +327,13 @@ function extractEdgar(
         return true;
       });
       if (annuals.length === 0) continue;
+      // Highest-priority concept that yielded values is written last, so its
+      // currency is the one the returned series is in
+      if (metaOut) {
+        metaOut.currency = unit;
+        metaOut.forms ??= new Set();
+        for (const e of annuals) metaOut.forms.add(e.form);
+      }
 
       // Group all filings by period end date
       const byEnd: Record<string, any[]> = {};
@@ -383,7 +414,7 @@ function extractEdgarCalendarYear(
   facts: Record<string, any>,
   conceptNames: string[],
   units = "USD",
-  namespaces = ["us-gaap"]
+  namespaces = XBRL_NAMESPACES
 ): Record<number, number> {
   const yearQuarters: Record<number, Map<string, { val: number; filed: string }>> = {};
 
@@ -391,7 +422,9 @@ function extractEdgarCalendarYear(
     for (const ns of namespaces) {
       const concept = facts[ns]?.[conceptNames[i]];
       if (!concept) continue;
-      const entries: any[] = concept.units?.[units] || [];
+      const unit = unitKey(concept, units);
+      if (!unit) continue;
+      const entries: any[] = concept.units?.[unit] || [];
 
       // Within this concept+namespace, group by period key, keep latest filing
       const byPeriod: Record<string, any> = {};
@@ -457,6 +490,12 @@ const REVENUE_CONCEPTS = [
   "SalesRevenueGoodsNet",
   "SalesRevenueServicesNet",
   "RevenueFromContractWithCustomerIncludingAssessedTax", // e.g. CPRT from FY2021
+  // IFRS (20-F/40-F): the total first — Shell tags Revenue back to 2015 but
+  // RevenueFromContractsWithCustomers only from 2022, and mixing them would
+  // put a step in the series
+  "Revenue",
+  "RevenueFromContractsWithCustomers",
+  "RevenueFromSaleOfGoods",
 ];
 
 // Priority: "available to common stockholders" first (matches per-share analysis),
@@ -464,6 +503,10 @@ const REVENUE_CONCEPTS = [
 const NET_INCOME_CONCEPTS = [
   "NetIncomeLossAvailableToCommonStockholdersBasic",
   "NetIncomeLoss",
+  // IFRS: earnings attributable to the parent's owners, ahead of ProfitLoss,
+  // which is consolidated and still carries the minority's share
+  "ProfitLossAttributableToOwnersOfParent",
+  "ProfitLossAttributableToOrdinaryEquityHoldersOfParentEntity",
   "ProfitLoss",
   "NetIncomeLossAvailableToCommonStockholdersDiluted",
   "ComprehensiveIncomeNetOfTaxIncludingPortionAttributableToNoncontrollingInterest",
@@ -520,14 +563,27 @@ function afterTaxGain(periodEnd: string, pretax: number) {
 const SHARES_WEIGHTED_CONCEPTS = [
   "WeightedAverageNumberOfSharesOutstandingBasic",
   "WeightedAverageNumberOfDilutedSharesOutstanding",
+  "WeightedAverageNumberOfOrdinarySharesOutstanding", // IFRS basic
+  "WeightedAverageNumberOfDilutedOrdinarySharesOutstanding",
 ];
 
 const SHARES_OUTSTANDING_CONCEPTS = [
   "CommonStockSharesOutstanding",
   "EntityCommonStockSharesOutstanding",
+  "NumberOfSharesOutstanding", // IFRS
+];
+
+// Basic EPS, used only to derive a share count for filers that tag none.
+// Shell tags no share concept at all, but reports basic EPS every year.
+const BASIC_EPS_CONCEPTS = [
+  "BasicEarningsLossPerShare",
+  "BasicEarningsLossPerShareFromContinuingOperations",
+  "EarningsPerShareBasic",
 ];
 
 const EPS_CONCEPTS = [
+  "DilutedEarningsLossPerShare", // IFRS
+  "BasicEarningsLossPerShare",
   "EarningsPerShareDiluted",
   "IncomeLossFromContinuingOperationsPerDilutedShare",
   "EarningsPerShareBasic",
@@ -543,6 +599,8 @@ const DPS_CONCEPTS = [
 const STOCKHOLDERS_EQUITY_CONCEPTS = [
   "StockholdersEquity",
   "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+  "EquityAttributableToOwnersOfParent", // IFRS, parent's share before total Equity
+  "Equity",
 ];
 
 const TOTAL_ASSETS_CONCEPTS = ["Assets"];
@@ -551,18 +609,21 @@ const LONG_TERM_DEBT_CONCEPTS = [
   "LongTermDebt",
   "LongTermDebtNoncurrent",
   "LongTermDebtAndCapitalLeaseObligations",
+  "NoncurrentPortionOfNoncurrentBorrowings", // IFRS
 ];
 
 // Cash flow concepts for free cash flow (FCF = operating cash flow − capex)
 const OPERATING_CASH_FLOW_CONCEPTS = [
   "NetCashProvidedByUsedInOperatingActivities",
   "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+  "CashFlowsFromUsedInOperatingActivities", // IFRS
 ];
 
 const CAPEX_CONCEPTS = [
   "PaymentsToAcquirePropertyPlantAndEquipment",
   "PaymentsToAcquireProductiveAssets",
   "PaymentsForCapitalImprovements",
+  "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities", // IFRS
 ];
 
 /**
@@ -615,7 +676,10 @@ async function fetchEdgarData(ticker: string) {
   }
 
   // ── Fiscal year data (from 10-K annual) ──
-  const revenues = extractEdgar(allFacts, REVENUE_CONCEPTS);
+  // IFRS filers report in their own currency; the five-factor maths needs to
+  // know which, so the price series can be converted to match it
+  const edgarMeta: { currency?: string; forms?: Set<string> } = {};
+  const revenues = extractEdgar(allFacts, REVENUE_CONCEPTS, "USD", XBRL_NAMESPACES, false, undefined, edgarMeta);
   const netIncomes = extractEdgar(allFacts, NET_INCOME_CONCEPTS);
 
   const investmentGains: Record<string, number> = {};
@@ -654,11 +718,22 @@ async function fetchEdgarData(ticker: string) {
   const outstandingFiled: Record<string, string> = {};
   const weightedFiled: Record<string, string> = {};
   const shares: Record<string, number> = {
-    ...extractEdgar(allFacts, SHARES_OUTSTANDING_CONCEPTS, "shares", ["us-gaap"], true, outstandingFiled),
-    ...extractEdgar(allFacts, SHARES_WEIGHTED_CONCEPTS, "shares", ["us-gaap"], true, weightedFiled),
+    ...extractEdgar(allFacts, SHARES_OUTSTANDING_CONCEPTS, "shares", XBRL_NAMESPACES, true, outstandingFiled),
+    ...extractEdgar(allFacts, SHARES_WEIGHTED_CONCEPTS, "shares", XBRL_NAMESPACES, true, weightedFiled),
   };
   const sharesFiled: Record<string, string> = { ...outstandingFiled, ...weightedFiled };
   for (const [end, v] of Object.entries(EDGAR_SHARES_OVERRIDE[cik] ?? {})) shares[end] ??= v;
+
+  // Foreign private issuers often tag no share count, which would drop every
+  // year they filed. Earnings divided by basic EPS is the weighted basic
+  // count those earnings were reported on, so EPS stays self-consistent.
+  const basicEpsFiled: Record<string, string> = {};
+  const basicEps = extractEdgar(allFacts, BASIC_EPS_CONCEPTS, "USD/shares", XBRL_NAMESPACES, true, basicEpsFiled);
+  for (const [end, eps] of Object.entries(basicEps)) {
+    if (shares[end] != null || !eps || netIncomes[end] == null) continue;
+    shares[end] = netIncomes[end] / eps;
+    sharesFiled[end] = basicEpsFiled[end];
+  }
   repairShareScale(shares);
 
   // Diluted weighted shares, for the analyzer's basic/diluted toggle — basic
@@ -667,9 +742,9 @@ async function fetchEdgarData(ticker: string) {
   const dilutedFiled: Record<string, string> = {};
   const diluted = extractEdgar(
     allFacts,
-    ["WeightedAverageNumberOfDilutedSharesOutstanding"],
+    ["WeightedAverageNumberOfDilutedSharesOutstanding", "WeightedAverageNumberOfDilutedOrdinarySharesOutstanding"],
     "shares",
-    ["us-gaap"],
+    XBRL_NAMESPACES,
     true,
     dilutedFiled
   );
@@ -677,7 +752,7 @@ async function fetchEdgarData(ticker: string) {
 
   // EPS: derive from netIncome/shares (not EDGAR's diluted EPS which uses higher diluted share count)
   // This ensures consistency between displayed EPS, share count, and margin
-  const dps = extractEdgar(allFacts, DPS_CONCEPTS, "USD/shares", ["us-gaap"], true);
+  const dps = extractEdgar(allFacts, DPS_CONCEPTS, "USD/shares", XBRL_NAMESPACES, true);
   // Some filers (e.g. VRSK) tag only per-quarter DPS in their 10-K
   const qDps = extractEdgarQuarterlySum(allFacts, DPS_CONCEPTS, Object.keys(netIncomes));
   for (const [end, v] of Object.entries(qDps)) if (dps[end] == null) dps[end] = v;
@@ -760,6 +835,11 @@ async function fetchEdgarData(ticker: string) {
 
   return {
     name: entry.title,
+    reportCurrency: edgarMeta.currency ?? "USD",
+    // A foreign private issuer's annual report is a 20-F or 40-F. Its
+    // per-share figures are per ordinary share, which is not what a US-listed
+    // ADR trades in, so the ADR ratio still has to be applied.
+    foreignFiler: !edgarMeta.forms?.has("10-K") && (edgarMeta.forms?.has("20-F") || edgarMeta.forms?.has("40-F")) === true,
     yearData,
     calendarYearData,
     sharesByYear,
@@ -1032,13 +1112,14 @@ export async function GET(req: NextRequest) {
         return null;
       }
     };
-    // EDGAR 10-K values are always USD (units "USD"); hard-coded financials
-    // are in the listing currency already
+    // EDGAR values are USD for domestic filers; a 20-F/40-F filer reports in
+    // its own currency, which fetchEdgarData reports back. Hard-coded
+    // financials are in the listing currency already
     const hasEdgarYears = Object.keys(edgar?.yearData ?? {}).length > 0;
     const yahooFinCur: string | undefined = (yfSummary as any)?.financialData?.financialCurrency;
     const reportCur =
       REPORTING_FX[ticker.toUpperCase()] ??
-      (hasEdgarYears ? "USD" : getHardcodedEdgarData(ticker) ? undefined : yahooFinCur);
+      (hasEdgarYears ? edgar?.reportCurrency ?? "USD" : getHardcodedEdgarData(ticker) ? undefined : yahooFinCur);
     const fxRate = await fetchFx(reportCur); // null → serve unconverted rather than fail
     // Monthly closes of the pair, so each year converts at its own rate: P&L
     // at the period's average, balance sheet at period end. Spot fills gaps.
@@ -1274,7 +1355,7 @@ export async function GET(req: NextRequest) {
     // ADR is 10. Only for USD-listed foreign filers (no 10-K years) —
     // elsewhere a gap that size is real issuance or buybacks since year end.
     let adrMult = 1;
-    if (listingCurrency === "USD" && !hasEdgarYears && classMult === 1) {
+    if (listingCurrency === "USD" && (!hasEdgarYears || edgarData?.foreignFiler) && classMult === 1) {
       const mc = (yfSummary?.price as any)?.marketCap;
       const px = (yfSummary?.price as any)?.regularMarketPrice;
       const yrs = Object.keys(yearMap).map(Number);
