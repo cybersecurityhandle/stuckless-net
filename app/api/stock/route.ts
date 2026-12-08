@@ -5,7 +5,7 @@ import lookThroughData from "@/data/lookthrough.json";
 
 export const runtime = "nodejs";
 
-const API_VERSION = "1.25.0"; // 1.25.0 = IFRS taxonomy + 20-F/40-F annual reports
+const API_VERSION = "1.26.0"; // 1.26.0 = operatingRevenue, IFRS weighted shares, bullion trusts
 
 // Tickers whose EDGAR filings report share counts for a different share
 // class than the listed ticker. BRK filings carry Class A equivalents;
@@ -60,6 +60,14 @@ const REPORTING_FX: Record<string, string> = {
 // year-end count reads 4,043M vs 2,750M weighted, and heavy buybacks make
 // year-end understate the period's share base anyway.
 const YAHOO_WEIGHTED_SHARES = new Set(["PRX.AS"]);
+
+// Bullion trusts hold metal, not a business. The Sprott closed-end trusts file
+// real financial statements, so Yahoo reports a "revenue" and a "net income"
+// for them that are both just the change in the value of the metal: a P/E on
+// that is the gold price divided by last year's gold price move, which means
+// nothing. The bullion ETFs (GLD, IAU, SLV, GLDM, SIVR) report no financials
+// at all and already show none, so only these two need saying.
+const BULLION_TRUSTS = new Set(["PHYS", "PSLV"]);
 
 // Shares per ADR (or ADRs per share) seen in practice, for ratio detection
 const ADR_RATIOS = [2, 3, 4, 5, 6, 8, 10, 20, 25, 50, 100];
@@ -564,9 +572,14 @@ const SHARES_WEIGHTED_CONCEPTS = [
   "WeightedAverageNumberOfSharesOutstandingBasic",
   "WeightedAverageNumberOfDilutedSharesOutstanding",
   "WeightedAverageNumberOfOrdinarySharesOutstanding", // IFRS basic
+  "WeightedAverageShares", // IFRS basic, the name Credicorp and other 20-F filers use
   "WeightedAverageNumberOfDilutedOrdinarySharesOutstanding",
 ];
 
+// Last resort only: these are point-in-time counts, and the IFRS one is not
+// always the listed count. Credicorp tags NumberOfSharesOutstanding as 14.9M
+// against a 79.4M weighted average, so a filer that tags both must take the
+// weighted figure, which is why this list is spread first and overwritten.
 const SHARES_OUTSTANDING_CONCEPTS = [
   "CommonStockSharesOutstanding",
   "EntityCommonStockSharesOutstanding",
@@ -851,6 +864,20 @@ async function fetchEdgarData(ticker: string) {
 }
 
 // ── Yahoo Finance helpers ──────────────────────────────────────
+
+// Yahoo retired annualTotalRevenue and quarterlyTotalRevenue in early December
+// 2026: the timeseries endpoint still accepts the type and still answers, but
+// the block comes back with no values. operatingRevenue carries the same
+// figure and is still served, so revenue falls back to it. totalRevenue stays
+// first in case Yahoo puts it back.
+//
+// annualBasicAverageShares and annualDilutedAverageShares went the same way,
+// and have no replacement, so the YAHOO_WEIGHTED_SHARES read below now
+// resolves to undefined and Prosus falls back to the period-end count.
+// netIncomeDiscontinuousOperations is still served (Sony still has it).
+function yfRevenue(entry: any): number | undefined {
+  return entry.totalRevenue ?? entry.operatingRevenue;
+}
 
 async function getYahooFinance() {
   const { default: YahooFinance } = await import("yahoo-finance2");
@@ -1213,8 +1240,9 @@ export async function GET(req: NextRequest) {
 
     // 2. Fill gaps with Yahoo Finance fundamentalsTimeSeries (only for years EDGAR doesn't cover)
     const stripDiscontinued = STRIP_DISCONTINUED[ticker.toUpperCase()];
+    const bullion = BULLION_TRUSTS.has(ticker.toUpperCase());
     const discontinued: Record<number, number> = {}; // reporting currency, by fiscal year
-    for (const entry of yfFundamentals as any[]) {
+    for (const entry of bullion ? [] : (yfFundamentals as any[])) {
       const endDate = entry.date instanceof Date ? entry.date : new Date(entry.date);
       const year = endDate.getMonth() < 5 ? endDate.getFullYear() - 1 : endDate.getFullYear();
 
@@ -1239,7 +1267,7 @@ export async function GET(req: NextRequest) {
         continue;
       }
 
-      const revenue = entry.totalRevenue;
+      const revenue = yfRevenue(entry);
       const disc = stripDiscontinued ? entry.netIncomeDiscontinuousOperations ?? 0 : 0;
       if (disc) discontinued[year] = disc;
       const netIncome = entry.netIncome - disc;
@@ -1465,15 +1493,16 @@ export async function GET(req: NextRequest) {
       number,
       { revenue: number; netIncome: number; shares: number; divPaid: number; eps: number; quarters: number }
     > = {};
-    for (const entry of yfQuarterly as any[]) {
+    for (const entry of bullion ? [] : (yfQuarterly as any[])) {
       const endDate = entry.date instanceof Date ? entry.date : new Date(entry.date);
       const cy = endDate.getFullYear();
       // Yahoo sometimes returns placeholder quarters with no figures (e.g. VRSN Q1 2025);
       // counting them would pass the 4-quarter check with only three quarters of data
-      if (entry.totalRevenue == null || entry.netIncome == null) continue;
+      const revQ = yfRevenue(entry);
+      if (revQ == null || entry.netIncome == null) continue;
 
       const fxQ = fxRate ? fxAvg(endDate.toISOString().slice(0, 10), 91) : 1;
-      const revenue = (entry.totalRevenue || 0) * fxQ;
+      const revenue = (revQ || 0) * fxQ;
       const discQ = stripDiscontinued ? entry.netIncomeDiscontinuousOperations ?? 0 : 0;
       const netIncome = ((entry.netIncome || 0) - discQ) * (attrShare?.netIncome ?? 1) * fxQ;
       const sharesQ = (entry.ordinarySharesNumber || 0) * classMult * adrMult;
