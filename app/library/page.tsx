@@ -43,12 +43,28 @@ const SECTIONS: { title: string; blurb: string; items: Item[] }[] = [
         note: "The full run, free from Berkshire. 1977–2003 as HTML, 2004 onward as PDFs.",
       },
       {
+        title: "President's letters",
+        by: "Mark Leonard, Constellation Software",
+        span: "2007\u20132021",
+        href: "https://www.csisoftware.com/generic-document/?category=presidents-letters",
+        host: "csisoftware.com",
+        note: "Nineteen letters on hurdle rates, decentralisation and why he stopped giving guidance, posted by Constellation itself. The archive ends with February 2021: he stopped writing them, so the set is closed.",
+      },
+      {
         title: "Blue Chip Stamps and Wesco shareholder letters",
         by: "Charlie Munger",
         span: "1977\u20132009",
         href: "https://worldlypartners.com/charlie-munger-archive/",
         host: "worldlypartners.com",
         note: "Thirty-three years of Munger writing as the operator rather than being transcribed, filed year by year. The same archive holds his speeches, the Wesco meeting notes and the Daily Journal transcripts.",
+      },
+      {
+        title: "Client letters",
+        by: "Christopher Bloomstran, Semper Augustus",
+        span: "1999\u20132025",
+        href: "https://www.semperaugustus.com/clientletter",
+        host: "semperaugustus.com",
+        note: "Book-length annuals, each carrying a Berkshire teardown that is the deepest public analysis of the company anywhere. Reported numbers over adjusted ones, at length. The archive skips 2005\u20132013.",
       },
       {
         title: "Oaktree memos",
@@ -122,6 +138,14 @@ const SECTIONS: { title: string; blurb: string; items: Item[] }[] = [
         note: "Earnings on equity as a coupon that inflation does not raise. Fortune keeps it free in its Classics series.",
       },
       {
+        title: "Poor Charlie's Almanack",
+        by: "Charles T. Munger, edited by Peter D. Kaufman",
+        span: "Stripe Press edition, 2023",
+        href: "https://stripe.press/poor-charlies-almanack",
+        host: "stripe.press",
+        note: "The whole book free online, forewords and reading list included. Chapter Four holds the eleven talks, among them The Psychology of Human Misjudgment and The Art of Stock Picking. There is a free audiobook too.",
+      },
+      {
         title: "The Best of Charlie Munger: 1994\u20132011",
         by: "compiled by Yanan Ma Bledsoe from Whitney Tilson's archives",
         span: "2012",
@@ -149,7 +173,7 @@ const SECTIONS: { title: string; blurb: string; items: Item[] }[] = [
   },
   {
     title: "Valuation and research",
-    blurb: "Teaching material the authors themselves give away.",
+    blurb: "Teaching material and research archives the authors themselves give away.",
     items: [
       {
         title: "Valuation classes, lecture notes and webcasts",
@@ -158,6 +182,14 @@ const SECTIONS: { title: string; blurb: string; items: Item[] }[] = [
         href: "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/teaching.html",
         host: "pages.stern.nyu.edu",
         note: "The whole MBA valuation and corporate finance sequence, slides and session recordings, posted free by Damodaran.",
+      },
+      {
+        title: "Collected publications",
+        by: "Daniel Kahneman, Princeton",
+        span: "1962\u20132023",
+        href: "https://kahneman.scholar.princeton.edu/publications",
+        host: "kahneman.scholar.princeton.edu",
+        note: "His own bibliography, around 200 papers from the pupil-dilation work to Noise, kept up after his death in 2024. A selected few are posted as PDFs, including the whole of his 1973 book Attention and Effort; the rest are citations to chase through a library.",
       },
       {
         title: "Research archive",

@@ -1019,6 +1019,14 @@ const COMPANY_PAGES: Record<string, { href: string; label: string }> = {
   watsa: { href: "/fairfax", label: "Everything Fairfax owns" },
 };
 
+// Managers who publish their own letters, linked from /library too
+const LETTERS: Record<string, { href: string; label: string }> = {
+  bloomstran: { href: "https://www.semperaugustus.com/clientletter", label: "His client letters" },
+  buffett: { href: "https://www.berkshirehathaway.com/letters/letters.html", label: "His shareholder letters" },
+  marks: { href: "https://www.oaktreecapital.com/insights/memos", label: "His memos" },
+  lilu: { href: "https://www.himalayacapital.com/", label: "Himalaya Capital" },
+};
+
 // Stakes a 13F misses (lib/major-holders.ts). Share of each company, not of
 // the portfolio, and kept out of the 13F weights and totals: it's partial, and
 // its dates don't line up with the filing above.
@@ -1204,6 +1212,16 @@ function ManagerView({
             <Link href={COMPANY_PAGES[summary.id].href} className="text-emerald-400 hover:underline">
               {COMPANY_PAGES[summary.id].label} →
             </Link>
+          )}
+          {LETTERS[summary.id] && (
+            <a
+              href={LETTERS[summary.id].href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-400 hover:underline"
+            >
+              {LETTERS[summary.id].label} ↗
+            </a>
           )}
           {q && !live && (
             <a
