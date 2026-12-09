@@ -33,6 +33,7 @@ const PAGES: { path: string; changeFrequency: "daily" | "weekly" | "monthly"; pr
   { path: "/screener", changeFrequency: "daily", priority: 0.7 },
   { path: "/finance", changeFrequency: "daily", priority: 0.7 },
   { path: "/intel", changeFrequency: "daily", priority: 0.7 },
+  { path: "/library", changeFrequency: "monthly", priority: 0.6 },
   { path: "/about", changeFrequency: "monthly", priority: 0.5 },
 ];
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Shield, TrendingUp, User, Code, BarChart3, Cake, KeyRound } from "lucide-react";
+import { Shield, TrendingUp, User, Code, BarChart3, Cake, KeyRound, BookOpen } from "lucide-react";
 
 const ASCII_ART = [
   "  ___  _____  _  _  ___  _  _ _    ___  ___  ___ ",
@@ -57,6 +57,13 @@ const cards = [
     href: "https://github.com/cybersecurityhandle/wishday/releases/latest",
     icon: Cake,
     status: "RELEASED",
+  },
+  {
+    title: "/library",
+    description: "// investor letters, essays & valuation classes",
+    href: "/library",
+    icon: BookOpen,
+    status: "ACTIVE",
   },
   {
     title: "/about",

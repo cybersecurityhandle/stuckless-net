@@ -32,6 +32,7 @@ const PAGES: Item[] = [
   ["Five-factor analysis", "/finance"],
   ["Screener", "/screener"],
   ["Threat intel", "/intel"],
+  ["Reading library", "/library"],
 ].map(([label, href], i) => ({ kind: "page" as const, label, sub: "Page", href, search: label.toLowerCase(), rank: i }));
 
 const MAX_RESULTS = 12;

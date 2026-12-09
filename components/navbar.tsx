@@ -16,6 +16,7 @@ export function Navbar() {
     { href: "/superinvestors", label: "Superinvestors", short: "13F" },
     { href: "/companies", label: "Companies" },
     { href: "/insiders", label: "Insider Buys", short: "Insiders" },
+    { href: "/library", label: "Reading", short: "Read" },
     { href: "/about", label: "About" },
   ];
 
