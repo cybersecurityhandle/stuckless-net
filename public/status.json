@@ -46,5 +46,11 @@
   "ok": true,
   "summary": "WAGN 2026-12-09: 19 stocks, 8 changed since the 2026-09-30 N-PORT",
   "seconds": 0
+ },
+ "refresh-bvl": {
+  "ranAt": "2026-12-10T19:44:17.522Z",
+  "ok": true,
+  "summary": "BVL 2026-12-10: 250 local instruments, 44 traded, 250 histories fetched (+0 sessions, 114782 stored, deepest 3736)",
+  "seconds": 107
  }
 }
