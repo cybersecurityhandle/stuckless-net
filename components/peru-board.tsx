@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,66 +13,21 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-
-/* ── Types (mirrors scripts/refresh-bvl.ts) ────── */
-
-interface BvlQuote {
-  nemonico: string;
-  ticker: string;
-  name: string;
-  shortName: string;
-  sector: string | null;
-  segment: string;
-  currency: string;
-  last: number | null;
-  lastDate: string | null;
-  previous: number | null;
-  previousDate: string | null;
-  changePct: number | null;
-  bid: number | null;
-  ask: number | null;
-  open: number | null;
-  low: number | null;
-  high: number | null;
-  volume: number | null;
-  turnover: number | null;
-  trades: number | null;
-  sessions: number;
-  firstDate: string | null;
-  low52: number | null;
-  high52: number | null;
-  close1y: number | null;
-  close5y: number | null;
-}
-
-interface BvlYear {
-  year: number;
-  equity: number | null;
-  netIncome: number | null;
-  revenue: number | null;
-  shares: number | null;
-  sharesAllClasses: number | null;
-}
-
-interface BvlFundamentalsJson {
-  updated: string;
-  note: string;
-  years: number[];
-  count: number;
-  companies: Record<string, { name: string; years: BvlYear[] }>;
-}
-
-interface BvlQuotesJson {
-  updated: string;
-  source: string;
-  api: string;
-  asOf: string | null;
-  count: number;
-  traded: number;
-  quotes: BvlQuote[];
-}
-
-/* ── Helpers ───────────────────────────────────── */
+import { PeruCompany } from "@/components/peru-company";
+import {
+  cagr5,
+  daysBetween,
+  figures,
+  fmtMoney,
+  fmtPct,
+  fmtPrice,
+  pctClass,
+  rangePos,
+  ret,
+  type BvlFundamentalsJson,
+  type BvlQuote,
+  type BvlQuotesJson,
+} from "@/lib/peru";
 
 // A name that has not printed a trade in a month is a quote, not a market
 const STALE_DAYS = 30;
@@ -80,56 +35,13 @@ const STALE_DAYS = 30;
 // Years refresh-bvl has written a history file for
 const HISTORY_YEARS = Array.from({ length: new Date().getUTCFullYear() - 2011 }, (_, i) => 2012 + i);
 
-function sym(currency: string) {
-  return currency === "USD" ? "$" : "S/";
+function subscribeToUrl(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  return () => window.removeEventListener("popstate", onChange);
 }
 
-function fmtPrice(n: number | null, currency: string) {
-  if (n == null) return "—";
-  const digits = n < 1 ? 3 : 2;
-  return `${sym(currency)}${n.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
-}
-
-function fmtMoney(n: number | null) {
-  if (n == null) return "—";
-  if (n >= 1e6) return `S/${(n / 1e6).toFixed(1)}M`;
-  if (n >= 1e3) return `S/${(n / 1e3).toFixed(0)}K`;
-  return `S/${n.toFixed(0)}`;
-}
-
-function fmtPct(n: number | null, digits = 1) {
-  if (n == null) return "—";
-  return `${n > 0 ? "+" : ""}${(n * 100).toFixed(digits)}%`;
-}
-
-function pctClass(n: number | null) {
-  if (n == null) return "text-muted-foreground";
-  if (n > 0) return "text-emerald-500";
-  if (n < 0) return "text-red-500";
-  return "text-muted-foreground";
-}
-
-function daysBetween(a: string, b: string) {
-  return Math.round((Date.parse(a) - Date.parse(b)) / 864e5);
-}
-
-/** Simple return over a window; 5y is annualized. */
-function ret(last: number | null, then: number | null) {
-  if (last == null || then == null || then <= 0) return null;
-  return last / then - 1;
-}
-
-function cagr5(last: number | null, then: number | null) {
-  if (last == null || then == null || then <= 0) return null;
-  return Math.pow(last / then, 1 / 5) - 1;
-}
-
-/** Where the last price sits in the 52-week range, 0 at the low, 1 at the high. */
-function rangePos(q: BvlQuote) {
-  if (q.last == null || q.low52 == null || q.high52 == null) return null;
-  const span = q.high52 - q.low52;
-  if (span <= 0) return null;
-  return Math.min(1, Math.max(0, (q.last - q.low52) / span));
+function readTicker() {
+  return new URLSearchParams(window.location.search).get("ticker");
 }
 
 function RangeBar({ q }: { q: BvlQuote }) {
@@ -190,6 +102,12 @@ export function PeruBoard() {
   const [liquidOnly, setLiquidOnly] = useState(true);
   const [sortKey, setSortKey] = useState<SortKey>("turnover");
   const [sortAsc, setSortAsc] = useState(false);
+  // Deep link: /peru?ticker=ALICORC1 opens that company, the same convention
+  // as /finance?ticker=. Subscribed to rather than copied into state, so the
+  // browser's back button returns to the board, and so the prerendered HTML
+  // (no window, no ticker) still matches the first client render.
+  const ticker = useSyncExternalStore(subscribeToUrl, readTicker, () => null);
+  const selected = ticker ? ticker.toUpperCase().replace(/\.LM$/, "") : null;
 
   useEffect(() => {
     fetch("/bvl/quotes.json")
@@ -210,14 +128,7 @@ export function PeruBoard() {
     return data.quotes.map((q) => {
       const years = fund?.companies[q.nemonico]?.years ?? [];
       const latest = years.length ? years[years.length - 1] : null;
-      const shares = latest?.sharesAllClasses ?? null;
-      const eps = latest?.netIncome != null && shares ? latest.netIncome / shares : null;
-      const bvps = latest?.equity != null && shares ? latest.equity / shares : null;
-      const roe =
-        latest?.netIncome != null && latest.equity ? latest.netIncome / latest.equity : null;
-      // The bulletin reports in soles; a dollar-quoted line would need an FX
-      // rate to compare, so those keep the figures and skip the multiples
-      const comparable = q.currency === "PEN";
+      const f = figures(latest, q);
       return {
         q,
         ret1y: ret(q.last, q.close1y),
@@ -225,10 +136,10 @@ export function PeruBoard() {
         range: rangePos(q),
         stale: !!(asOf && q.lastDate && daysBetween(asOf, q.lastDate) > STALE_DAYS),
         fiscalYear: latest?.year ?? null,
-        eps,
-        roe,
-        pe: comparable && eps && eps > 0 && q.last ? q.last / eps : null,
-        pb: comparable && bvps && bvps > 0 && q.last ? q.last / bvps : null,
+        eps: f.eps,
+        roe: f.roe,
+        pe: f.pe,
+        pb: f.pb,
       };
     });
   }, [data, fund, asOf]);
@@ -299,6 +210,29 @@ export function PeruBoard() {
       setSortKey(key);
       setSortAsc(key === "nemonico" || key === "name" || key === "sector");
     }
+  }
+
+  const chosen = selected ? data?.quotes.find((q) => q.nemonico === selected) : null;
+  if (selected && data) {
+    if (!chosen) {
+      return (
+        <div className="space-y-3">
+          <a href="/peru" className="text-xs text-muted-foreground underline hover:text-foreground">
+            ← All Lima listings
+          </a>
+          <p className="text-sm text-muted-foreground">
+            No instrument called <span className="font-mono">{selected}</span> on the Lima boards.
+          </p>
+        </div>
+      );
+    }
+    return (
+      <PeruCompany
+        quote={chosen}
+        years={fund?.companies[chosen.nemonico]?.years ?? []}
+        statementYears={fund?.years ?? []}
+      />
+    );
   }
 
   return (
@@ -385,7 +319,11 @@ export function PeruBoard() {
                   {sorted.map(({ q, ret1y, cagr5y, stale, eps, pe, pb, roe, fiscalYear }) => (
                     <TableRow key={q.nemonico} className={stale ? "opacity-60" : undefined}>
                       <TableCell className="font-mono font-bold">
-                        {q.nemonico}
+                        {/* Plain <a>: a full-document GET survives the version
+                            skew the nightly refresh deploys cause */}
+                        <a href={`/peru?ticker=${q.nemonico}`} className="hover:text-emerald-400 hover:underline">
+                          {q.nemonico}
+                        </a>
                         {q.currency === "USD" && (
                           <sup className="ml-1 font-sans text-[9px] font-normal text-yellow-500/80" title="Quoted in US dollars">
                             $

@@ -48,10 +48,10 @@
   "seconds": 0
  },
  "refresh-bvl": {
-  "ranAt": "2026-12-10T19:44:17.522Z",
+  "ranAt": "2026-12-10T20:19:04.817Z",
   "ok": true,
   "summary": "BVL 2026-12-10: 250 local instruments, 44 traded, 250 histories fetched (+0 sessions, 114782 stored, deepest 3736)",
-  "seconds": 107
+  "seconds": 110
  },
  "refresh-bvl-fundamentals": {
   "ranAt": "2026-12-10T20:11:33.817Z",

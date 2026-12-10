@@ -15,8 +15,9 @@
  * loudly rather than writing a half-empty file.
  *
  * Writes:
- *   public/bvl/quotes.json          latest quote per local instrument
- *   public/bvl/history/{YYYY}.csv   daily OHLCV, one file per year
+ *   public/bvl/quotes.json            latest quote per local instrument
+ *   public/bvl/history/{YYYY}.csv     daily OHLCV, one file per year
+ *   public/bvl/series/{NEMONICO}.json one company's closes, for its chart
  *
  * Segments: RV1 is the main Peru board (~96 instruments, ~20 trade on a given
  * day), RV2 the illiquid Peru board (~154, typically none trade), RV3 the
@@ -41,6 +42,7 @@ const HEADERS = { "User-Agent": "stuckless.net (+https://stuckless.net)" };
 const LOCAL_SEGMENTS = new Set(["RV1", "RV2"]);
 const DIR = join(process.cwd(), "public", "bvl");
 const HIST_DIR = join(DIR, "history");
+const SERIES_DIR = join(DIR, "series");
 const OUT = join(DIR, "quotes.json");
 
 // The history endpoint's own floor; asking earlier just returns less
@@ -388,6 +390,23 @@ async function main() {
   writeFileSync(OUT, JSON.stringify(out, null, 1) + "\n");
   const files = writeHistory(closes);
 
+  // One file per listed instrument, so a company page fetches its own chart
+  // instead of every year of every name. Compact rows: date, close, volume.
+  mkdirSync(SERIES_DIR, { recursive: true });
+  let seriesFiles = 0;
+  for (const q of quotes) {
+    const series = closes.get(q.nemonico);
+    if (!series?.size) continue;
+    const bars = [...series.entries()]
+      .sort((a, b) => (a[0] < b[0] ? -1 : 1))
+      .map(([date, b]) => [date, b.close, b.volume ?? null]);
+    writeFileSync(
+      join(SERIES_DIR, `${q.nemonico}.json`),
+      JSON.stringify({ nemonico: q.nemonico, name: q.shortName, currency: q.currency, bars }) + "\n"
+    );
+    seriesFiles++;
+  }
+
   const bars = [...closes.values()].reduce((n, s) => n + s.size, 0);
   const deepest = quotes.reduce((n, q) => Math.max(n, q.sessions), 0);
   const summary =
@@ -395,6 +414,7 @@ async function main() {
     `${fetched} histories fetched (+${addedBars} sessions, ${bars} stored, deepest ${deepest})`;
   console.log(summary);
   for (const f of failed) console.log(`  no history: ${f}`);
+  console.log(`  series/: ${seriesFiles} files`);
   for (const [year, lines] of [...files].sort()) console.log(`  history/${year}.csv: ${lines.length} rows`);
   for (const q of quotes
     .filter((x) => x.lastDate === asOf && x.turnover)
