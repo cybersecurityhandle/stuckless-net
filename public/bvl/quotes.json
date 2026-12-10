@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T21:28:47.117Z",
+ "updated": "2026-12-10T22:42:31.196Z",
  "source": "https://www.bvl.com.pe/",
  "api": "https://dataondemand.bvl.com.pe",
  "asOf": "2026-12-10",
@@ -4938,7 +4938,7 @@
    "lastDate": "2026-12-07",
    "previous": 1.55,
    "previousDate": "2026-12-07",
-   "changePct": null,
+   "changePct": 0,
    "bid": null,
    "ask": null,
    "open": null,
