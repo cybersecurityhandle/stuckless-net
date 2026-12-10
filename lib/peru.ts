@@ -126,6 +126,12 @@ export function daysBetween(a: string, b: string) {
 
 /* ── Derived figures ───────────────────────────── */
 
+/**
+ * Below this, a share count is the bulletin's column having slipped rather
+ * than a real one. The thinnest line on the board still runs to millions.
+ */
+export const MIN_PLAUSIBLE_SHARES = 100_000;
+
 export function ret(last: number | null, then: number | null) {
   if (last == null || then == null || then <= 0) return null;
   return last / then - 1;
@@ -152,7 +158,12 @@ export function rangePos(q: BvlQuote) {
  * so a line quoted in dollars gets no price multiples.
  */
 export function figures(year: BvlYear | null, quote: Pick<BvlQuote, "last" | "currency"> | null) {
-  const shares = year?.sharesAllClasses ?? null;
+  // The bulletin is a PDF read by column, and now and then a blank cell shifts
+  // the row: Grupo BVL's 2024 count reads 1,736. A count that small is a
+  // misread, not a company with a thousand shares, and dividing by it turns
+  // earnings per share into five figures. See `shareCount` for the repair.
+  const filed = year?.sharesAllClasses ?? null;
+  const shares = filed != null && filed >= MIN_PLAUSIBLE_SHARES ? filed : null;
   const eps = year?.netIncome != null && shares ? year.netIncome / shares : null;
   const bvps = year?.equity != null && shares ? year.equity / shares : null;
   const roe = year?.netIncome != null && year.equity ? year.netIncome / year.equity : null;
@@ -167,4 +178,291 @@ export function figures(year: BvlYear | null, quote: Pick<BvlQuote, "last" | "cu
     pe: comparable && eps && eps > 0 && last ? last / eps : null,
     pb: comparable && bvps && bvps > 0 && last ? last / bvps : null,
   };
+}
+
+/* ── Filed statements ──────────────────────────── */
+
+/**
+ * One filing, as scripts/refresh-bvl-eeff.ts leaves it: a bag of canonical
+ * account names, in units of the filer's own reporting currency. Which names
+ * are present depends on the filing template, so read them defensively. The
+ * sixteen in COMMON_FIELDS are on every template.
+ */
+export interface EeffPeriod {
+  year: number;
+  quarter: number;
+  /** True when the figures cover twelve months */
+  full: boolean;
+  currency: string;
+  values: Record<string, number>;
+}
+
+/** A share count for one year, and where it came from. See `shareCount`. */
+export interface EeffShares {
+  year: number;
+  shares: number;
+  source: "bulletin" | "capital" | "capital, par assumed";
+}
+
+/**
+ * Headline figures for an issuer's latest filed year, carried in the index so
+ * a page listing the whole board need not fetch two hundred issuer files.
+ */
+export interface EeffLatest {
+  year: number;
+  basis: Basis;
+  currency: string;
+  shares: number | null;
+  sharesSource: EeffShares["source"] | null;
+  revenue: number | null;
+  netIncome: number | null;
+  equity: number | null;
+  operatingCashFlow: number | null;
+  freeCashFlow: number | null;
+  dividendsPaid: number | null;
+  buybacks: number | null;
+}
+
+export interface EeffIssuer {
+  rpjCode: string;
+  companyCode: string | null;
+  name: string;
+  sector: string | null;
+  tickers: string[];
+  /** D company, F bank, E insurer, A pension manager, V clearing house */
+  template: string;
+  currency: string;
+  updated: string;
+  source: string;
+  api: string;
+  /** Parent company alone */
+  individual: EeffPeriod[];
+  /** The group, where the company files one */
+  consolidated: EeffPeriod[];
+  /** Shares in issue by year, all classes together */
+  shares: EeffShares[];
+}
+
+export interface EeffIndexEntry {
+  rpjCode: string;
+  name: string;
+  sector: string | null;
+  tickers: string[];
+  template: string;
+  currency: string;
+  years: number[];
+  hasConsolidated: boolean;
+  latest: EeffLatest | null;
+}
+
+export interface EeffIndexJson {
+  updated: string;
+  source: string;
+  api: string;
+  note: string;
+  count: number;
+  byTicker: Record<string, string>;
+  issuers: EeffIndexEntry[];
+}
+
+/** Parent-only or the whole group. */
+export type Basis = "individual" | "consolidated";
+
+export const TEMPLATE_NAMES: Record<string, string> = {
+  D: "IFRS company",
+  F: "Bank",
+  E: "Insurer",
+  A: "Pension manager",
+  V: "Clearing house",
+};
+
+function v(p: EeffPeriod | null, field: string): number | null {
+  const n = p?.values[field];
+  return typeof n === "number" ? n : null;
+}
+
+function sum(p: EeffPeriod | null, ...fields: string[]) {
+  let total: number | null = null;
+  for (const f of fields) {
+    const n = v(p, f);
+    if (n != null) total = (total ?? 0) + n;
+  }
+  return total;
+}
+
+/**
+ * The cash-flow view of one filed year.
+ *
+ * Capex is filed as a negative number, being a payment, and so are dividends
+ * and buybacks. They are returned with that sign intact, so free cash flow is
+ * an addition and a reader can tell a refund from a payment.
+ */
+export function cashflow(p: EeffPeriod | null) {
+  const operating = v(p, "operatingCashFlow");
+  const net = v(p, "netIncome");
+  const payouts = sum(p, "dividendsPaid", "buybacks");
+  const capexAll = sum(p, "capex", "capexIntangibles", "capexOtherAssets");
+  return {
+    operating,
+    investing: v(p, "investingCashFlow"),
+    financing: v(p, "financingCashFlow"),
+    capex: capexAll,
+    // Not operating cash flow dressed up: a filing that carries no capital
+    // spending line gives no free cash flow, rather than one equal to the
+    // cash flow above it
+    free: operating == null || capexAll == null ? null : operating + capexAll,
+    dividends: v(p, "dividendsPaid"),
+    buybacks: v(p, "buybacks"),
+    interestPaid: v(p, "interestPaid"),
+    acquisitions: v(p, "acquisitions"),
+    cashEnd: v(p, "cashEnd"),
+    /** Cash conversion: a year of profit that never arrived as cash reads low */
+    conversion: operating != null && net != null && net > 0 ? operating / net : null,
+    /** What the company returned to holders, as a positive number */
+    returned: payouts == null ? null : -payouts,
+  };
+}
+
+/**
+ * The balance-sheet view, with the debt lines a lender would add up.
+ *
+ * On the group basis `equity` is the whole group's, minorities included, while
+ * `equityOwners` is the part the shares actually own. Per-share figures use
+ * the owners' share; it falls back to the total where a filer reports no
+ * minorities, which is every parent-only filing.
+ */
+export function balance(p: EeffPeriod | null) {
+  const cash = v(p, "cash");
+  const debt = sum(p, "debtCurrent", "debtNonCurrent", "borrowings", "borrowingsCurrent", "debtSecurities");
+  const equity = v(p, "equity");
+  const owners = v(p, "equityOwners") ?? equity;
+  const net = v(p, "netIncomeOwners") ?? v(p, "netIncome");
+  const assets = v(p, "totalAssets");
+  return {
+    assets,
+    liabilities: v(p, "totalLiabilities"),
+    equity,
+    equityOwners: owners,
+    minorityInterest: v(p, "minorityInterest"),
+    cash,
+    debt,
+    netDebt: debt == null ? null : debt - (cash ?? 0),
+    gearing: debt != null && owners ? (debt - (cash ?? 0)) / owners : null,
+    roe: net != null && owners ? net / owners : null,
+    roa: net != null && assets ? net / assets : null,
+  };
+}
+
+/** The income-statement view. Revenue means premiums earned for an insurer. */
+export function income(p: EeffPeriod | null) {
+  const revenue = v(p, "revenue");
+  const operating = v(p, "operatingProfit");
+  const group = v(p, "netIncome");
+  // What the shares own: a group figure includes profit belonging to
+  // minorities in subsidiaries, which no shareholder of this company receives
+  const net = v(p, "netIncomeOwners") ?? group;
+  const gross = v(p, "grossProfit");
+  return {
+    revenue,
+    grossProfit: gross,
+    operating,
+    pretax: v(p, "pretaxProfit"),
+    tax: v(p, "taxExpense"),
+    net,
+    netGroup: group,
+    netMinorities: v(p, "netIncomeMinorities"),
+    grossMargin: revenue && gross != null ? gross / revenue : null,
+    operatingMargin: revenue && operating != null ? operating / revenue : null,
+    netMargin: revenue && net != null ? net / revenue : null,
+    // A bank has no revenue line; these carry its top of the funnel instead
+    netInterestIncome: v(p, "netInterestIncome"),
+    feeIncome: v(p, "feeIncome"),
+  };
+}
+
+/** The latest twelve-month filing on a basis, or the latest of any kind. */
+export function latestFull(periods: EeffPeriod[]): EeffPeriod | null {
+  const full = periods.filter((p) => p.full);
+  return full.length ? full[full.length - 1] : (periods[periods.length - 1] ?? null);
+}
+
+/**
+ * Compound growth of a field across the filed years, ignoring years where it
+ * is missing or the starting value is not positive.
+ */
+export function growth(periods: EeffPeriod[], field: string) {
+  const got = periods.filter((p) => p.full && typeof p.values[field] === "number");
+  if (got.length < 2) return null;
+  const first = got[0].values[field];
+  const last = got[got.length - 1].values[field];
+  if (first <= 0 || last <= 0) return null;
+  return Math.pow(last / first, 1 / (got.length - 1)) - 1;
+}
+
+/**
+ * A share count, from the bulletin where it is sound and from the filings
+ * where it is not.
+ *
+ * The bulletin is the only source that prints a share count outright, and its
+ * column occasionally slips: Grupo BVL's 2024 row reads 1,736 shares, and 2023
+ * and 2025 read none at all. The filings never print a count, but they do print
+ * capital issued, and Peruvian shares are very often S/1 of par, which makes
+ * capital in soles the count in shares.
+ *
+ * Rather than assume that, calibrate it: in the years both sources cover,
+ * capital over the bulletin's count is the par value, and the median of those
+ * is used to read a count off capital in the years the bulletin fails. A par
+ * near a round figure is snapped to it. With nothing to calibrate against the
+ * figure is still returned, on the convention that par is S/1, and `source`
+ * says so, so a page can mark it as inferred.
+ */
+export function shareCount(periods: EeffPeriod[], bulletin: BvlYear[]): EeffShares[] {
+  const capitalOf = new Map<number, number>();
+  for (const p of periods) {
+    if (!p.full) continue;
+    const capital = (p.values.capital ?? 0) + (p.values.investmentShares ?? 0);
+    if (capital > 0) capitalOf.set(p.year, capital);
+  }
+
+  const pars: number[] = [];
+  for (const y of bulletin) {
+    const shares = y.sharesAllClasses;
+    const capital = capitalOf.get(y.year);
+    if (shares != null && shares >= MIN_PLAUSIBLE_SHARES && capital) pars.push(capital / shares);
+  }
+
+  let par = 1;
+  let assumed = true;
+  if (pars.length) {
+    pars.sort((a, b) => a - b);
+    par = pars[Math.floor(pars.length / 2)];
+    assumed = false;
+    for (const round of [0.01, 0.1, 0.5, 1, 2, 5, 10]) {
+      if (Math.abs(par / round - 1) < 0.05) {
+        par = round;
+        break;
+      }
+    }
+  }
+
+  const fromBulletin = new Map(
+    bulletin
+      .filter((y) => y.sharesAllClasses != null && y.sharesAllClasses >= MIN_PLAUSIBLE_SHARES)
+      .map((y) => [y.year, y.sharesAllClasses as number]),
+  );
+
+  const years = [...new Set([...fromBulletin.keys(), ...capitalOf.keys()])].sort((a, b) => a - b);
+  const out: EeffShares[] = [];
+  for (const year of years) {
+    const filed = fromBulletin.get(year);
+    if (filed != null) {
+      out.push({ year, shares: filed, source: "bulletin" });
+      continue;
+    }
+    const capital = capitalOf.get(year);
+    if (capital && par > 0) {
+      out.push({ year, shares: capital / par, source: assumed ? "capital, par assumed" : "capital" });
+    }
+  }
+  return out;
 }

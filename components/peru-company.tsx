@@ -22,19 +22,29 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import {
+  balance,
   cagr5,
+  cashflow,
   fmtCount,
   fmtMoney,
   fmtPct,
   fmtPrice,
   figures,
+  growth,
+  income,
+  latestFull,
   pctClass,
   rangePos,
   ret,
   sym,
+  TEMPLATE_NAMES,
+  type Basis,
   type BvlQuote,
   type BvlSeriesJson,
   type BvlYear,
+  type EeffIndexEntry,
+  type EeffIssuer,
+  type EeffPeriod,
 } from "@/lib/peru";
 
 const TOOLTIP_STYLE = {
@@ -55,6 +65,11 @@ const RANGES = [
 
 type RangeId = (typeof RANGES)[number]["id"];
 
+const BASES: { id: Basis; label: string; hint: string }[] = [
+  { id: "consolidated", label: "Group", hint: "The company and its subsidiaries, line by line" },
+  { id: "individual", label: "Parent", hint: "The parent company alone, subsidiaries equity-accounted" },
+];
+
 function Stat({ label, value, hint, tone }: { label: string; value: string; hint?: string; tone?: string }) {
   return (
     <div className="flex items-baseline justify-between gap-3 border-b border-border/50 py-1.5" title={hint}>
@@ -68,14 +83,24 @@ export function PeruCompany({
   quote,
   years,
   statementYears,
+  filer,
 }: {
   quote: BvlQuote;
   years: BvlYear[];
   statementYears: number[];
+  /** The issuer behind this ticker in public/bvl/eeff/index.json, if any */
+  filer: EeffIndexEntry | null;
 }) {
   const [series, setSeries] = useState<BvlSeriesJson | null>(null);
   const [missing, setMissing] = useState(false);
   const [range, setRange] = useState<RangeId>("5y");
+  const [eeff, setEeff] = useState<EeffIssuer | null>(null);
+  // Group figures where the company files them, since that is the business;
+  // the parent-only column is a click away. Derived rather than initialised,
+  // because the filings index arrives a tick after the first render and a
+  // useState initialiser would have frozen the default at parent-only.
+  const [chosenBasis, setChosenBasis] = useState<Basis | null>(null);
+  const basis: Basis = chosenBasis ?? (filer?.hasConsolidated ? "consolidated" : "individual");
 
   useEffect(() => {
     let cancelled = false;
@@ -88,12 +113,52 @@ export function PeruCompany({
     };
   }, [quote.nemonico]);
 
+  useEffect(() => {
+    if (!filer) return;
+    let cancelled = false;
+    fetch(`/bvl/eeff/${filer.rpjCode}.json`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+      .then((json) => !cancelled && setEeff(json))
+      .catch(() => !cancelled && setEeff(null));
+    return () => {
+      cancelled = true;
+    };
+  }, [filer]);
+
   // Guard against a series left over from another company, since the fetch
   // resolves after the one that asked for it may have changed
   const bars = series?.nemonico === quote.nemonico ? series : null;
+  const filed = eeff?.rpjCode === filer?.rpjCode ? eeff : null;
+  const periods: EeffPeriod[] = (filed ? filed[basis] : []) ?? [];
+  const fullYears = periods.filter((p) => p.full);
+  const period = latestFull(periods);
+  const cf = cashflow(period);
+  const bs = balance(period);
+  const pl = income(period);
+  // The filings of a company that reports in dollars cannot be divided by a
+  // price in soles, and three of the big miners do report in dollars
+  const sameCurrency = period != null && period.currency === quote.currency;
+  // Shares in issue for the filed year, all classes: from the bulletin where
+  // it printed a sound count and from capital issued where it did not
+  const sharesByYear = useMemo(
+    () => new Map((filed?.shares ?? []).map((x) => [x.year, x])),
+    [filed],
+  );
+  const issued = (period && sharesByYear.get(period.year)) || null;
+  const perShare = (value: number | null) =>
+    value != null && issued?.shares ? value / issued.shares : null;
 
-  const latest = years.length ? years[years.length - 1] : null;
+  // The bulletin's own count is unusable for some companies, so the figures
+  // on this page use the repaired one wherever the filings supply it
+  const repair = (y: BvlYear): BvlYear => {
+    const fixed = sharesByYear.get(y.year)?.shares;
+    return fixed == null ? y : { ...y, sharesAllClasses: fixed };
+  };
+  const latest = years.length ? repair(years[years.length - 1]) : null;
   const f = figures(latest, quote);
+  const fcfYield = sameCurrency && cf.free != null && f.marketCap ? cf.free / f.marketCap : null;
+  const payoutYield =
+    sameCurrency && cf.returned != null && f.marketCap ? cf.returned / f.marketCap : null;
 
   const chart = useMemo(() => {
     if (!bars?.bars.length) return [];
@@ -127,11 +192,13 @@ export function PeruCompany({
   // Earnings per share for each filed year, so the table can show the trend
   const rows = useMemo(
     () =>
-      years.map((y) => {
+      years.map((year) => {
+        const fixed = sharesByYear.get(year.year)?.shares;
+        const y = fixed == null ? year : { ...year, sharesAllClasses: fixed };
         const g = figures(y, null);
         return { y, eps: g.eps, bvps: g.bvps, roe: g.roe };
       }),
-    [years]
+    [years, sharesByYear]
   );
   const epsFirst = rows.find((r) => r.eps != null)?.eps ?? null;
   const epsLast = [...rows].reverse().find((r) => r.eps != null)?.eps ?? null;
@@ -242,6 +309,35 @@ export function PeruCompany({
         </CardContent>
       </Card>
 
+      {/* ── Which set of accounts ── */}
+      {filed && (
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex gap-1">
+            {BASES.map((b) => {
+              const has = (filed[b.id] ?? []).length > 0;
+              return (
+                <Button
+                  key={b.id}
+                  size="sm"
+                  variant={basis === b.id ? "default" : "outline"}
+                  disabled={!has}
+                  title={has ? b.hint : "Not filed on this basis"}
+                  onClick={() => setChosenBasis(b.id)}
+                >
+                  {b.label}
+                </Button>
+              );
+            })}
+          </div>
+          <span className="text-xs text-muted-foreground">
+            {TEMPLATE_NAMES[filed.template] ?? "Filer"} template
+            {period && ` · ${fullYears.length} filed years to ${period.year}`}
+            {period && !period.full && ` (Q${period.quarter}, year in progress)`}
+            {period && ` · reported in ${period.currency === "USD" ? "US dollars" : "soles"}`}
+          </span>
+        </div>
+      )}
+
       {/* ── The numbers ── */}
       <div className="grid gap-6 md:grid-cols-3">
         <Card>
@@ -271,6 +367,11 @@ export function PeruCompany({
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Valuation</CardTitle>
+            <p className="text-xs text-muted-foreground">
+              On the bulletin&apos;s parent-company accounts, in soles. The cards below use the
+              filings themselves, on the basis chosen above and in the currency the company
+              reports in, so the two sets of figures need not agree.
+            </p>
           </CardHeader>
           <CardContent className="pt-0">
             <Stat
@@ -312,14 +413,221 @@ export function PeruCompany({
         </Card>
       </div>
 
+      {/* ── Cash ── */}
+      {period && (
+        <div className="grid gap-6 md:grid-cols-3">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Cash, FY{period.year}</CardTitle>
+            </CardHeader>
+            <CardContent className="pt-0">
+              <Stat label="Operating cash flow" value={fmtMoney(cf.operating, period.currency)} />
+              <Stat
+                label="Capital spending"
+                value={fmtMoney(cf.capex, period.currency)}
+                hint="Property, plant and equipment plus intangibles"
+              />
+              <Stat
+                label="Free cash flow"
+                value={fmtMoney(cf.free, period.currency)}
+                tone={cf.free == null ? undefined : cf.free >= 0 ? "text-emerald-500" : "text-red-500"}
+              />
+              <Stat
+                label="Cash conversion"
+                value={cf.conversion == null ? "—" : `${cf.conversion.toFixed(2)}×`}
+                hint="Operating cash flow over net profit. Near or above 1 means the profit arrived."
+                tone={cf.conversion == null ? undefined : cf.conversion >= 0.8 ? "text-emerald-500" : "text-yellow-500"}
+              />
+              <Stat label="Investing" value={fmtMoney(cf.investing, period.currency)} />
+              <Stat label="Financing" value={fmtMoney(cf.financing, period.currency)} />
+              <Stat label="Cash at year end" value={fmtMoney(cf.cashEnd, period.currency)} />
+              <Stat
+                label="Free cash flow a share"
+                value={fmtPrice(perShare(cf.free), period.currency)}
+                hint={issued ? `Over ${fmtCount(issued.shares)} shares (${issued.source})` : undefined}
+              />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">To shareholders</CardTitle>
+            </CardHeader>
+            <CardContent className="pt-0">
+              <Stat label="Dividends paid" value={fmtMoney(cf.dividends, period.currency)} />
+              <Stat label="Buybacks" value={fmtMoney(cf.buybacks, period.currency)} />
+              <Stat label="Returned in all" value={fmtMoney(cf.returned, period.currency)} />
+              <Stat
+                label="Payout of profit"
+                value={
+                  cf.returned == null || !pl.net || pl.net <= 0 ? "—" : fmtPct(cf.returned / pl.net, 0)
+                }
+                hint="What went out to holders, against the year's net profit"
+              />
+              <Stat
+                label="Payout yield"
+                value={fmtPct(payoutYield)}
+                hint={sameCurrency ? "Against market cap" : "Not shown: filings and quote in different currencies"}
+                tone={pctClass(payoutYield)}
+              />
+              <Stat
+                label="Free cash flow yield"
+                value={fmtPct(fcfYield)}
+                hint={sameCurrency ? "Free cash flow over market cap" : "Not shown: filings and quote in different currencies"}
+                tone={pctClass(fcfYield)}
+              />
+              <Stat label="Acquisitions" value={fmtMoney(cf.acquisitions, period.currency)} />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Balance and margins</CardTitle>
+            </CardHeader>
+            <CardContent className="pt-0">
+              <Stat label="Total assets" value={fmtMoney(bs.assets, period.currency)} />
+              <Stat
+                label="Net profit"
+                value={fmtMoney(pl.net, period.currency)}
+                hint={
+                  pl.netMinorities
+                    ? `Attributable to this company's shareholders; the group earned ${fmtMoney(pl.netGroup, period.currency)}`
+                    : undefined
+                }
+              />
+              <Stat
+                label="Equity"
+                value={fmtMoney(bs.equityOwners, period.currency)}
+                hint={
+                  bs.minorityInterest
+                    ? `Attributable to this company's shareholders; a further ${fmtMoney(bs.minorityInterest, period.currency)} belongs to minorities in subsidiaries`
+                    : undefined
+                }
+              />
+              <Stat label="Borrowings" value={fmtMoney(bs.debt, period.currency)} />
+              <Stat
+                label="Net debt"
+                value={fmtMoney(bs.netDebt, period.currency)}
+                hint="Borrowings less cash"
+                tone={bs.netDebt == null ? undefined : bs.netDebt <= 0 ? "text-emerald-500" : undefined}
+              />
+              <Stat
+                label="Net debt to equity"
+                value={bs.gearing == null ? "—" : `${bs.gearing.toFixed(2)}×`}
+                tone={bs.gearing == null ? undefined : bs.gearing > 2 ? "text-red-500" : undefined}
+              />
+              <Stat label={filed?.template === "F" ? "Net interest income" : "Revenue"}
+                value={fmtMoney(filed?.template === "F" ? pl.netInterestIncome : pl.revenue, period.currency)} />
+              <Stat label="Operating margin" value={fmtPct(pl.operatingMargin)} tone={pctClass(pl.operatingMargin)} />
+              <Stat label="Net margin" value={fmtPct(pl.netMargin)} tone={pctClass(pl.netMargin)} />
+              <Stat label="Return on assets" value={fmtPct(bs.roa)} tone={pctClass(bs.roa)} />
+              <Stat label="Return on equity" value={fmtPct(bs.roe)} tone={pctClass(bs.roe)} />
+              <Stat
+                label="Earnings a share"
+                value={fmtPrice(perShare(pl.net), period.currency)}
+                hint={issued ? `On ${basis === "consolidated" ? "group" : "parent"} profit` : undefined}
+              />
+              <Stat label="Book value a share" value={fmtPrice(perShare(bs.equityOwners), period.currency)} />
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* ── Cash flow by year ── */}
+      {fullYears.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">
+              Cash flow as filed · {basis === "consolidated" ? "group" : "parent company"}
+            </CardTitle>
+            <p className="text-xs text-muted-foreground">
+              From the cash flow statement itself, not reconstructed. Payments are negative, so free
+              cash flow is operating cash flow plus capital spending. Figures in{" "}
+              {fullYears[0].currency === "USD" ? "US dollars" : "soles"}.
+            </p>
+          </CardHeader>
+          <CardContent>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Year</TableHead>
+                    <TableHead className="text-right">
+                      {filed?.template === "F" ? "Net interest income" : "Revenue"}
+                    </TableHead>
+                    <TableHead className="text-right">Net profit</TableHead>
+                    <TableHead className="text-right">Operating cash</TableHead>
+                    <TableHead className="text-right">Capex</TableHead>
+                    <TableHead className="text-right">Free cash flow</TableHead>
+                    <TableHead className="text-right">Conversion</TableHead>
+                    <TableHead className="text-right">Dividends</TableHead>
+                    <TableHead className="text-right">Buybacks</TableHead>
+                    <TableHead className="text-right">Net debt</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {[...fullYears].reverse().map((p) => {
+                    const c = cashflow(p);
+                    const b = balance(p);
+                    const i = income(p);
+                    return (
+                      <TableRow key={p.year}>
+                        <TableCell className="font-mono">{p.year}</TableCell>
+                        <TableCell className="text-right font-mono">
+                          {fmtMoney(filed?.template === "F" ? i.netInterestIncome : i.revenue, p.currency)}
+                        </TableCell>
+                        <TableCell className="text-right font-mono">{fmtMoney(i.net, p.currency)}</TableCell>
+                        <TableCell className="text-right font-mono">{fmtMoney(c.operating, p.currency)}</TableCell>
+                        <TableCell className="text-right font-mono">{fmtMoney(c.capex, p.currency)}</TableCell>
+                        <TableCell
+                          className={`text-right font-mono ${c.free == null ? "" : c.free >= 0 ? "text-emerald-500" : "text-red-500"}`}
+                        >
+                          {fmtMoney(c.free, p.currency)}
+                        </TableCell>
+                        <TableCell className="text-right font-mono text-xs text-muted-foreground">
+                          {c.conversion == null ? "—" : `${c.conversion.toFixed(2)}×`}
+                        </TableCell>
+                        <TableCell className="text-right font-mono">{fmtMoney(c.dividends, p.currency)}</TableCell>
+                        <TableCell className="text-right font-mono">{fmtMoney(c.buybacks, p.currency)}</TableCell>
+                        <TableCell className="text-right font-mono text-xs text-muted-foreground">
+                          {fmtMoney(b.netDebt, p.currency)}
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            </div>
+            <p className="mt-4 text-xs text-muted-foreground">
+              Over {fullYears.length} filed years: operating cash flow{" "}
+              <span className="font-mono">{fmtPct(growth(fullYears, "operatingCashFlow"))}</span> a year,
+              revenue <span className="font-mono">{fmtPct(growth(fullYears, "revenue"))}</span>, equity{" "}
+              <span className="font-mono">{fmtPct(growth(fullYears, "equity"))}</span>.{" "}
+              {issued && issued.source !== "bulletin" && (
+                <>
+                  Per-share figures use <span className="font-mono">{fmtCount(issued.shares)}</span>{" "}
+                  shares, read off capital issued ({issued.source}), because the bulletin&apos;s count
+                  for this company is unusable.{" "}
+                </>
+              )}
+              <a href="/bvl/statements/eeff.csv" className="underline hover:text-foreground">
+                Every account, every filer, as CSV
+              </a>{" "}
+              (filter on <code className="font-mono">{filed?.rpjCode}</code>).
+            </p>
+          </CardContent>
+        </Card>
+      )}
+
       {/* ── Filed figures ── */}
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Filed figures</CardTitle>
           <p className="text-xs text-muted-foreground">
-            Parent-company accounts from the exchange&apos;s quarterly bulletin, in soles. Subsidiaries are
-            equity-accounted, so profit and equity are the shareholders&apos; share. Revenue is the parent&apos;s own
-            and means little for a holding company.
+            Per-share figures, from the exchange&apos;s quarterly bulletin: the only source here that
+            prints a share count, which is why earnings per share and book value come from it rather
+            than from the filings above. Parent-company accounts, so revenue is the parent&apos;s own and
+            means little for a holding company. The group figures are in the tables above.
           </p>
         </CardHeader>
         <CardContent>

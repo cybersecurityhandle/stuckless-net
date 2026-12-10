@@ -18,6 +18,7 @@ import {
   cagr5,
   daysBetween,
   figures,
+  fmtCount,
   fmtMoney,
   fmtPct,
   fmtPrice,
@@ -27,10 +28,15 @@ import {
   type BvlFundamentalsJson,
   type BvlQuote,
   type BvlQuotesJson,
+  type EeffIndexJson,
 } from "@/lib/peru";
 
 // A name that has not printed a trade in a month is a quote, not a market
 const STALE_DAYS = 30;
+
+// The exchange's own holding company, listed on the exchange. Pinned at the
+// top of the board because it is the one name here the site actually follows.
+const FEATURED = "GBVLAC1";
 
 // Years refresh-bvl has written a history file for
 const HISTORY_YEARS = Array.from({ length: new Date().getUTCFullYear() - 2011 }, (_, i) => 2012 + i);
@@ -96,6 +102,7 @@ const COLUMNS: { key: SortKey; label: string; numeric?: boolean }[] = [
 export function PeruBoard() {
   const [data, setData] = useState<BvlQuotesJson | null>(null);
   const [fund, setFund] = useState<BvlFundamentalsJson | null>(null);
+  const [eeff, setEeff] = useState<EeffIndexJson | null>(null);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [sector, setSector] = useState("all");
@@ -119,6 +126,11 @@ export function PeruBoard() {
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
       .then(setFund)
       .catch(() => setFund(null));
+    // The filed statements are a third job again, and the newest of the three
+    fetch("/bvl/eeff/index.json")
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+      .then(setEeff)
+      .catch(() => setEeff(null));
   }, []);
 
   const asOf = data?.asOf ?? null;
@@ -163,6 +175,39 @@ export function PeruBoard() {
     });
   }, [rows, search, sector, liquidOnly]);
 
+  // The featured name trades a few times a year, so the liquidity filter would
+  // hide it. Pinned instead: it leads the table whatever the sort says.
+  const featured = useMemo(() => rows.find((r) => r.q.nemonico === FEATURED) ?? null, [rows]);
+
+  // The bulletin's share count for this one slipped a column, so the table's
+  // P/E and P/B are blank for it. The filings carry group figures and a count
+  // read off capital issued, which is what the card above the table shows.
+  const featuredFiler = useMemo(() => {
+    const rpj = eeff?.byTicker[FEATURED];
+    return (rpj && eeff?.issuers.find((i) => i.rpjCode === rpj)) || null;
+  }, [eeff]);
+
+  const featuredStats = useMemo(() => {
+    const q = featured?.q;
+    const l = featuredFiler?.latest;
+    if (!q || !l) return null;
+    const comparable = l.currency === q.currency;
+    const cap = comparable && q.last && l.shares ? q.last * l.shares : null;
+    const eps = l.netIncome != null && l.shares ? l.netIncome / l.shares : null;
+    const bvps = l.equity != null && l.shares ? l.equity / l.shares : null;
+    return {
+      ...l,
+      cap,
+      eps,
+      bvps,
+      pe: cap && l.netIncome && l.netIncome > 0 ? cap / l.netIncome : null,
+      pb: cap && l.equity && l.equity > 0 ? cap / l.equity : null,
+      roe: l.netIncome != null && l.equity ? l.netIncome / l.equity : null,
+      fcfYield: cap && l.freeCashFlow != null ? l.freeCashFlow / cap : null,
+      divYield: cap && l.dividendsPaid != null ? -l.dividendsPaid / cap : null,
+    };
+  }, [featured, featuredFiler]);
+
   const sorted = useMemo(() => {
     const dir = sortAsc ? 1 : -1;
     return [...filtered].sort((a, b) => {
@@ -204,6 +249,21 @@ export function PeruBoard() {
     });
   }, [filtered, sortKey, sortAsc]);
 
+  const listed = useMemo(() => {
+    if (!featured) return sorted;
+    const rest = sorted.filter((r) => r.q.nemonico !== FEATURED);
+    // Only pinned where it belongs: a search or a sector the name misses
+    // should still exclude it
+    const needle = search.trim().toLowerCase();
+    const matchesSearch =
+      !needle ||
+      featured.q.nemonico.toLowerCase().includes(needle) ||
+      featured.q.name.toLowerCase().includes(needle) ||
+      featured.q.shortName.toLowerCase().includes(needle);
+    const matchesSector = sector === "all" || featured.q.sector === sector;
+    return matchesSearch && matchesSector ? [featured, ...rest] : rest;
+  }, [sorted, featured, search, sector]);
+
   function handleSort(key: SortKey) {
     if (key === sortKey) setSortAsc(!sortAsc);
     else {
@@ -211,6 +271,11 @@ export function PeruBoard() {
       setSortAsc(key === "nemonico" || key === "name" || key === "sector");
     }
   }
+
+  const filerOf = (nemonico: string) => {
+    const rpj = eeff?.byTicker[nemonico];
+    return (rpj && eeff?.issuers.find((i) => i.rpjCode === rpj)) || null;
+  };
 
   const chosen = selected ? data?.quotes.find((q) => q.nemonico === selected) : null;
   if (selected && data) {
@@ -231,6 +296,7 @@ export function PeruBoard() {
         quote={chosen}
         years={fund?.companies[chosen.nemonico]?.years ?? []}
         statementYears={fund?.years ?? []}
+        filer={filerOf(chosen.nemonico)}
       />
     );
   }
@@ -242,9 +308,11 @@ export function PeruBoard() {
         <p className="max-w-3xl text-sm text-muted-foreground">
           Every share listed on the BVL&apos;s own boards, priced from the exchange&apos;s public feed.
           Yahoo serves no data for Lima tickers, so nothing here comes through the usual stock page.
-          Earnings and equity come from the exchange&apos;s quarterly bulletin, which republishes what
-          Peruvian issuers file with the SMV. These are parent-company accounts, where subsidiaries are
-          equity-accounted, so the profit and equity are the ones attributable to shareholders.
+          The multiples in this table come from the exchange&apos;s quarterly bulletin, which prints
+          parent-company accounts: subsidiaries are equity-accounted, so profit and equity are the
+          shareholders&apos; share. Open a ticker for the filings themselves, where the balance sheet,
+          income statement and cash flow statement are available on both the parent and the group
+          basis, back to 2011.
         </p>
         {asOf && (
           <p className="text-xs text-muted-foreground">
@@ -263,11 +331,83 @@ export function PeruBoard() {
 
       {!data && !error && <p className="py-10 text-center text-sm text-muted-foreground">Loading…</p>}
 
+      {featured && (
+        <Card className="border-emerald-500/30">
+          <CardHeader className="pb-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <CardTitle className="text-base">
+                <a href={`/peru?ticker=${featured.q.nemonico}`} className="hover:text-emerald-400 hover:underline">
+                  {featured.q.shortName}
+                </a>{" "}
+                <span className="font-mono text-sm font-normal text-muted-foreground">
+                  {featured.q.nemonico}
+                </span>
+              </CardTitle>
+              <Badge variant="outline" className="border-emerald-500/40 text-emerald-500">
+                The exchange itself
+              </Badge>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {featured.q.name}. The holding company that runs this market, listed on it. It trades a
+              handful of times a year, so the liquidity filter would otherwise hide it.
+              {featuredStats &&
+                ` Figures below are the ${featuredStats.basis === "consolidated" ? "group" : "parent"} accounts for ${featuredStats.year}.`}
+            </p>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-6">
+              {[
+                { label: "Last", value: fmtPrice(featured.q.last, featured.q.currency) },
+                { label: "1 year", value: fmtPct(featured.ret1y), tone: pctClass(featured.ret1y) },
+                { label: "5y p.a.", value: fmtPct(featured.cagr5y), tone: pctClass(featured.cagr5y) },
+                {
+                  label: "Market cap",
+                  value: fmtMoney(featuredStats?.cap ?? null, featured.q.currency),
+                },
+                { label: "P/E", value: featuredStats?.pe == null ? "—" : featuredStats.pe.toFixed(1) },
+                { label: "P/B", value: featuredStats?.pb == null ? "—" : featuredStats.pb.toFixed(2) },
+                { label: "Revenue", value: fmtMoney(featuredStats?.revenue ?? null) },
+                { label: "Net profit", value: fmtMoney(featuredStats?.netIncome ?? null) },
+                {
+                  label: "ROE",
+                  value: fmtPct(featuredStats?.roe ?? null),
+                  tone: pctClass(featuredStats?.roe ?? null),
+                },
+                { label: "Free cash flow", value: fmtMoney(featuredStats?.freeCashFlow ?? null) },
+                {
+                  label: "FCF yield",
+                  value: fmtPct(featuredStats?.fcfYield ?? null),
+                  tone: pctClass(featuredStats?.fcfYield ?? null),
+                },
+                {
+                  label: "Dividend yield",
+                  value: fmtPct(featuredStats?.divYield ?? null),
+                  tone: pctClass(featuredStats?.divYield ?? null),
+                },
+              ].map((stat) => (
+                <div key={stat.label}>
+                  <div className="text-xs text-muted-foreground">{stat.label}</div>
+                  <div className={`font-mono text-lg ${stat.tone ?? ""}`}>{stat.value}</div>
+                </div>
+              ))}
+            </div>
+            {featuredStats?.sharesSource && featuredStats.sharesSource !== "bulletin" && (
+              <p className="text-xs text-muted-foreground">
+                Per-share figures use{" "}
+                <span className="font-mono">{fmtCount(featuredStats.shares)}</span> shares, read
+                off capital issued ({featuredStats.sharesSource}): the bulletin&apos;s own count for
+                this company is unusable.
+              </p>
+            )}
+          </CardContent>
+        </Card>
+      )}
+
       {data && (
         <Card>
           <CardHeader className="gap-4">
             <CardTitle className="text-base">
-              {sorted.length} of {data.count} instruments
+              {listed.length} of {data.count} instruments
             </CardTitle>
             <div className="flex flex-wrap items-center gap-3">
               <Input
@@ -316,8 +456,17 @@ export function PeruBoard() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {sorted.map(({ q, ret1y, cagr5y, stale, eps, pe, pb, roe, fiscalYear }) => (
-                    <TableRow key={q.nemonico} className={stale ? "opacity-60" : undefined}>
+                  {listed.map(({ q, ret1y, cagr5y, stale, eps, pe, pb, roe, fiscalYear }) => (
+                    <TableRow
+                      key={q.nemonico}
+                      className={
+                        q.nemonico === FEATURED
+                          ? "bg-emerald-500/5"
+                          : stale
+                            ? "opacity-60"
+                            : undefined
+                      }
+                    >
                       <TableCell className="font-mono font-bold">
                         {/* Plain <a>: a full-document GET survives the version
                             skew the nightly refresh deploys cause */}
