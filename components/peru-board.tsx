@@ -15,6 +15,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { PeruCompany } from "@/components/peru-company";
 import { PeruScreen } from "@/components/peru-screen";
+import { PeruWatchlist } from "@/components/peru-watchlist";
 import {
   cagr5,
   daysBetween,
@@ -110,7 +111,7 @@ export function PeruBoard() {
   const [liquidOnly, setLiquidOnly] = useState(true);
   // Local state, not a query string: this page is unlisted and a shareable
   // /peru?view=screen URL is one more thing to leak
-  const [view, setView] = useState<"board" | "screen">("board");
+  const [view, setView] = useState<"board" | "screen" | "watchlist">("board");
   const [sortKey, setSortKey] = useState<SortKey>("turnover");
   const [sortAsc, setSortAsc] = useState(false);
   // Deep link: /peru?ticker=ALICORC1 opens that company, the same convention
@@ -327,19 +328,20 @@ export function PeruBoard() {
       </div>
 
       <div className="flex gap-1">
-        {(["board", "screen"] as const).map((v) => (
+        {(["board", "screen", "watchlist"] as const).map((v) => (
           <Button
             key={v}
             size="sm"
             variant={view === v ? "default" : "outline"}
             onClick={() => setView(v)}
           >
-            {v === "board" ? "Board" : "Screen"}
+            {v === "board" ? "Board" : v === "screen" ? "Screen" : "Watchlist"}
           </Button>
         ))}
       </div>
 
       {view === "screen" && <PeruScreen data={data} fund={fund} eeff={eeff} />}
+      {view === "watchlist" && <PeruWatchlist data={data} fund={fund} eeff={eeff} />}
 
       {view === "board" && error && (
         <div className="py-10 text-center text-sm text-muted-foreground space-y-2">
