@@ -45,6 +45,23 @@ interface BvlQuote {
   close5y: number | null;
 }
 
+interface BvlYear {
+  year: number;
+  equity: number | null;
+  netIncome: number | null;
+  revenue: number | null;
+  shares: number | null;
+  sharesAllClasses: number | null;
+}
+
+interface BvlFundamentalsJson {
+  updated: string;
+  note: string;
+  years: number[];
+  count: number;
+  companies: Record<string, { name: string; years: BvlYear[] }>;
+}
+
 interface BvlQuotesJson {
   updated: string;
   source: string;
@@ -59,6 +76,9 @@ interface BvlQuotesJson {
 
 // A name that has not printed a trade in a month is a quote, not a market
 const STALE_DAYS = 30;
+
+// Years refresh-bvl has written a history file for
+const HISTORY_YEARS = Array.from({ length: new Date().getUTCFullYear() - 2011 }, (_, i) => 2012 + i);
 
 function sym(currency: string) {
   return currency === "USD" ? "$" : "S/";
@@ -137,6 +157,9 @@ type SortKey =
   | "ret1y"
   | "cagr5y"
   | "range"
+  | "pe"
+  | "pb"
+  | "roe"
   | "turnover"
   | "sessions";
 
@@ -149,6 +172,9 @@ const COLUMNS: { key: SortKey; label: string; numeric?: boolean }[] = [
   { key: "ret1y", label: "1y", numeric: true },
   { key: "cagr5y", label: "5y p.a.", numeric: true },
   { key: "range", label: "52w range", numeric: true },
+  { key: "pe", label: "P/E", numeric: true },
+  { key: "pb", label: "P/B", numeric: true },
+  { key: "roe", label: "ROE", numeric: true },
   { key: "turnover", label: "Traded", numeric: true },
   { key: "sessions", label: "History", numeric: true },
 ];
@@ -157,6 +183,7 @@ const COLUMNS: { key: SortKey; label: string; numeric?: boolean }[] = [
 
 export function PeruBoard() {
   const [data, setData] = useState<BvlQuotesJson | null>(null);
+  const [fund, setFund] = useState<BvlFundamentalsJson | null>(null);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [sector, setSector] = useState("all");
@@ -169,20 +196,42 @@ export function PeruBoard() {
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
       .then(setData)
       .catch(() => setError("Could not load public/bvl/quotes.json. Run npm run refresh-bvl."));
+    // Fundamentals are a separate quarterly job; the board still works without them
+    fetch("/bvl/fundamentals.json")
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+      .then(setFund)
+      .catch(() => setFund(null));
   }, []);
 
   const asOf = data?.asOf ?? null;
 
   const rows = useMemo(() => {
     if (!data) return [];
-    return data.quotes.map((q) => ({
-      q,
-      ret1y: ret(q.last, q.close1y),
-      cagr5y: cagr5(q.last, q.close5y),
-      range: rangePos(q),
-      stale: !!(asOf && q.lastDate && daysBetween(asOf, q.lastDate) > STALE_DAYS),
-    }));
-  }, [data, asOf]);
+    return data.quotes.map((q) => {
+      const years = fund?.companies[q.nemonico]?.years ?? [];
+      const latest = years.length ? years[years.length - 1] : null;
+      const shares = latest?.sharesAllClasses ?? null;
+      const eps = latest?.netIncome != null && shares ? latest.netIncome / shares : null;
+      const bvps = latest?.equity != null && shares ? latest.equity / shares : null;
+      const roe =
+        latest?.netIncome != null && latest.equity ? latest.netIncome / latest.equity : null;
+      // The bulletin reports in soles; a dollar-quoted line would need an FX
+      // rate to compare, so those keep the figures and skip the multiples
+      const comparable = q.currency === "PEN";
+      return {
+        q,
+        ret1y: ret(q.last, q.close1y),
+        cagr5y: cagr5(q.last, q.close5y),
+        range: rangePos(q),
+        stale: !!(asOf && q.lastDate && daysBetween(asOf, q.lastDate) > STALE_DAYS),
+        fiscalYear: latest?.year ?? null,
+        eps,
+        roe,
+        pe: comparable && eps && eps > 0 && q.last ? q.last / eps : null,
+        pb: comparable && bvps && bvps > 0 && q.last ? q.last / bvps : null,
+      };
+    });
+  }, [data, fund, asOf]);
 
   const sectors = useMemo(
     () => [...new Set(rows.map((r) => r.q.sector).filter(Boolean) as string[])].sort(),
@@ -224,6 +273,15 @@ export function PeruBoard() {
         case "range":
           [av, bv] = [a.range, b.range];
           break;
+        case "pe":
+          [av, bv] = [a.pe, b.pe];
+          break;
+        case "pb":
+          [av, bv] = [a.pb, b.pb];
+          break;
+        case "roe":
+          [av, bv] = [a.roe, b.roe];
+          break;
         default:
           [av, bv] = [a.q[sortKey] as number | null, b.q[sortKey] as number | null];
       }
@@ -250,8 +308,9 @@ export function PeruBoard() {
         <p className="max-w-3xl text-sm text-muted-foreground">
           Every share listed on the BVL&apos;s own boards, priced from the exchange&apos;s public feed.
           Yahoo serves no data for Lima tickers, so nothing here comes through the usual stock page.
-          Prices only: Peruvian issuers file with the SMV rather than the SEC, so there are no earnings,
-          margins or per-share figures behind these names yet.
+          Earnings and equity come from the exchange&apos;s quarterly bulletin, which republishes what
+          Peruvian issuers file with the SMV. These are parent-company accounts, where subsidiaries are
+          equity-accounted, so the profit and equity are the ones attributable to shareholders.
         </p>
         {asOf && (
           <p className="text-xs text-muted-foreground">
@@ -323,7 +382,7 @@ export function PeruBoard() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {sorted.map(({ q, ret1y, cagr5y, stale }) => (
+                  {sorted.map(({ q, ret1y, cagr5y, stale, eps, pe, pb, roe, fiscalYear }) => (
                     <TableRow key={q.nemonico} className={stale ? "opacity-60" : undefined}>
                       <TableCell className="font-mono font-bold">
                         {q.nemonico}
@@ -353,6 +412,20 @@ export function PeruBoard() {
                           <RangeBar q={q} />
                         </div>
                       </TableCell>
+                      <TableCell
+                        className="text-right font-mono"
+                        title={
+                          pe == null
+                            ? q.currency === "PEN"
+                              ? "No filed earnings for this line"
+                              : "Quoted in dollars, earnings filed in soles"
+                            : `FY${fiscalYear} earnings of ${fmtPrice(eps, "PEN")} a share`
+                        }
+                      >
+                        {pe == null ? "—" : pe.toFixed(1)}
+                      </TableCell>
+                      <TableCell className="text-right font-mono">{pb == null ? "—" : pb.toFixed(2)}</TableCell>
+                      <TableCell className={`text-right font-mono ${pctClass(roe)}`}>{fmtPct(roe, 0)}</TableCell>
                       <TableCell className="text-right font-mono text-xs text-muted-foreground">
                         {fmtMoney(q.turnover)}
                       </TableCell>
@@ -372,12 +445,52 @@ export function PeruBoard() {
       )}
 
       {data && (
-        <p className="text-xs text-muted-foreground">
-          Source: the Lima exchange&apos;s own public feed ({data.api}), refreshed by{" "}
+        <div className="space-y-2 text-xs text-muted-foreground">
+          <p>
+            <span className="font-medium text-foreground">Files:</span>{" "}
+            <a href="/bvl/quotes.json" className="underline hover:text-foreground">quotes.json</a>
+            {" · "}
+            <a href="/bvl/fundamentals.json" className="underline hover:text-foreground">fundamentals.json</a>
+            {" · "}
+            daily OHLCV{" "}
+            {HISTORY_YEARS.map((y, i) => (
+              <span key={y}>
+                {i > 0 && " "}
+                <a href={`/bvl/history/${y}.csv`} className="underline hover:text-foreground">{y}</a>
+              </span>
+            ))}
+            {fund && (
+              <>
+                {" · "}
+                full statements{" "}
+                {fund.years.map((y, i) => (
+                  <span key={y}>
+                    {i > 0 && " "}
+                    <a href={`/bvl/statements/${y}.csv`} className="underline hover:text-foreground">{y}</a>
+                  </span>
+                ))}
+              </>
+            )}
+          </p>
+        <p>
+          Prices from the Lima exchange&apos;s own public feed ({data.api}), refreshed by{" "}
           <code className="font-mono">npm run refresh-bvl</code>. Turnover is in soles for every instrument,
-          including the ones quoted in dollars. Returns use the last traded close, which for a thin name can be
-          months old.
+          including the ones quoted in dollars, and returns use the last traded close, which for a thin name
+          can be months old.
+          {fund && (
+            <>
+              {" "}
+              P/E, P/B and ROE come from the exchange&apos;s &quot;Estados Financieros Comparados&quot; bulletin
+              ({fund.years[0]} to {fund.years[fund.years.length - 1]}, {fund.count} companies), read by{" "}
+              <code className="font-mono">npm run refresh-bvl-fundamentals</code> each quarter. Earnings are the
+              last full financial year, not trailing twelve months, and per-share figures divide by every class
+              of share a company lists. A line quoted in dollars shows no multiples, since the filings are in
+              soles. The statement files carry every line item the bulletin prints, about 85 accounts a
+              company, for whatever a later question needs.
+            </>
+          )}
         </p>
+        </div>
       )}
     </div>
   );
