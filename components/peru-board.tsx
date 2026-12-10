@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { PeruCompany } from "@/components/peru-company";
+import { PeruScreen } from "@/components/peru-screen";
 import {
   cagr5,
   daysBetween,
@@ -107,6 +108,9 @@ export function PeruBoard() {
   const [search, setSearch] = useState("");
   const [sector, setSector] = useState("all");
   const [liquidOnly, setLiquidOnly] = useState(true);
+  // Local state, not a query string: this page is unlisted and a shareable
+  // /peru?view=screen URL is one more thing to leak
+  const [view, setView] = useState<"board" | "screen">("board");
   const [sortKey, setSortKey] = useState<SortKey>("turnover");
   const [sortAsc, setSortAsc] = useState(false);
   // Deep link: /peru?ticker=ALICORC1 opens that company, the same convention
@@ -322,16 +326,33 @@ export function PeruBoard() {
         )}
       </div>
 
-      {error && (
+      <div className="flex gap-1">
+        {(["board", "screen"] as const).map((v) => (
+          <Button
+            key={v}
+            size="sm"
+            variant={view === v ? "default" : "outline"}
+            onClick={() => setView(v)}
+          >
+            {v === "board" ? "Board" : "Screen"}
+          </Button>
+        ))}
+      </div>
+
+      {view === "screen" && <PeruScreen data={data} fund={fund} eeff={eeff} />}
+
+      {view === "board" && error && (
         <div className="py-10 text-center text-sm text-muted-foreground space-y-2">
           <p>{error}</p>
           <p className="inline-block rounded bg-muted px-3 py-1 font-mono">npm run refresh-bvl</p>
         </div>
       )}
 
-      {!data && !error && <p className="py-10 text-center text-sm text-muted-foreground">Loading…</p>}
+      {view === "board" && !data && !error && (
+        <p className="py-10 text-center text-sm text-muted-foreground">Loading…</p>
+      )}
 
-      {featured && (
+      {view === "board" && featured && (
         <Card className="border-emerald-500/30">
           <CardHeader className="pb-3">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -403,7 +424,7 @@ export function PeruBoard() {
         </Card>
       )}
 
-      {data && (
+      {view === "board" && data && (
         <Card>
           <CardHeader className="gap-4">
             <CardTitle className="text-base">
@@ -531,7 +552,7 @@ export function PeruBoard() {
         </Card>
       )}
 
-      {data && (
+      {view === "board" && data && (
         <div className="space-y-2 text-xs text-muted-foreground">
           <p>
             <span className="font-medium text-foreground">Files:</span>{" "}

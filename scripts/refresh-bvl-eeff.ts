@@ -55,6 +55,7 @@ import { COMMON_FIELDS, TEMPLATES } from "./bvl-accounts";
 import {
   balance,
   cashflow,
+  growth,
   income,
   latestFull,
   shareCount,
@@ -323,6 +324,46 @@ async function filings(rpj: string, year: number, type: number): Promise<Documen
   return out;
 }
 
+/**
+ * Whether the bulletin's share count covers the whole company.
+ *
+ * It usually does, and then it is the count to divide by. The failure is
+ * particular to this exchange: a company lists a minority class of non-voting
+ * "acciones de inversion" and leaves its common shares unlisted, and the
+ * bulletin counts only the listed class. Dividing the whole company's equity
+ * by it prints a price-to-book of a few hundredths, which reads as deep value
+ * and is an artefact. Gloria, Michell, El Comercio and Concesur all do this.
+ *
+ * Roundness of par does not catch it. Peruvian capital accounts were restated
+ * for inflation, so par is rarely round even when nothing is wrong: Luz del
+ * Sur comes to 0.68 a share and Interbank to 0.154.
+ *
+ * What does catch it is the capital account itself. The filings carry common
+ * capital and investment-share capital on separate lines, so where both are
+ * material and every class this company lists is of one kind, the other kind
+ * is missing from the count and the company cannot be valued from its price.
+ * A ticker ends in C or I for comun or inversion by convention here, and the
+ * character before the trailing digits is the one that says which.
+ */
+function issuedShares(period: EeffPeriod, counted: number | null, tickers: string[]) {
+  const common = period.values.capital ?? 0;
+  const investment = period.values.investmentShares ?? 0;
+  const total = common + investment;
+  if (!counted) return { sharesIssued: null, par: null };
+
+  const bothKinds = common > 0 && investment > 0;
+  const material = bothKinds && Math.min(common, investment) / total > 0.02;
+  if (material) {
+    const kinds = new Set(tickers.map((t) => t.replace(/\d+$/, "").slice(-1)));
+    // Every listed class the same kind, so the other kind is unlisted and the
+    // count that came back cannot be the whole company
+    if (kinds.size === 1 && (kinds.has("C") || kinds.has("I"))) {
+      return { sharesIssued: null, par: null };
+    }
+  }
+  return { sharesIssued: counted, par: total ? total / counted : null };
+}
+
 /** Run `work` over `items` with at most `limit` in flight, keeping order. */
 async function pool<T, R>(items: T[], limit: number, work: (item: T) => Promise<R>): Promise<R[]> {
   const out = new Array<R>(items.length);
@@ -531,6 +572,18 @@ async function main() {
     const top = latestFull(bases[preferred]);
     const topShares = top ? shares.find((s) => s.year === top.year) : undefined;
     const cf = cashflow(top);
+    const bs = balance(top);
+    const full = bases[preferred].filter((p) => p.full);
+
+    // Return on equity across the recent filed years: one good year says
+    // nothing, and the worst year says whether the business ever breaks
+    const roes: number[] = [];
+    for (const p of full.slice(-6)) {
+      const b = balance(p);
+      if (b.roe != null) roes.push(b.roe);
+    }
+    const sortedRoes = [...roes].sort((a, b) => a - b);
+
     const latest = top
       ? {
           year: top.year,
@@ -538,13 +591,23 @@ async function main() {
           currency: top.currency,
           shares: topShares?.shares ?? null,
           sharesSource: topShares?.source ?? null,
+          ...issuedShares(top, topShares?.shares ?? null, target.tickers),
           revenue: income(top).revenue,
           netIncome: income(top).net,
-          equity: balance(top).equity,
+          equity: bs.equityOwners,
           operatingCashFlow: cf.operating,
           freeCashFlow: cf.free,
           dividendsPaid: cf.dividends,
           buybacks: cf.buybacks,
+          netDebt: bs.netDebt,
+          roeMedian: sortedRoes.length ? sortedRoes[Math.floor(sortedRoes.length / 2)] : null,
+          roeMin: sortedRoes.length ? sortedRoes[0] : null,
+          roeYears: sortedRoes.length,
+          conversion: cf.conversion,
+          gearing: bs.gearing,
+          revenueCagr: growth(full, "revenue"),
+          cashFlowCagr: growth(full, "operatingCashFlow"),
+          filedYears: full.length,
         }
       : null;
 

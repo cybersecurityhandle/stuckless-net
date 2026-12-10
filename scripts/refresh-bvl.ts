@@ -123,6 +123,15 @@ export interface BvlQuote {
   /** Close one and five years back, for a return a page can show */
   close1y: number | null;
   close5y: number | null;
+  /**
+   * Median turnover in soles on the sessions this line actually traded, over
+   * the last two years. On this board liquidity decides what is investable
+   * long before valuation does: the deepest name turns over about a million
+   * soles a day and most of the board turns over nothing at all.
+   */
+  turnoverMedian: number | null;
+  /** Sessions with a trade in the last year */
+  tradedDays1y: number;
 }
 
 export interface BvlQuotesJson {
@@ -326,12 +335,19 @@ async function main() {
   }
 
   const yearAgo = shift(today, -365);
+  const twoAgo = shift(today, -2 * 365);
   const fiveAgo = shift(today, -5 * 365);
   const quotes: BvlQuote[] = [];
   for (const r of local) {
     const nemonico = r.nemonico!;
     const sorted = [...(closes.get(nemonico) ?? new Map<string, Bar>())].sort((a, b) => (a[0] < b[0] ? -1 : 1));
     const window = sorted.filter(([d]) => d >= yearAgo).map(([, b]) => b);
+    // Turnover on days that traded, not an average over an empty calendar
+    const turnovers = sorted
+      .filter(([d]) => d >= twoAgo)
+      .map(([, b]) => b.turnover)
+      .filter((t): t is number => t != null && t > 0)
+      .sort((a, b) => a - b);
     const lows = window.map((b) => b.low ?? b.close);
     const highs = window.map((b) => b.high ?? b.close);
     const newest = sorted.length ? sorted[sorted.length - 1] : null;
@@ -369,6 +385,8 @@ async function main() {
       high52: highs.length ? Math.max(...highs) : null,
       close1y: closeAsOf(sorted, yearAgo),
       close5y: closeAsOf(sorted, fiveAgo),
+      turnoverMedian: turnovers.length ? turnovers[Math.floor(turnovers.length / 2)] : null,
+      tradedDays1y: window.filter((b) => b.turnover != null && b.turnover > 0).length,
     });
   }
 

@@ -34,6 +34,14 @@ export interface BvlQuote {
   high52: number | null;
   close1y: number | null;
   close5y: number | null;
+  /**
+   * Median turnover in soles on the sessions this line actually traded, over
+   * the last two years. On this board liquidity decides what is investable
+   * long before valuation does.
+   */
+  turnoverMedian: number | null;
+  /** Sessions with a trade in the last year */
+  tradedDays1y: number;
 }
 
 export interface BvlQuotesJson {
@@ -214,6 +222,14 @@ export interface EeffLatest {
   currency: string;
   shares: number | null;
   sharesSource: EeffShares["source"] | null;
+  /**
+   * Every share the company has issued, listed or not, from capital issued
+   * over par. Null where capital and the share count do not reconcile to a
+   * round par, which is the signal that the listed line is a minority class
+   * and the company cannot be valued from it. See `marketCap`.
+   */
+  sharesIssued: number | null;
+  par: number | null;
   revenue: number | null;
   netIncome: number | null;
   equity: number | null;
@@ -221,6 +237,19 @@ export interface EeffLatest {
   freeCashFlow: number | null;
   dividendsPaid: number | null;
   buybacks: number | null;
+  netDebt: number | null;
+  /** Median and worst return on equity over the last six filed years */
+  roeMedian: number | null;
+  roeMin: number | null;
+  roeYears: number;
+  /** Operating cash flow over net profit: did the profit arrive as cash */
+  conversion: number | null;
+  /** Net debt over equity */
+  gearing: number | null;
+  revenueCagr: number | null;
+  cashFlowCagr: number | null;
+  /** Twelve-month filings on this basis */
+  filedYears: number;
 }
 
 export interface EeffIssuer {
@@ -465,4 +494,149 @@ export function shareCount(periods: EeffPeriod[], bulletin: BvlYear[]): EeffShar
     }
   }
   return out;
+}
+
+/* ── Screening ─────────────────────────────────── */
+
+/** Why a listing cannot be valued, or null where it can. */
+export type ScreenBlock =
+  | "no filings"
+  | "never traded"
+  | "not traded recently"
+  | "classes quoted in different currencies"
+  | "quote and filings in different currencies"
+  | "share count does not reconcile to capital issued"
+  | "listed classes are a minority of capital"
+  | null;
+
+export interface ScreenRow {
+  issuer: EeffIndexEntry;
+  /** The most traded line of this issuer, which the row is keyed by */
+  quote: BvlQuote;
+  tickers: string[];
+  blocked: ScreenBlock;
+  /** Sessions since the board's last, for the most recently traded class */
+  stale: number | null;
+  /** Median turnover a day in soles, summed across the issuer's classes */
+  liquidity: number | null;
+  /** Sessions the most active class traded in, over the last year */
+  tradedDays1y: number;
+  /** True where the newest filing is old enough that the price has moved on */
+  staleFilings: boolean;
+  marketCap: number | null;
+  /** Share of issued capital the priced classes account for */
+  coverage: number | null;
+  pe: number | null;
+  pb: number | null;
+  fcfYield: number | null;
+  payoutYield: number | null;
+}
+
+/** ALICORI1 and ALICORC1 are one company; ALICORI1 and ALICORI2 one series. */
+function seriesOf(nemonico: string) {
+  return nemonico.replace(/\d+$/, "");
+}
+
+/**
+ * One row of the screen: what a listing is worth, and whether that can be
+ * said at all.
+ *
+ * Market capitalisation is the sum over every class the company has issued,
+ * each at its own price, because a Lima company often lists several classes
+ * at very different prices: Backus's voting shares trade near ten times its
+ * non-voting ones. A class that is quoted but never trades takes the price of
+ * its own series rather than the company's headline price.
+ *
+ * A row is blocked rather than guessed. The common cases are a company whose
+ * filings are in dollars against a quote in soles, and one whose listed class
+ * is a minority of its capital.
+ */
+export function screenRow(
+  issuer: EeffIndexEntry,
+  quotes: Map<string, BvlQuote>,
+  bulletin: Record<string, { years: BvlYear[] }>,
+  asOf: string | null,
+  staleDays = 45,
+): ScreenRow | null {
+  const listed = issuer.tickers.map((t) => quotes.get(t)).filter((q): q is BvlQuote => !!q);
+  if (!listed.length) return null;
+  const lead = listed.reduce((a, b) => (b.sessions > a.sessions ? b : a));
+
+  const base: ScreenRow = {
+    issuer,
+    quote: lead,
+    tickers: listed.map((q) => q.nemonico),
+    blocked: null,
+    stale: null,
+    liquidity: listed.reduce((n, q) => n + (q.turnoverMedian ?? 0), 0) || null,
+    // The busiest class, not the sum: six classes of one company trading on
+    // the same two hundred days is two hundred days, not twelve hundred
+    tradedDays1y: Math.max(...listed.map((q) => q.tradedDays1y)),
+    staleFilings: false,
+    marketCap: null,
+    coverage: null,
+    pe: null,
+    pb: null,
+    fcfYield: null,
+    payoutYield: null,
+  };
+
+  const latest = issuer.latest;
+  if (!latest) return { ...base, blocked: "no filings" };
+  // A multiple divides today's price by a year that may be long past: some
+  // companies on this board simply stopped filing
+  base.staleFilings = !!asOf && Number(asOf.slice(0, 4)) - latest.year > 2;
+
+  const traded = listed.filter((q) => q.lastDate);
+  if (!traded.length) return { ...base, blocked: "never traded" };
+  const newest = traded.reduce((a, b) => (b.lastDate! > a.lastDate! ? b : a)).lastDate!;
+  base.stale = asOf ? daysBetween(asOf, newest) : null;
+  if (base.stale != null && base.stale > staleDays) return { ...base, blocked: "not traded recently" };
+
+  const currencies = new Set(traded.map((q) => q.currency));
+  if (currencies.size > 1) return { ...base, blocked: "classes quoted in different currencies" };
+  if (!currencies.has(latest.currency)) {
+    return { ...base, blocked: "quote and filings in different currencies" };
+  }
+  if (!latest.sharesIssued) {
+    return { ...base, blocked: "share count does not reconcile to capital issued" };
+  }
+
+  // A price for each series, most traded class first
+  const priceOf = new Map<string, number>();
+  for (const q of [...listed].sort((a, b) => b.sessions - a.sessions)) {
+    if (q.last != null) {
+      const key = seriesOf(q.nemonico);
+      if (!priceOf.has(key)) priceOf.set(key, q.last);
+    }
+  }
+
+  let cap = 0;
+  let counted = 0;
+  for (const q of listed) {
+    const years = bulletin[q.nemonico]?.years ?? [];
+    const shares = [...years].reverse().find((y) => y.shares)?.shares ?? null;
+    if (!shares) continue;
+    counted += shares;
+    const price = priceOf.get(seriesOf(q.nemonico));
+    if (price != null) cap += shares * price;
+  }
+
+  base.coverage = counted / latest.sharesIssued;
+  if (base.coverage < 0.9 || !cap) {
+    return { ...base, blocked: "listed classes are a minority of capital" };
+  }
+
+  const payout =
+    latest.dividendsPaid == null && latest.buybacks == null
+      ? null
+      : -((latest.dividendsPaid ?? 0) + (latest.buybacks ?? 0));
+  return {
+    ...base,
+    marketCap: cap,
+    pe: latest.netIncome && latest.netIncome > 0 ? cap / latest.netIncome : null,
+    pb: latest.equity && latest.equity > 0 ? cap / latest.equity : null,
+    fcfYield: latest.freeCashFlow != null ? latest.freeCashFlow / cap : null,
+    payoutYield: payout != null ? payout / cap : null,
+  };
 }
