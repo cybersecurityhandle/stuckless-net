@@ -32,7 +32,6 @@
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "fs";
 import { join } from "path";
-import { recordStatus } from "./status";
 
 const HOST = "https://dataondemand.bvl.com.pe";
 const BOARD = `${HOST}/v1/stock-quote/market`;
@@ -252,7 +251,6 @@ function closeAsOf(sorted: [string, Bar][], date: string): number | null {
 // ── Main ───────────────────────────────────────────────────────
 
 async function main() {
-  const started = Date.now();
   const only = new Set(
     (process.env.ONLY ?? "").split(",").map((s) => s.trim().toUpperCase()).filter(Boolean)
   );
@@ -425,12 +423,9 @@ async function main() {
       `  ${q.nemonico.padEnd(10)} ${q.shortName.slice(0, 22).padEnd(24)} ${q.currency} ${String(q.last).padStart(8)} ${chg.padStart(8)}  ${q.sessions} sessions from ${q.firstDate}`
     );
   }
-  recordStatus("refresh-bvl", started, true, summary);
 }
 
-const startedAt = Date.now();
 main().catch((err) => {
   console.error(err);
-  recordStatus("refresh-bvl", startedAt, false, err.message);
   process.exit(1);
 });

@@ -40,7 +40,6 @@ import { execFile } from "child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
 import { join } from "path";
 import { promisify } from "util";
-import { recordStatus } from "./status";
 
 const execFileP = promisify(execFile);
 
@@ -263,7 +262,6 @@ function parseRanking(pages: string[]): Map<string, { equity: number | null; rev
 }
 
 async function main() {
-  const started = Date.now();
   const fresh = process.env.FRESH === "1";
   const thisYear = new Date().getUTCFullYear();
   let years: number[];
@@ -378,12 +376,9 @@ async function main() {
   const summary = `BVL fundamentals: ${out.count} companies, ${done.length} years (${done[0]}-${done[done.length - 1]})`;
   console.log(summary);
   for (const f of failed) console.log(`  skipped ${f}`);
-  recordStatus("refresh-bvl-fundamentals", started, true, summary);
 }
 
-const startedAt = Date.now();
 main().catch((err) => {
   console.error(err);
-  recordStatus("refresh-bvl-fundamentals", startedAt, false, err.message);
   process.exit(1);
 });
