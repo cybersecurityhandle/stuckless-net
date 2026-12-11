@@ -1,10 +1,11 @@
 {
- "updated": "2026-12-10T22:42:31.196Z",
+ "updated": "2026-12-11T01:51:21.616Z",
  "source": "https://www.bvl.com.pe/",
  "api": "https://dataondemand.bvl.com.pe",
  "asOf": "2026-12-10",
  "count": 250,
  "traded": 43,
+ "sessions1y": 248,
  "quotes": [
   {
    "nemonico": "AENZAC1",
@@ -34,7 +35,9 @@
    "close1y": 0.315,
    "close5y": 1.47,
    "turnoverMedian": 44085.931,
-   "tradedDays1y": 176
+   "turnoverAvg1y": 60290.169620967696,
+   "tradedDays1y": 176,
+   "tradedDaysAvg": 202.02605982749128
   },
   {
    "nemonico": "AIBC1",
@@ -64,7 +67,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "AIHC1",
@@ -94,7 +99,9 @@
    "close1y": 0.89,
    "close5y": 0.45,
    "turnoverMedian": 9820.79,
-   "tradedDays1y": 31
+   "turnoverAvg1y": 12321.607431451614,
+   "tradedDays1y": 31,
+   "tradedDaysAvg": 55.11722355547351
   },
   {
    "nemonico": "AIPC1",
@@ -124,7 +131,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "ALFINAC1",
@@ -154,7 +163,9 @@
    "close1y": 0.202,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 4
   },
   {
    "nemonico": "ALFINBC1",
@@ -184,7 +195,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "ALICORC1",
@@ -214,7 +227,9 @@
    "close1y": 9.3,
    "close5y": 5.65,
    "turnoverMedian": 180905.11,
-   "tradedDays1y": 244
+   "turnoverAvg1y": 474035.5494354838,
+   "tradedDays1y": 244,
+   "tradedDaysAvg": 244.1590242112986
   },
   {
    "nemonico": "ALICORI1",
@@ -244,7 +259,9 @@
    "close1y": 8.6,
    "close5y": 4.4,
    "turnoverMedian": 34000,
-   "tradedDays1y": 47
+   "turnoverAvg1y": 8217.501028225806,
+   "tradedDays1y": 47,
+   "tradedDaysAvg": 46.319109461966605
   },
   {
    "nemonico": "ANDAHUC1",
@@ -274,7 +291,9 @@
    "close1y": 0.17,
    "close5y": 0.32,
    "turnoverMedian": 25500,
-   "tradedDays1y": 2
+   "turnoverAvg1y": 84.48387096774194,
+   "tradedDays1y": 2,
+   "tradedDaysAvg": 7.015142690739663
   },
   {
    "nemonico": "ANDEXAC1",
@@ -304,7 +323,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "ANDEXBC1",
@@ -334,7 +355,9 @@
    "close1y": 0.5,
    "close5y": 0.38,
    "turnoverMedian": 8000,
-   "tradedDays1y": 9
+   "turnoverAvg1y": 399.33419354838713,
+   "tradedDays1y": 9,
+   "tradedDaysAvg": 3.7162162162162162
   },
   {
    "nemonico": "ASJUANC1",
@@ -364,7 +387,9 @@
    "close1y": 2,
    "close5y": 0.52,
    "turnoverMedian": 9000,
-   "tradedDays1y": 2
+   "turnoverAvg1y": 49.69758064516129,
+   "tradedDays1y": 2,
+   "tradedDaysAvg": 2.2071050642479215
   },
   {
    "nemonico": "ASSAINC1",
@@ -394,7 +419,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "ATACOAC1",
@@ -424,7 +451,9 @@
    "close1y": 0.09,
    "close5y": 0.21,
    "turnoverMedian": 9913.41,
-   "tradedDays1y": 4
+   "turnoverAvg1y": 244.7689112903226,
+   "tradedDays1y": 4,
+   "tradedDaysAvg": 7.641121495327102
   },
   {
    "nemonico": "ATACOBC1",
@@ -454,7 +483,9 @@
    "close1y": 0.131,
    "close5y": 0.138,
    "turnoverMedian": 50967.331,
-   "tradedDays1y": 224
+   "turnoverAvg1y": 114832.3918346774,
+   "tradedDays1y": 224,
+   "tradedDaysAvg": 165.86649550706034
   },
   {
    "nemonico": "AUGUSC1",
@@ -484,7 +515,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "AUNIONC1",
@@ -514,7 +547,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "AUSTRAC1",
@@ -544,7 +579,9 @@
    "close1y": 1.54,
    "close5y": 0.95,
    "turnoverMedian": 16000,
-   "tradedDays1y": 43
+   "turnoverAvg1y": 3681.1613709677417,
+   "tradedDays1y": 43,
+   "tradedDaysAvg": 77.41407829443116
   },
   {
    "nemonico": "AVLASGC1",
@@ -574,7 +611,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "AZZAROC1",
@@ -604,7 +643,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "BACKUAC1",
@@ -634,7 +675,9 @@
    "close1y": 198,
    "close5y": 206,
    "turnoverMedian": 23865,
-   "tradedDays1y": 45
+   "turnoverAvg1y": 10542.585806451612,
+   "tradedDays1y": 45,
+   "tradedDaysAvg": 24.94289924479646
   },
   {
    "nemonico": "BACKUAC2",
@@ -664,7 +707,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "BACKUBC1",
@@ -694,7 +739,9 @@
    "close1y": 199.1,
    "close5y": 190,
    "turnoverMedian": 27300,
-   "tradedDays1y": 67
+   "turnoverAvg1y": 38534.17370967742,
+   "tradedDays1y": 67,
+   "tradedDaysAvg": 42.32175670709298
   },
   {
    "nemonico": "BACKUBC2",
@@ -724,7 +771,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "BACKUSI1",
@@ -754,7 +803,9 @@
    "close1y": 20,
    "close5y": 22.39,
    "turnoverMedian": 97145.61,
-   "tradedDays1y": 236
+   "turnoverAvg1y": 246853.22116935477,
+   "tradedDays1y": 236,
+   "tradedDaysAvg": 194.58188153310104
   },
   {
    "nemonico": "BACKUSI2",
@@ -784,7 +835,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "BAMC1",
@@ -814,7 +867,9 @@
    "close1y": 2.08,
    "close5y": null,
    "turnoverMedian": 88264.4,
-   "tradedDays1y": 16
+   "turnoverAvg1y": 7616.90947580645,
+   "tradedDays1y": 16,
+   "tradedDaysAvg": 14.655831739961759
   },
   {
    "nemonico": "BANCOMC1",
@@ -844,7 +899,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "BANFALC1",
@@ -874,7 +931,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "BBVAC1",
@@ -904,7 +963,9 @@
    "close1y": 1.61,
    "close5y": 1.81,
    "turnoverMedian": 349993.98,
-   "tradedDays1y": 248
+   "turnoverAvg1y": 968513.0058064515,
+   "tradedDays1y": 248,
+   "tradedDaysAvg": 242.10618008435725
   },
   {
    "nemonico": "BCIPEC1",
@@ -934,7 +995,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "BIFC1",
@@ -964,7 +1027,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "BOCPEC1",
@@ -994,7 +1059,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "BPICHC1",
@@ -1024,7 +1091,9 @@
    "close1y": 0.2,
    "close5y": 0.481,
    "turnoverMedian": 6000,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 6.034336583298008
   },
   {
    "nemonico": "BPICHC2",
@@ -1054,7 +1123,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "BPICHPC1",
@@ -1084,7 +1155,9 @@
    "close1y": 0.265,
    "close5y": 0.359,
    "turnoverMedian": 14787.927,
-   "tradedDays1y": 5
+   "turnoverAvg1y": 298.50545161290324,
+   "tradedDays1y": 5,
+   "tradedDaysAvg": 13.458702064896755
   },
   {
    "nemonico": "BRIPLEC1",
@@ -1114,7 +1187,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "BROCALC1",
@@ -1144,7 +1219,9 @@
    "close1y": 13.15,
    "close5y": 4.75,
    "turnoverMedian": 23846.4,
-   "tradedDays1y": 110
+   "turnoverAvg1y": 71348.81177419353,
+   "tradedDays1y": 110,
+   "tradedDaysAvg": 104.35282220996507
   },
   {
    "nemonico": "BROCALI1",
@@ -1174,7 +1251,9 @@
    "close1y": 8.5,
    "close5y": 3.41,
    "turnoverMedian": 37500,
-   "tradedDays1y": 55
+   "turnoverAvg1y": 13441.309596774194,
+   "tradedDays1y": 55,
+   "tradedDaysAvg": 39.90505162241888
   },
   {
    "nemonico": "BTGPEC1",
@@ -1204,7 +1283,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "BUENAVI1",
@@ -1234,7 +1315,9 @@
    "close1y": 43,
    "close5y": 16,
    "turnoverMedian": 23951,
-   "tradedDays1y": 56
+   "turnoverAvg1y": 11189.815322580645,
+   "tradedDays1y": 56,
+   "tradedDaysAvg": 8.618336100350488
   },
   {
    "nemonico": "BVLC1",
@@ -1264,7 +1347,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "CARDIFC1",
@@ -1294,7 +1379,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "CARTAVC1",
@@ -1324,7 +1411,9 @@
    "close1y": 35.74,
    "close5y": 23,
    "turnoverMedian": 32245.6,
-   "tradedDays1y": 121
+   "turnoverAvg1y": 18246.033427419356,
+   "tradedDays1y": 121,
+   "tradedDaysAvg": 84.06588364837586
   },
   {
    "nemonico": "CASAGRC1",
@@ -1354,7 +1443,9 @@
    "close1y": 9.7,
    "close5y": 7.8,
    "turnoverMedian": 46376.23,
-   "tradedDays1y": 182
+   "turnoverAvg1y": 77485.78179435483,
+   "tradedDays1y": 182,
+   "tradedDaysAvg": 228.57706422018347
   },
   {
    "nemonico": "CASTROC1",
@@ -1384,7 +1475,9 @@
    "close1y": 1.35,
    "close5y": 1.35,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 7.551724137931034
   },
   {
    "nemonico": "CASTROI1",
@@ -1414,7 +1507,9 @@
    "close1y": 1.37,
    "close5y": 1.37,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 11.154499151103566
   },
   {
    "nemonico": "CAVALIC1",
@@ -1444,7 +1539,9 @@
    "close1y": 7.6,
    "close5y": 4.9,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 4.866666666666666
   },
   {
    "nemonico": "CAYALTC1",
@@ -1474,7 +1571,9 @@
    "close1y": 1,
    "close5y": 0.8,
    "turnoverMedian": 19597,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 10.398860398860398
   },
   {
    "nemonico": "CESCEPC1",
@@ -1504,7 +1603,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "CHIQUIC1",
@@ -1534,7 +1635,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "CHUBSGC1",
@@ -1564,7 +1667,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "CHUCARC1",
@@ -1594,7 +1699,9 @@
    "close1y": 3,
    "close5y": 3,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 5.5568910256410255
   },
   {
    "nemonico": "CITIBKC1",
@@ -1624,7 +1731,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "CMAQPC1",
@@ -1654,7 +1763,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "COCESUC1",
@@ -1684,7 +1795,9 @@
    "close1y": 7.6,
    "close5y": 7,
    "turnoverMedian": 36410.4,
-   "tradedDays1y": 3
+   "turnoverAvg1y": 598.7129032258064,
+   "tradedDays1y": 3,
+   "tradedDaysAvg": 7.1342144452717795
   },
   {
    "nemonico": "COCESUI1",
@@ -1714,7 +1827,9 @@
    "close1y": 0.76,
    "close5y": 0.73,
    "turnoverMedian": 10909.6,
-   "tradedDays1y": 6
+   "turnoverAvg1y": 238.26129032258063,
+   "tradedDays1y": 6,
+   "tradedDaysAvg": 10.659412202380953
   },
   {
    "nemonico": "COFIDCC1",
@@ -1744,7 +1859,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "COLCAC1",
@@ -1774,7 +1891,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "COMPARC1",
@@ -1804,7 +1923,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "CONCESI1",
@@ -1834,7 +1955,9 @@
    "close1y": 3.5,
    "close5y": 3.31,
    "turnoverMedian": 17600,
-   "tradedDays1y": 10
+   "turnoverAvg1y": 784.2932258064516,
+   "tradedDays1y": 10,
+   "tradedDaysAvg": 17.416450055699965
   },
   {
    "nemonico": "COPENC1",
@@ -1864,7 +1987,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "CORAREC1",
@@ -1894,7 +2019,9 @@
    "close1y": 1.8,
    "close5y": 2,
    "turnoverMedian": 66500,
-   "tradedDays1y": 44
+   "turnoverAvg1y": 32439.175487903216,
+   "tradedDays1y": 44,
+   "tradedDaysAvg": 87.73136246786632
   },
   {
    "nemonico": "CORAREI1",
@@ -1924,7 +2051,9 @@
    "close1y": 1,
    "close5y": 1.73,
    "turnoverMedian": 87835.45,
-   "tradedDays1y": 233
+   "turnoverAvg1y": 169778.26023387094,
+   "tradedDays1y": 233,
+   "tradedDaysAvg": 230.1247019988997
   },
   {
    "nemonico": "CPACASI1",
@@ -1954,7 +2083,9 @@
    "close1y": 4.55,
    "close5y": 4.8,
    "turnoverMedian": 16280,
-   "tradedDays1y": 57
+   "turnoverAvg1y": 6801.486834677418,
+   "tradedDays1y": 57,
+   "tradedDaysAvg": 30.718485850790152
   },
   {
    "nemonico": "CRANDEC1",
@@ -1984,7 +2115,9 @@
    "close1y": 1.84,
    "close5y": 1.84,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 4
   },
   {
    "nemonico": "CRECAPC1",
@@ -2014,7 +2147,9 @@
    "close1y": 1.7,
    "close5y": 3,
    "turnoverMedian": 40444.7,
-   "tradedDays1y": 5
+   "turnoverAvg1y": 1036.2860483870968,
+   "tradedDays1y": 5,
+   "tradedDaysAvg": 10.680142952870225
   },
   {
    "nemonico": "CRECERC1",
@@ -2044,7 +2179,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "CREDITC1",
@@ -2074,7 +2211,9 @@
    "close1y": 4.9,
    "close5y": 2.82,
    "turnoverMedian": 166966.21,
-   "tradedDays1y": 248
+   "turnoverAvg1y": 296386.78277822584,
+   "tradedDays1y": 248,
+   "tradedDaysAvg": 217.80854575463047
   },
   {
    "nemonico": "CRETEXC1",
@@ -2104,7 +2243,9 @@
    "close1y": 0.86,
    "close5y": 1.1,
    "turnoverMedian": 19108.34,
-   "tradedDays1y": 2
+   "turnoverAvg1y": 103.72362903225806,
+   "tradedDays1y": 2,
+   "tradedDaysAvg": 1.370824273571852
   },
   {
    "nemonico": "CRETEXI1",
@@ -2134,7 +2275,9 @@
    "close1y": 0.8,
    "close5y": 0.88,
    "turnoverMedian": 6225.6,
-   "tradedDays1y": 1
+   "turnoverAvg1y": 11.312903225806451,
+   "tradedDays1y": 1,
+   "tradedDaysAvg": 2.8979473276529824
   },
   {
    "nemonico": "CUMBRAC1",
@@ -2164,7 +2307,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": 14545.02,
-   "tradedDays1y": 23
+   "turnoverAvg1y": 1962.2128064516128,
+   "tradedDays1y": 23,
+   "tradedDaysAvg": 74.95535714285714
   },
   {
    "nemonico": "CVERDEC1",
@@ -2194,7 +2339,9 @@
    "close1y": 47.5,
    "close5y": 34.6,
    "turnoverMedian": 286107.72155,
-   "tradedDays1y": 241
+   "turnoverAvg1y": 2197594.92575734,
+   "tradedDays1y": 241,
+   "tradedDaysAvg": 235.07793874931232
   },
   {
    "nemonico": "DESXXIC1",
@@ -2224,7 +2371,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "DUNENC1",
@@ -2254,7 +2403,9 @@
    "close1y": 3.4,
    "close5y": 3.4,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 7.525773195876289
   },
   {
    "nemonico": "EDUNASC1",
@@ -2284,7 +2435,9 @@
    "close1y": 1.41,
    "close5y": 1.41,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 5.703125
   },
   {
    "nemonico": "EFECTIC1",
@@ -2314,7 +2467,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "EGEPIBC1",
@@ -2344,7 +2499,9 @@
    "close1y": 5.1,
    "close5y": 4.5,
    "turnoverMedian": 17400,
-   "tradedDays1y": 4
+   "turnoverAvg1y": 246.17379032258063,
+   "tradedDays1y": 4,
+   "tradedDaysAvg": 12.69624255952381
   },
   {
    "nemonico": "EGESUBC1",
@@ -2374,7 +2531,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "ELCOMEI1",
@@ -2404,7 +2563,9 @@
    "close1y": 0.302,
    "close5y": 0.9,
    "turnoverMedian": 14800,
-   "tradedDays1y": 34
+   "turnoverAvg1y": 4231.66545967742,
+   "tradedDays1y": 34,
+   "tradedDaysAvg": 31.1313598519889
   },
   {
    "nemonico": "ELECPBC1",
@@ -2434,7 +2595,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "ELESUDC1",
@@ -2464,7 +2627,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "ENGIEC1",
@@ -2494,7 +2659,9 @@
    "close1y": 3.6,
    "close5y": 5.76,
    "turnoverMedian": 185066.6,
-   "tradedDays1y": 243
+   "turnoverAvg1y": 698320.8638588705,
+   "tradedDays1y": 243,
+   "tradedDaysAvg": 170.3894440174225
   },
   {
    "nemonico": "ENPACIC1",
@@ -2524,7 +2691,9 @@
    "close1y": 0.25,
    "close5y": 0.2,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 4.458851264466352
   },
   {
    "nemonico": "ENPACII1",
@@ -2554,7 +2723,9 @@
    "close1y": 0.25,
    "close5y": 0.25,
    "turnoverMedian": 7008,
-   "tradedDays1y": 3
+   "turnoverAvg1y": 85.43548387096774,
+   "tradedDays1y": 3,
+   "tradedDaysAvg": 5.8140396369698095
   },
   {
    "nemonico": "EPUNOBC1",
@@ -2584,7 +2755,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "ESUREBC1",
@@ -2614,7 +2787,9 @@
    "close1y": 1.21,
    "close5y": 1.21,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 0.5660669975186104
   },
   {
    "nemonico": "ETERNII1",
@@ -2644,7 +2819,9 @@
    "close1y": 2.37,
    "close5y": 1.6,
    "turnoverMedian": 11512.8,
-   "tradedDays1y": 2
+   "turnoverAvg1y": 59.44516129032258,
+   "tradedDays1y": 2,
+   "tradedDaysAvg": 9.419354838709678
   },
   {
    "nemonico": "ETFPERUD",
@@ -2674,7 +2851,9 @@
    "close1y": 18.07,
    "close5y": 7.99,
    "turnoverMedian": 19130.11672,
-   "tradedDays1y": 239
+   "turnoverAvg1y": 610811.6357018345,
+   "tradedDays1y": 239,
+   "tradedDaysAvg": 214.5419847328244
   },
   {
    "nemonico": "ETFPESOV",
@@ -2704,7 +2883,9 @@
    "close1y": 110.7,
    "close5y": null,
    "turnoverMedian": 10639.13,
-   "tradedDays1y": 227
+   "turnoverAvg1y": 557057.2315725809,
+   "tradedDays1y": 227,
+   "tradedDaysAvg": 224.9349593495935
   },
   {
    "nemonico": "ETNAI1",
@@ -2734,7 +2915,9 @@
    "close1y": 0.45,
    "close5y": 0.59,
    "turnoverMedian": 10710,
-   "tradedDays1y": 10
+   "turnoverAvg1y": 457.9683870967742,
+   "tradedDays1y": 10,
+   "tradedDaysAvg": 12.151002391024463
   },
   {
    "nemonico": "EXALMC1",
@@ -2764,7 +2947,9 @@
    "close1y": 2.4,
    "close5y": 1.74,
    "turnoverMedian": 39190.35,
-   "tradedDays1y": 28
+   "turnoverAvg1y": 4153.2258870967735,
+   "tradedDays1y": 28,
+   "tradedDaysAvg": 37.02995772835876
   },
   {
    "nemonico": "EXPERTC1",
@@ -2794,7 +2979,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "FANUPEC1",
@@ -2824,7 +3011,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "FCONFIC1",
@@ -2854,7 +3043,9 @@
    "close1y": 72.69,
    "close5y": 91.09,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 0.9120439780109946
   },
   {
    "nemonico": "FCREDIC1",
@@ -2884,7 +3075,9 @@
    "close1y": 2,
    "close5y": 2,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 2.802303262955854
   },
   {
    "nemonico": "FERREYC1",
@@ -2914,7 +3107,9 @@
    "close1y": 3.43,
    "close5y": 1.85,
    "turnoverMedian": 678835.48,
-   "tradedDays1y": 248
+   "turnoverAvg1y": 2932676.943721774,
+   "tradedDays1y": 248,
+   "tradedDaysAvg": 247.32715936181918
   },
   {
    "nemonico": "FIBCCAP",
@@ -2944,7 +3139,9 @@
    "close1y": 50.92,
    "close5y": 85,
    "turnoverMedian": 10888.9875,
-   "tradedDays1y": 36
+   "turnoverAvg1y": 2334.7449128225812,
+   "tradedDays1y": 36,
+   "tradedDaysAvg": 14.880506091846298
   },
   {
    "nemonico": "FIBPRIME",
@@ -2974,7 +3171,9 @@
    "close1y": 6,
    "close5y": 7.8,
    "turnoverMedian": 39191.32987,
-   "tradedDays1y": 224
+   "turnoverAvg1y": 81304.58706376214,
+   "tradedDays1y": 224,
+   "tradedDaysAvg": 72.14087919695396
   },
   {
    "nemonico": "FICCMP10",
@@ -3004,7 +3203,9 @@
    "close1y": 125.33,
    "close5y": null,
    "turnoverMedian": 241379.48172,
-   "tradedDays1y": 208
+   "turnoverAvg1y": 343138.96017739916,
+   "tradedDays1y": 208,
+   "tradedDaysAvg": 179.85173501577287
   },
   {
    "nemonico": "FICCMP13",
@@ -3034,7 +3235,9 @@
    "close1y": 112.88,
    "close5y": null,
    "turnoverMedian": 299939.305725,
-   "tradedDays1y": 235
+   "turnoverAvg1y": 502051.0333677216,
+   "tradedDays1y": 235,
+   "tradedDaysAvg": 216.91016781836132
   },
   {
    "nemonico": "FICCMP16",
@@ -3064,7 +3267,9 @@
    "close1y": 103.2,
    "close5y": null,
    "turnoverMedian": 291040.14358,
-   "tradedDays1y": 227
+   "turnoverAvg1y": 569617.8892930041,
+   "tradedDays1y": 227,
+   "tradedDaysAvg": 218.86405959031657
   },
   {
    "nemonico": "FICCMP17",
@@ -3094,7 +3299,9 @@
    "close1y": 101.17,
    "close5y": null,
    "turnoverMedian": 465715.88024,
-   "tradedDays1y": 229
+   "turnoverAvg1y": 1063109.007124053,
+   "tradedDays1y": 229,
+   "tradedDaysAvg": 223.0071599045346
   },
   {
    "nemonico": "FICCMP18",
@@ -3124,7 +3331,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": 773639.12944,
-   "tradedDays1y": 71
+   "turnoverAvg1y": 794343.2373567941,
+   "tradedDays1y": 71,
+   "tradedDaysAvg": 176.2925170068027
   },
   {
    "nemonico": "FICOCMP1",
@@ -3154,7 +3363,9 @@
    "close1y": 440.41,
    "close5y": 335.74,
    "turnoverMedian": 304822.478125,
-   "tradedDays1y": 174
+   "turnoverAvg1y": 456870.2351775,
+   "tradedDays1y": 174,
+   "tradedDaysAvg": 104.898934215362
   },
   {
    "nemonico": "FICOCMP2",
@@ -3184,7 +3395,9 @@
    "close1y": 447.83,
    "close5y": 340.97,
    "turnoverMedian": 119575.0256,
-   "tradedDays1y": 114
+   "turnoverAvg1y": 198182.73217737902,
+   "tradedDays1y": 114,
+   "tradedDaysAvg": 68.4078678790128
   },
   {
    "nemonico": "FICOCMP4",
@@ -3214,7 +3427,9 @@
    "close1y": 188.19,
    "close5y": 154.28,
    "turnoverMedian": 137902.5681,
-   "tradedDays1y": 9
+   "turnoverAvg1y": 4531.502201794355,
+   "tradedDays1y": 9,
+   "tradedDaysAvg": 7.884654575096801
   },
   {
    "nemonico": "FICOCMP5",
@@ -3244,7 +3459,9 @@
    "close1y": 148.96,
    "close5y": 114.27,
    "turnoverMedian": 116802.77544,
-   "tradedDays1y": 135
+   "turnoverAvg1y": 155329.75981266142,
+   "tradedDays1y": 135,
+   "tradedDaysAvg": 126.07281931464173
   },
   {
    "nemonico": "FICOCMP6",
@@ -3274,7 +3491,9 @@
    "close1y": 138.07,
    "close5y": 107.17,
    "turnoverMedian": 373463.6512,
-   "tradedDays1y": 169
+   "turnoverAvg1y": 804070.9532625198,
+   "tradedDays1y": 169,
+   "tradedDaysAvg": 106.15471869328495
   },
   {
    "nemonico": "FICOCMP9",
@@ -3304,7 +3523,9 @@
    "close1y": 127.65,
    "close5y": null,
    "turnoverMedian": 232579.61532,
-   "tradedDays1y": 197
+   "turnoverAvg1y": 322887.4199844155,
+   "tradedDays1y": 197,
+   "tradedDaysAvg": 171.82811577082103
   },
   {
    "nemonico": "FICOIF5",
@@ -3334,7 +3555,9 @@
    "close1y": 4.05,
    "close5y": 3.22,
    "turnoverMedian": 371855.77374,
-   "tradedDays1y": 75
+   "turnoverAvg1y": 492323.8383419353,
+   "tradedDays1y": 75,
+   "tradedDaysAvg": 85.30291903800257
   },
   {
    "nemonico": "FICOIF7",
@@ -3364,7 +3587,9 @@
    "close1y": 364.35,
    "close5y": 288.8,
    "turnoverMedian": 346527.26584,
-   "tradedDays1y": 66
+   "turnoverAvg1y": 781175.0243200603,
+   "tradedDays1y": 66,
+   "tradedDaysAvg": 75.250092284976
   },
   {
    "nemonico": "FICORPS5",
@@ -3394,7 +3619,9 @@
    "close1y": 139.18,
    "close5y": 104.53,
    "turnoverMedian": 20034.76,
-   "tradedDays1y": 160
+   "turnoverAvg1y": 427000.0958467741,
+   "tradedDays1y": 160,
+   "tradedDaysAvg": 163.68832437713726
   },
   {
    "nemonico": "FICRPS11",
@@ -3424,7 +3651,9 @@
    "close1y": 118.7,
    "close5y": null,
    "turnoverMedian": 9332.82,
-   "tradedDays1y": 245
+   "turnoverAvg1y": 109111.27612903228,
+   "tradedDays1y": 245,
+   "tradedDaysAvg": 247.1875
   },
   {
    "nemonico": "FICRPS12",
@@ -3454,7 +3683,9 @@
    "close1y": 115.31,
    "close5y": null,
    "turnoverMedian": 6786.45,
-   "tradedDays1y": 244
+   "turnoverAvg1y": 211837.6771370968,
+   "tradedDays1y": 244,
+   "tradedDaysAvg": 245.9782608695652
   },
   {
    "nemonico": "FICRPS13",
@@ -3484,7 +3715,9 @@
    "close1y": 113.77,
    "close5y": null,
    "turnoverMedian": 34943.32,
-   "tradedDays1y": 221
+   "turnoverAvg1y": 310701.49137096736,
+   "tradedDays1y": 221,
+   "tradedDaysAvg": 226.14948453608247
   },
   {
    "nemonico": "FICRPS14",
@@ -3514,7 +3747,9 @@
    "close1y": 112.15,
    "close5y": null,
    "turnoverMedian": 20844.9,
-   "tradedDays1y": 247
+   "turnoverAvg1y": 111650.57387096778,
+   "tradedDays1y": 247,
+   "tradedDaysAvg": 248.05432372505544
   },
   {
    "nemonico": "FICRPS15",
@@ -3544,7 +3779,9 @@
    "close1y": 109.57,
    "close5y": null,
    "turnoverMedian": 38737.16,
-   "tradedDays1y": 225
+   "turnoverAvg1y": 386741.52891129017,
+   "tradedDays1y": 225,
+   "tradedDaysAvg": 223.66541353383457
   },
   {
    "nemonico": "FICRPS16",
@@ -3574,7 +3811,9 @@
    "close1y": 109.62,
    "close5y": null,
    "turnoverMedian": 29967.18,
-   "tradedDays1y": 244
+   "turnoverAvg1y": 171643.47036290326,
+   "tradedDays1y": 244,
+   "tradedDaysAvg": 244.86180904522615
   },
   {
    "nemonico": "FICRPS17",
@@ -3604,7 +3843,9 @@
    "close1y": 108.61,
    "close5y": null,
    "turnoverMedian": 14913.31,
-   "tradedDays1y": 244
+   "turnoverAvg1y": 68468.58342741939,
+   "tradedDays1y": 244,
+   "tradedDaysAvg": 244.13907284768214
   },
   {
    "nemonico": "FICRPS18",
@@ -3634,7 +3875,9 @@
    "close1y": 106.92,
    "close5y": null,
    "turnoverMedian": 128604,
-   "tradedDays1y": 189
+   "turnoverAvg1y": 174130.70810483876,
+   "tradedDays1y": 189,
+   "tradedDaysAvg": 188.64568081991214
   },
   {
    "nemonico": "FICRPS19",
@@ -3664,7 +3907,9 @@
    "close1y": 106.23,
    "close5y": null,
    "turnoverMedian": 70085.2,
-   "tradedDays1y": 153
+   "turnoverAvg1y": 154128.217782258,
+   "tradedDays1y": 153,
+   "tradedDaysAvg": 150.4923076923077
   },
   {
    "nemonico": "FICRPS20",
@@ -3694,7 +3939,9 @@
    "close1y": 105.22,
    "close5y": null,
    "turnoverMedian": 30120.52,
-   "tradedDays1y": 195
+   "turnoverAvg1y": 296912.9170564515,
+   "tradedDays1y": 195,
+   "tradedDaysAvg": 149.53225806451613
   },
   {
    "nemonico": "FICRPS21",
@@ -3724,7 +3971,9 @@
    "close1y": 101.5,
    "close5y": null,
    "turnoverMedian": 119839.8,
-   "tradedDays1y": 230
+   "turnoverAvg1y": 366145.72895161295,
+   "tradedDays1y": 230,
+   "tradedDaysAvg": 227.80742459396754
   },
   {
    "nemonico": "FICRPS23",
@@ -3754,7 +4003,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": 799770,
-   "tradedDays1y": 82
+   "turnoverAvg1y": 577184.3486693548,
+   "tradedDays1y": 82,
+   "tradedDaysAvg": 161.78378378378378
   },
   {
    "nemonico": "FICRPS24",
@@ -3784,7 +4035,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": 1150419,
-   "tradedDays1y": 56
+   "turnoverAvg1y": 605009.3934274194,
+   "tradedDays1y": 56,
+   "tradedDaysAvg": 139.04761904761904
   },
   {
    "nemonico": "FICRPS25",
@@ -3814,7 +4067,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": 1254096.2,
-   "tradedDays1y": 51
+   "turnoverAvg1y": 591742.8397580644,
+   "tradedDays1y": 51,
+   "tradedDaysAvg": 152.58196721311475
   },
   {
    "nemonico": "FICRPS26",
@@ -3844,7 +4099,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": 977342.64,
-   "tradedDays1y": 17
+   "turnoverAvg1y": 117942.46887096774,
+   "tradedDays1y": 17,
+   "tradedDaysAvg": 68
   },
   {
    "nemonico": "FILAMEI1",
@@ -3874,7 +4131,9 @@
    "close1y": 1.3,
    "close5y": 0.75,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 5.090530951798385
   },
   {
    "nemonico": "FINTFCC1",
@@ -3904,7 +4163,9 @@
    "close1y": 2.15,
    "close5y": 2.15,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 4
   },
   {
    "nemonico": "FIYAKUD",
@@ -3934,7 +4195,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "FIYAKUS",
@@ -3964,7 +4227,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "FMVCLATC",
@@ -3994,7 +4259,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": 678902.994,
-   "tradedDays1y": 1
+   "turnoverAvg1y": 2737.512072580645,
+   "tradedDays1y": 1,
+   "tradedDaysAvg": 4
   },
   {
    "nemonico": "FOSPACC1",
@@ -4024,7 +4291,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "FOSSALC1",
@@ -4054,7 +4323,9 @@
    "close1y": 0.76,
    "close5y": 0.85,
    "turnoverMedian": 7999.2,
-   "tradedDays1y": 1
+   "turnoverAvg1y": 32.25483870967742,
+   "tradedDays1y": 1,
+   "tradedDaysAvg": 15.931240657698055
   },
   {
    "nemonico": "FOSSALI1",
@@ -4084,7 +4355,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "FPROEMC1",
@@ -4114,7 +4387,9 @@
    "close1y": 18,
    "close5y": 18,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 1.1748927038626609
   },
   {
    "nemonico": "FPROEMP1",
@@ -4144,7 +4419,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": 837500,
-   "tradedDays1y": 1
+   "turnoverAvg1y": 3377.016129032258,
+   "tradedDays1y": 1,
+   "tradedDaysAvg": 4
   },
   {
    "nemonico": "FUTURAC1",
@@ -4174,7 +4451,9 @@
    "close1y": 4.31,
    "close5y": 1.71,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 0.6990424076607388
   },
   {
    "nemonico": "FUTURAI1",
@@ -4204,7 +4483,9 @@
    "close1y": 1.81,
    "close5y": 1.64,
    "turnoverMedian": 21877,
-   "tradedDays1y": 2
+   "turnoverAvg1y": 229.41056451612903,
+   "tradedDays1y": 2,
+   "tradedDaysAvg": 9.121544869367664
   },
   {
    "nemonico": "GANSALC1",
@@ -4234,7 +4515,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "GBVLAC1",
@@ -4264,7 +4547,9 @@
    "close1y": 2.45,
    "close5y": 2.55,
    "turnoverMedian": 10621,
-   "tradedDays1y": 4
+   "turnoverAvg1y": 186.71903225806452,
+   "tradedDays1y": 4,
+   "tradedDaysAvg": 49.836003051106026
   },
   {
    "nemonico": "GBVLBC1",
@@ -4294,7 +4579,9 @@
    "close1y": 2.44,
    "close5y": 2.25,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 8.826858759969127
   },
   {
    "nemonico": "GLORIAI1",
@@ -4324,7 +4611,9 @@
    "close1y": 7.6,
    "close5y": 8,
    "turnoverMedian": 20051.5,
-   "tradedDays1y": 73
+   "turnoverAvg1y": 9320.414233870966,
+   "tradedDays1y": 73,
+   "tradedDaysAvg": 43.32782065417126
   },
   {
    "nemonico": "GNBC1",
@@ -4354,7 +4643,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "GRHOLDC1",
@@ -4384,7 +4675,9 @@
    "close1y": 1,
    "close5y": 1,
    "turnoverMedian": 562108,
-   "tradedDays1y": 4
+   "turnoverAvg1y": 5337.899193548387,
+   "tradedDays1y": 4,
+   "tradedDaysAvg": 2.0866681911731075
   },
   {
    "nemonico": "HABITAC1",
@@ -4414,7 +4707,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "HERMESC1",
@@ -4444,7 +4739,9 @@
    "close1y": 8.25,
    "close5y": 8.91,
    "turnoverMedian": 10725,
-   "tradedDays1y": 18
+   "turnoverAvg1y": 685.7071774193548,
+   "tradedDays1y": 18,
+   "tradedDaysAvg": 7.5200305227012585
   },
   {
    "nemonico": "HIDRA2C1",
@@ -4474,7 +4771,9 @@
    "close1y": 1.22,
    "close5y": 1.32,
    "turnoverMedian": 20936.73,
-   "tradedDays1y": 99
+   "turnoverAvg1y": 10190.464616935482,
+   "tradedDays1y": 99,
+   "tradedDaysAvg": 102.25628786487975
   },
   {
    "nemonico": "HIDROSI1",
@@ -4504,7 +4803,9 @@
    "close1y": 1.3,
    "close5y": 0.22,
    "turnoverMedian": 13023861,
-   "tradedDays1y": 2
+   "turnoverAvg1y": 52897.752822580645,
+   "tradedDays1y": 2,
+   "tradedDaysAvg": 6.785714285714286
   },
   {
    "nemonico": "ICBCC1",
@@ -4534,7 +4835,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "IEQSAI1",
@@ -4564,7 +4867,9 @@
    "close1y": 0.33,
    "close5y": 0.31,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 2.0256136606189967
   },
   {
    "nemonico": "IIDEC1",
@@ -4594,7 +4899,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "IIDEI1",
@@ -4624,7 +4931,9 @@
    "close1y": 0.7,
    "close5y": 0.57,
    "turnoverMedian": 10250.1,
-   "tradedDays1y": 1
+   "turnoverAvg1y": 31.572580645161292,
+   "tradedDays1y": 1,
+   "tradedDaysAvg": 0.8346036585365854
   },
   {
    "nemonico": "INCRAIC1",
@@ -4654,7 +4963,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "INDECOI1",
@@ -4684,7 +4995,9 @@
    "close1y": 5.15,
    "close5y": 2.26,
    "turnoverMedian": 7150,
-   "tradedDays1y": 5
+   "turnoverAvg1y": 133.93548387096774,
+   "tradedDays1y": 5,
+   "tradedDaysAvg": 4.9324324324324325
   },
   {
    "nemonico": "INFIXPC1",
@@ -4714,7 +5027,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "INRETC1",
@@ -4744,7 +5059,9 @@
    "close1y": 25.2,
    "close5y": 34.5,
    "turnoverMedian": 882662.9728,
-   "tradedDays1y": 248
+   "turnoverAvg1y": 6542010.043049737,
+   "tradedDays1y": 248,
+   "tradedDaysAvg": 228.29244736333783
   },
   {
    "nemonico": "INSURC1",
@@ -4774,7 +5091,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "INTEGRC1",
@@ -4804,7 +5123,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "INTERBC1",
@@ -4834,7 +5155,9 @@
    "close1y": 1.5,
    "close5y": 2.8,
    "turnoverMedian": 19293.24,
-   "tradedDays1y": 67
+   "turnoverAvg1y": 6108.688358870969,
+   "tradedDays1y": 67,
+   "tradedDaysAvg": 61.82913371344492
   },
   {
    "nemonico": "INTPEBC1",
@@ -4864,7 +5187,9 @@
    "close1y": 0.19,
    "close5y": null,
    "turnoverMedian": 9558.9,
-   "tradedDays1y": 25
+   "turnoverAvg1y": 1250.8270201612904,
+   "tradedDays1y": 25,
+   "tradedDaysAvg": 29.842767295597486
   },
   {
    "nemonico": "INTPECC1",
@@ -4894,7 +5219,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "INTSEGC1",
@@ -4924,7 +5251,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "INVCENC1",
@@ -4954,7 +5283,9 @@
    "close1y": 0.86,
    "close5y": 2.04,
    "turnoverMedian": 24360,
-   "tradedDays1y": 17
+   "turnoverAvg1y": 2500.0980887096775,
+   "tradedDays1y": 17,
+   "tradedDaysAvg": 44.64606638547588
   },
   {
    "nemonico": "INVCO2C1",
@@ -4984,7 +5315,9 @@
    "close1y": 5,
    "close5y": null,
    "turnoverMedian": 5500,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 4
   },
   {
    "nemonico": "INVCORI1",
@@ -5014,7 +5347,9 @@
    "close1y": 3,
    "close5y": null,
    "turnoverMedian": 19896,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 1.2207357859531773
   },
   {
    "nemonico": "INVERPC1",
@@ -5044,7 +5379,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "INVERTC1",
@@ -5074,7 +5411,9 @@
    "close1y": 0.7,
    "close5y": 0.7,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 0.525368837711407
   },
   {
    "nemonico": "INVFALC1",
@@ -5104,7 +5443,9 @@
    "close1y": 0.07,
    "close5y": 0.15,
    "turnoverMedian": 9492.75,
-   "tradedDays1y": 3
+   "turnoverAvg1y": 110.61312096774193,
+   "tradedDays1y": 3,
+   "tradedDaysAvg": 1.2146422628951747
   },
   {
    "nemonico": "IPCHAC1",
@@ -5134,7 +5475,9 @@
    "close1y": 1.44,
    "close5y": null,
    "turnoverMedian": 17193.72,
-   "tradedDays1y": 47
+   "turnoverAvg1y": 3530.2830645161275,
+   "tradedDays1y": 47,
+   "tradedDaysAvg": 74.87179487179488
   },
   {
    "nemonico": "IPCHBC1",
@@ -5164,7 +5507,9 @@
    "close1y": 0.138,
    "close5y": null,
    "turnoverMedian": 86271.318,
-   "tradedDays1y": 235
+   "turnoverAvg1y": 140370.08571774195,
+   "tradedDays1y": 235,
+   "tradedDaysAvg": 237.95797413793102
   },
   {
    "nemonico": "ISICC1",
@@ -5194,7 +5539,9 @@
    "close1y": 2.8,
    "close5y": 2.8,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 12
   },
   {
    "nemonico": "JPMORGC1",
@@ -5224,7 +5571,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "LAIVEBC1",
@@ -5254,7 +5603,9 @@
    "close1y": 0.78,
    "close5y": 0.78,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 2.065579227696405
   },
   {
    "nemonico": "LAREDOC1",
@@ -5284,7 +5635,9 @@
    "close1y": 23.5,
    "close5y": 11.25,
    "turnoverMedian": 23900,
-   "tradedDays1y": 24
+   "turnoverAvg1y": 15822.66439516129,
+   "tradedDays1y": 24,
+   "tradedDaysAvg": 30.14314553129015
   },
   {
    "nemonico": "LIBSEGC1",
@@ -5314,7 +5667,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "LUISAI1",
@@ -5344,7 +5699,9 @@
    "close1y": 200,
    "close5y": 222,
    "turnoverMedian": 45098,
-   "tradedDays1y": 96
+   "turnoverAvg1y": 43635.89919354839,
+   "tradedDays1y": 96,
+   "tradedDaysAvg": 60.118435549026806
   },
   {
    "nemonico": "LUSURC1",
@@ -5374,7 +5731,9 @@
    "close1y": 11.7,
    "close5y": 14.5,
    "turnoverMedian": 22974.1,
-   "tradedDays1y": 136
+   "turnoverAvg1y": 21152.968870967754,
+   "tradedDays1y": 136,
+   "tradedDaysAvg": 203.18690388848128
   },
   {
    "nemonico": "MAPFSGC1",
@@ -5404,7 +5763,9 @@
    "close1y": 11.62,
    "close5y": 11.62,
    "turnoverMedian": 371920.052,
-   "tradedDays1y": 2
+   "turnoverAvg1y": 1536.7013790322583,
+   "tradedDays1y": 2,
+   "tradedDaysAvg": 1.2305675220078667
   },
   {
    "nemonico": "MIBANC1",
@@ -5434,7 +5795,9 @@
    "close1y": 1.85,
    "close5y": 2.15,
    "turnoverMedian": 37000,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 1.2284392090870846
   },
   {
    "nemonico": "MICHEI1",
@@ -5464,7 +5827,9 @@
    "close1y": 5.4,
    "close5y": 2.35,
    "turnoverMedian": 11599.2,
-   "tradedDays1y": 20
+   "turnoverAvg1y": 2903.265322580645,
+   "tradedDays1y": 20,
+   "tradedDaysAvg": 12.565353460972018
   },
   {
    "nemonico": "MINCORC1",
@@ -5494,7 +5859,9 @@
    "close1y": 33.5,
    "close5y": 20,
    "turnoverMedian": 10250,
-   "tradedDays1y": 4
+   "turnoverAvg1y": 2236.0262096774195,
+   "tradedDays1y": 4,
+   "tradedDaysAvg": 5.1216089803554725
   },
   {
    "nemonico": "MINCORI1",
@@ -5524,7 +5891,9 @@
    "close1y": 25.7,
    "close5y": 22,
    "turnoverMedian": 42000,
-   "tradedDays1y": 81
+   "turnoverAvg1y": 56607.30463709678,
+   "tradedDays1y": 81,
+   "tradedDaysAvg": 106.19279544201433
   },
   {
    "nemonico": "MINSURI1",
@@ -5554,7 +5923,9 @@
    "close1y": 4.53,
    "close5y": 3.81,
    "turnoverMedian": 1263912.385,
-   "tradedDays1y": 248
+   "turnoverAvg1y": 3941920.9518669364,
+   "tradedDays1y": 248,
+   "tradedDaysAvg": 227.38034109664406
   },
   {
    "nemonico": "MITSUFC1",
@@ -5584,7 +5955,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "MOROCOC1",
@@ -5614,7 +5987,9 @@
    "close1y": 0.7,
    "close5y": 1.21,
    "turnoverMedian": 21060.96,
-   "tradedDays1y": 2
+   "turnoverAvg1y": 124.21354838709676,
+   "tradedDays1y": 2,
+   "tradedDaysAvg": 8.189332808502263
   },
   {
    "nemonico": "MOROCOI1",
@@ -5644,7 +6019,9 @@
    "close1y": 0.442,
    "close5y": 1.04,
    "turnoverMedian": 9625,
-   "tradedDays1y": 21
+   "turnoverAvg1y": 1109.3591693548385,
+   "tradedDays1y": 21,
+   "tradedDaysAvg": 84.98347410943812
   },
   {
    "nemonico": "NACSEGC1",
@@ -5674,7 +6051,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "NEXAPEC1",
@@ -5704,7 +6083,9 @@
    "close1y": 1.97,
    "close5y": 3.56,
    "turnoverMedian": 357654.15,
-   "tradedDays1y": 247
+   "turnoverAvg1y": 1038238.8893024193,
+   "tradedDays1y": 247,
+   "tradedDaysAvg": 178.4161775495231
   },
   {
    "nemonico": "NEXAPEI1",
@@ -5734,7 +6115,9 @@
    "close1y": 1.68,
    "close5y": 1.8,
    "turnoverMedian": 19402.2,
-   "tradedDays1y": 72
+   "turnoverAvg1y": 8753.65012096774,
+   "tradedDays1y": 72,
+   "tradedDaysAvg": 49.77577651167065
   },
   {
    "nemonico": "ORYGENC1",
@@ -5764,7 +6147,9 @@
    "close1y": 2.38,
    "close5y": 2.23,
    "turnoverMedian": 106863.7,
-   "tradedDays1y": 243
+   "turnoverAvg1y": 201041.61743145154,
+   "tradedDays1y": 243,
+   "tradedDaysAvg": 199.602053915276
   },
   {
    "nemonico": "PACIFIC1",
@@ -5794,7 +6179,9 @@
    "close1y": 36,
    "close5y": 31.55,
    "turnoverMedian": 17280,
-   "tradedDays1y": 3
+   "turnoverAvg1y": 271.4852016129032,
+   "tradedDays1y": 3,
+   "tradedDaysAvg": 1.8704245973645681
   },
   {
    "nemonico": "PALOALC1",
@@ -5824,7 +6211,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "PARAMOC1",
@@ -5854,7 +6243,9 @@
    "close1y": 12,
    "close5y": 7,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 5.283254304966309
   },
   {
    "nemonico": "PERENAC1",
@@ -5884,7 +6275,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "PERENBC1",
@@ -5914,7 +6307,9 @@
    "close1y": 18,
    "close5y": 11,
    "turnoverMedian": 17510.46,
-   "tradedDays1y": 9
+   "turnoverAvg1y": 1086.9968548387096,
+   "tradedDays1y": 9,
+   "tradedDaysAvg": 10.35313154387969
   },
   {
    "nemonico": "PETROBC1",
@@ -5944,7 +6339,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "PHTBC1",
@@ -5974,7 +6371,9 @@
    "close1y": 0.048,
    "close5y": 0.05,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 12.724022346368715
   },
   {
    "nemonico": "PIURAC1",
@@ -6004,7 +6403,9 @@
    "close1y": 0.04,
    "close5y": 0.04,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 3.6599817684594345
   },
   {
    "nemonico": "PIURAI1",
@@ -6034,7 +6435,9 @@
    "close1y": 0.02,
    "close5y": 0.02,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 1.7622208811104405
   },
   {
    "nemonico": "PLUZENC1",
@@ -6064,7 +6467,9 @@
    "close1y": 1.18,
    "close5y": 4.27,
    "turnoverMedian": 31569.36,
-   "tradedDays1y": 159
+   "turnoverAvg1y": 27759.290766129012,
+   "tradedDays1y": 159,
+   "tradedDaysAvg": 166.42660550458714
   },
   {
    "nemonico": "PODERC1",
@@ -6094,7 +6499,9 @@
    "close1y": 9.79,
    "close5y": 8.9,
    "turnoverMedian": 47846.71,
-   "tradedDays1y": 166
+   "turnoverAvg1y": 60683.0258427419,
+   "tradedDays1y": 166,
+   "tradedDaysAvg": 72.31512141280353
   },
   {
    "nemonico": "POMALCC1",
@@ -6124,7 +6531,9 @@
    "close1y": 0.215,
    "close5y": 0.085,
    "turnoverMedian": 30576.249,
-   "tradedDays1y": 120
+   "turnoverAvg1y": 25135.73108467742,
+   "tradedDays1y": 120,
+   "tradedDaysAvg": 118.60825688073395
   },
   {
    "nemonico": "PORTAC1",
@@ -6154,7 +6563,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "POSITIC1",
@@ -6184,7 +6595,9 @@
    "close1y": 0.78,
    "close5y": 1.05,
    "turnoverMedian": 12000,
-   "tradedDays1y": 1
+   "turnoverAvg1y": 28.608870967741936,
+   "tradedDays1y": 1,
+   "tradedDaysAvg": 19.914154902708887
   },
   {
    "nemonico": "POSITVC1",
@@ -6214,7 +6627,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "PRIMAC1",
@@ -6244,7 +6659,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "PROFUTC1",
@@ -6274,7 +6691,9 @@
    "close1y": 20.94,
    "close5y": 20.94,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 4
   },
   {
    "nemonico": "PROTECC1",
@@ -6304,7 +6723,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "PUCALAC1",
@@ -6334,7 +6755,9 @@
    "close1y": 0.65,
    "close5y": 0.23,
    "turnoverMedian": 17550,
-   "tradedDays1y": 1
+   "turnoverAvg1y": 60.335887096774194,
+   "tradedDays1y": 1,
+   "tradedDaysAvg": 5.715104067214054
   },
   {
    "nemonico": "PVTBC1",
@@ -6364,7 +6787,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "QAPAQC1",
@@ -6394,7 +6819,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "QUALSGC1",
@@ -6424,7 +6851,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "QUIMPAC1",
@@ -6454,7 +6883,9 @@
    "close1y": 0.55,
    "close5y": 0.65,
    "turnoverMedian": 60903.7,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 6.298274445357436
   },
   {
    "nemonico": "QUIMPAI1",
@@ -6484,7 +6915,9 @@
    "close1y": 1.3,
    "close5y": 0.5,
    "turnoverMedian": 39000,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 10.60696619950536
   },
   {
    "nemonico": "RBCAC1",
@@ -6514,7 +6947,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "RBCBC1",
@@ -6544,7 +6979,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "RECORDI1",
@@ -6574,7 +7011,9 @@
    "close1y": 0.93,
    "close5y": 0.95,
    "turnoverMedian": 7299.6,
-   "tradedDays1y": 3
+   "turnoverAvg1y": 89.91774193548386,
+   "tradedDays1y": 3,
+   "tradedDaysAvg": 4.838098844915735
   },
   {
    "nemonico": "RIMSEGC1",
@@ -6604,7 +7043,9 @@
    "close1y": 0.99,
    "close5y": 0.88,
    "turnoverMedian": 26000,
-   "tradedDays1y": 58
+   "turnoverAvg1y": 67778.94262096773,
+   "tradedDays1y": 58,
+   "tradedDaysAvg": 57.34431194397123
   },
   {
    "nemonico": "RVIA5BC1",
@@ -6634,7 +7075,9 @@
    "close1y": 5.52,
    "close5y": 5.52,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 4
   },
   {
    "nemonico": "SAGAC1",
@@ -6664,7 +7107,9 @@
    "close1y": 7,
    "close5y": 9.8,
    "turnoverMedian": 9164.74,
-   "tradedDays1y": 3
+   "turnoverAvg1y": 106.72879032258064,
+   "tradedDays1y": 3,
+   "tradedDaysAvg": 12.193613879660392
   },
   {
    "nemonico": "SANC1",
@@ -6694,7 +7139,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "SANFINC1",
@@ -6724,7 +7171,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "SANGABC1",
@@ -6754,7 +7203,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "SANTCOC1",
@@ -6784,7 +7235,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "SCOTIAC1",
@@ -6814,7 +7267,9 @@
    "close1y": 11.35,
    "close5y": 25,
    "turnoverMedian": 15923.6,
-   "tradedDays1y": 61
+   "turnoverAvg1y": 4851.787338709676,
+   "tradedDays1y": 61,
+   "tradedDaysAvg": 105.25238619676945
   },
   {
    "nemonico": "SEALDC1",
@@ -6844,7 +7299,9 @@
    "close1y": 3.5,
    "close5y": 0.71,
    "turnoverMedian": 18000,
-   "tradedDays1y": 9
+   "turnoverAvg1y": 907.1787096774194,
+   "tradedDays1y": 9,
+   "tradedDaysAvg": 2.493358633776091
   },
   {
    "nemonico": "SEDAPBC1",
@@ -6874,7 +7331,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "SHOUGEC1",
@@ -6904,7 +7363,9 @@
    "close1y": 1,
    "close5y": 1,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 4
   },
   {
    "nemonico": "SHPC1",
@@ -6934,7 +7395,9 @@
    "close1y": 24,
    "close5y": 24,
    "turnoverMedian": 15003.7,
-   "tradedDays1y": 44
+   "turnoverAvg1y": 3658.4269354838707,
+   "tradedDays1y": 44,
+   "tradedDaysAvg": 18.71605188488042
   },
   {
    "nemonico": "SIDERC1",
@@ -6964,7 +7427,9 @@
    "close1y": 1.86,
    "close5y": 1.66,
    "turnoverMedian": 56447.6,
-   "tradedDays1y": 227
+   "turnoverAvg1y": 73980.43800806448,
+   "tradedDays1y": 227,
+   "tradedDaysAvg": 204.5044962378418
   },
   {
    "nemonico": "SNCRISC1",
@@ -6994,7 +7459,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "SNJACIC1",
@@ -7024,7 +7491,9 @@
    "close1y": 10,
    "close5y": 3.61,
    "turnoverMedian": 13568,
-   "tradedDays1y": 30
+   "turnoverAvg1y": 1617.10314516129,
+   "tradedDays1y": 30,
+   "tradedDaysAvg": 34.441577589384444
   },
   {
    "nemonico": "SNJUANC1",
@@ -7054,7 +7523,9 @@
    "close1y": 43.15,
    "close5y": 27.7,
    "turnoverMedian": 17408,
-   "tradedDays1y": 21
+   "turnoverAvg1y": 15282.629274193547,
+   "tradedDays1y": 21,
+   "tradedDaysAvg": 20.58422410615555
   },
   {
    "nemonico": "SNJUANI1",
@@ -7084,7 +7555,9 @@
    "close1y": 45,
    "close5y": 27.99,
    "turnoverMedian": 25464.06,
-   "tradedDays1y": 51
+   "turnoverAvg1y": 13102.87048387097,
+   "tradedDays1y": 51,
+   "tradedDaysAvg": 42.720601724454234
   },
   {
    "nemonico": "SOLUCIC1",
@@ -7114,7 +7587,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "SPCCPI1",
@@ -7144,7 +7619,9 @@
    "close1y": 160,
    "close5y": 56,
    "turnoverMedian": 39809.75,
-   "tradedDays1y": 135
+   "turnoverAvg1y": 132906.3144354838,
+   "tradedDays1y": 135,
+   "tradedDaysAvg": 50.1875
   },
   {
    "nemonico": "SPCCPI2",
@@ -7174,7 +7651,9 @@
    "close1y": 150,
    "close5y": 36,
    "turnoverMedian": 17000,
-   "tradedDays1y": 6
+   "turnoverAvg1y": 445.1008064516129,
+   "tradedDays1y": 6,
+   "tradedDaysAvg": 2.7174764890282135
   },
   {
    "nemonico": "TELCAAC1",
@@ -7204,7 +7683,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "TELCABC1",
@@ -7234,7 +7715,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "TOTALSC1",
@@ -7264,7 +7747,9 @@
    "close1y": null,
    "close5y": null,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": null
   },
   {
    "nemonico": "TRADIC1",
@@ -7294,7 +7779,9 @@
    "close1y": 0.36,
    "close5y": 0.36,
    "turnoverMedian": 3596,
-   "tradedDays1y": 10
+   "turnoverAvg1y": 34204.832903225804,
+   "tradedDays1y": 10,
+   "tradedDaysAvg": 1.4910130718954249
   },
   {
    "nemonico": "TUMANC1",
@@ -7324,7 +7811,9 @@
    "close1y": 0.5,
    "close5y": 0.3,
    "turnoverMedian": 6975,
-   "tradedDays1y": 11
+   "turnoverAvg1y": 438.7070322580645,
+   "tradedDays1y": 11,
+   "tradedDaysAvg": 33.35298452468681
   },
   {
    "nemonico": "UNACEMC1",
@@ -7354,7 +7843,9 @@
    "close1y": 1.59,
    "close5y": 2.38,
    "turnoverMedian": 117727.33,
-   "tradedDays1y": 237
+   "turnoverAvg1y": 627671.9184233873,
+   "tradedDays1y": 237,
+   "tradedDaysAvg": 226.01547573557508
   },
   {
    "nemonico": "UNITEXC1",
@@ -7384,7 +7875,9 @@
    "close1y": 0.57,
    "close5y": 0.25,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 5.015399194503672
   },
   {
    "nemonico": "UNITEXI1",
@@ -7414,7 +7907,9 @@
    "close1y": 0.316,
    "close5y": 0.22,
    "turnoverMedian": 15168,
-   "tradedDays1y": 1
+   "turnoverAvg1y": 8.46774193548387,
+   "tradedDays1y": 1,
+   "tradedDaysAvg": 11.022792022792023
   },
   {
    "nemonico": "VIVSEGC1",
@@ -7444,7 +7939,9 @@
    "close1y": 1.13,
    "close5y": 1.13,
    "turnoverMedian": null,
-   "tradedDays1y": 0
+   "turnoverAvg1y": 0,
+   "tradedDays1y": 0,
+   "tradedDaysAvg": 4
   },
   {
    "nemonico": "VOLCAAC1",
@@ -7474,7 +7971,9 @@
    "close1y": 0.76,
    "close5y": 3.25,
    "turnoverMedian": 16443,
-   "tradedDays1y": 19
+   "turnoverAvg1y": 1307.3579032258065,
+   "tradedDays1y": 19,
+   "tradedDaysAvg": 33.31187010078388
   },
   {
    "nemonico": "VOLCABC1",
@@ -7504,7 +8003,9 @@
    "close1y": 0.58,
    "close5y": 0.58,
    "turnoverMedian": 1286782.643,
-   "tradedDays1y": 248
+   "turnoverAvg1y": 3348595.0687499987,
+   "tradedDays1y": 248,
+   "tradedDaysAvg": 249.87071336878782
   }
  ]
 }

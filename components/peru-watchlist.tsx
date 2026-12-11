@@ -12,7 +12,6 @@ import {
   pctClass,
   ret,
   screenRow,
-  type BvlFundamentalsJson,
   type BvlQuote,
   type BvlQuotesJson,
   type EeffIndexJson,
@@ -47,17 +46,14 @@ function Figure({
 
 export function PeruWatchlist({
   data,
-  fund,
   eeff,
 }: {
   data: BvlQuotesJson | null;
-  fund: BvlFundamentalsJson | null;
   eeff: EeffIndexJson | null;
 }) {
   const rows = useMemo(() => {
     if (!data || !eeff) return [];
     const quotes = new Map<string, BvlQuote>(data.quotes.map((q) => [q.nemonico, q]));
-    const bulletin = fund?.companies ?? {};
     const byTicker = new Map(
       eeff.issuers.flatMap((i) => i.tickers.map((t) => [t, i] as const)),
     );
@@ -65,11 +61,11 @@ export function PeruWatchlist({
       const quote = quotes.get(watch.nemonico) ?? null;
       const issuer = byTicker.get(watch.nemonico) ?? null;
       const row: ScreenRow | null = issuer
-        ? screenRow(issuer, quotes, bulletin, data.asOf, STALE_DAYS)
+        ? screenRow(issuer, quotes, data.asOf, STALE_DAYS)
         : null;
       return { watch, quote, row };
     });
-  }, [data, eeff, fund]);
+  }, [data, eeff]);
 
   if (!data || !eeff) {
     return (
@@ -92,6 +88,7 @@ export function PeruWatchlist({
       {rows.map(({ watch, quote, row }) => {
         const l = row?.issuer.latest ?? null;
         const cur = l?.currency ?? quote?.currency ?? "PEN";
+        const partial = row?.listedWeight != null && row.listedWeight < 0.98;
         return (
           <Card key={watch.nemonico}>
             <CardHeader className="gap-2 pb-3">
@@ -138,9 +135,32 @@ export function PeruWatchlist({
                 <Figure
                   label="Traded a day"
                   value={fmtMoney(row?.liquidity ?? null)}
-                  hint={`Median turnover on the ${row?.tradedDays1y ?? 0} sessions it traded in the last year`}
+                  hint={`Averaged over every session the market held. Median ${fmtMoney(row?.depth ?? null)} on the sessions it did trade.`}
                 />
-                <Figure label="Market cap" value={fmtMoney(row?.marketCap ?? null, cur)} />
+                <Figure
+                  label="Days a year"
+                  value={row?.tradedDaysAvg == null ? "—" : row.tradedDaysAvg.toFixed(0)}
+                  hint={`Sessions a year it trades in, over its whole history. ${row?.tradedDays1y ?? 0} of the last ${data.sessions1y} sessions.`}
+                />
+                <Figure
+                  label="Market cap"
+                  value={fmtMoney(row?.marketCap ?? null, cur)}
+                  hint={
+                    partial
+                      ? `The classes that trade. The whole company comes to ${fmtMoney(row?.companyValue ?? null, cur)}.`
+                      : undefined
+                  }
+                />
+                <Figure
+                  label="Listed"
+                  value={row?.listedWeight == null ? "—" : `${(row.listedWeight * 100).toFixed(0)}%`}
+                  tone={partial ? "text-yellow-500" : undefined}
+                  hint={
+                    partial
+                      ? "Share of subscribed capital on the board. The rest is an unlisted class, and the multiples carry it at the same value per unit of capital."
+                      : "All of the subscribed capital is on the board"
+                  }
+                />
                 <Figure label="P/E" value={row?.pe == null ? "—" : row.pe.toFixed(1)} />
                 <Figure label="P/B" value={row?.pb == null ? "—" : row.pb.toFixed(2)} />
                 <Figure
@@ -167,7 +187,7 @@ export function PeruWatchlist({
                   label="To holders"
                   value={fmtPct(row?.payoutYield ?? null)}
                   tone={pctClass(row?.payoutYield ?? null)}
-                  hint="Dividends and buybacks paid, over market cap"
+                  hint="Dividends and buybacks paid, over company value"
                 />
                 <Figure
                   label="Cash conversion"

@@ -17,7 +17,6 @@ import {
   fmtPct,
   pctClass,
   screenRow,
-  type BvlFundamentalsJson,
   type BvlQuote,
   type BvlQuotesJson,
   type EeffIndexJson,
@@ -25,32 +24,57 @@ import {
 } from "@/lib/peru";
 
 /**
- * Liquidity bands, in soles of median daily turnover.
+ * Liquidity bands, in soles of turnover a day.
  *
- * The point of the first column on this screen is that it decides what is
+ * Averaged over every session the market held, not over the days a line
+ * happened to deal in, because the first column on this screen decides what is
  * investable here long before any multiple does. The deepest line on the
- * exchange turns over about a million soles a day, which is a few hundred
- * thousand dollars, and most of the board turns over nothing at all.
+ * exchange averages a few hundred thousand soles a day, which is a hundred
+ * thousand dollars, and most of the board averages nothing at all.
  */
 const BANDS = [
   { id: "any", label: "Any", floor: 0 },
+  { id: "1k", label: "S/1k a day", floor: 1_000 },
   { id: "10k", label: "S/10k a day", floor: 10_000 },
   { id: "100k", label: "S/100k a day", floor: 100_000 },
-  { id: "500k", label: "S/500k a day", floor: 500_000 },
 ] as const;
 
 type BandId = (typeof BANDS)[number]["id"];
 
-type SortKey = "liquidity" | "pe" | "pb" | "roe" | "fcf" | "payout" | "cap" | "growth";
+type SortKey =
+  | "liquidity"
+  | "days"
+  | "pe"
+  | "pb"
+  | "roe"
+  | "fcf"
+  | "payout"
+  | "cap"
+  | "listed"
+  | "growth";
 
 const COLUMNS: { key: SortKey; label: string; hint?: string }[] = [
-  { key: "liquidity", label: "Traded a day", hint: "Median turnover in soles on days this company's shares traded, over two years" },
-  { key: "cap", label: "Market cap", hint: "Every class the company has issued, each at its own price" },
+  {
+    key: "liquidity",
+    label: "Traded a day",
+    hint: "Turnover in soles averaged over every session the market held in the last year, the ones this company's shares did not trade in included",
+  },
+  {
+    key: "days",
+    label: "Days a year",
+    hint: "Sessions a year its shares trade in, averaged over the whole history. The figure in brackets is the last twelve months.",
+  },
+  { key: "cap", label: "Market cap", hint: "The classes that trade, each at its own price" },
+  {
+    key: "listed",
+    label: "Listed",
+    hint: "Share of subscribed capital that trades. Below 100% the multiples carry the unlisted classes at the same value per unit of capital.",
+  },
   { key: "pe", label: "P/E" },
   { key: "pb", label: "P/B" },
   { key: "roe", label: "ROE", hint: "Median of the last six filed years; the second figure is the worst of them" },
-  { key: "fcf", label: "FCF yield", hint: "Free cash flow from the cash flow statement, over market cap" },
-  { key: "payout", label: "To holders", hint: "Dividends and buybacks paid, over market cap" },
+  { key: "fcf", label: "FCF yield", hint: "Free cash flow from the cash flow statement, over company value" },
+  { key: "payout", label: "To holders", hint: "Dividends and buybacks paid, over company value" },
   { key: "growth", label: "Revenue p.a.", hint: "Compound growth across the filed years" },
 ];
 
@@ -66,14 +90,12 @@ function Num({ value, digits = 1, suffix }: { value: number | null; digits?: num
 
 export function PeruScreen({
   data,
-  fund,
   eeff,
 }: {
   data: BvlQuotesJson | null;
-  fund: BvlFundamentalsJson | null;
   eeff: EeffIndexJson | null;
 }) {
-  const [band, setBand] = useState<BandId>("10k");
+  const [band, setBand] = useState<BandId>("1k");
   const [quality, setQuality] = useState(false);
   const [sortKey, setSortKey] = useState<SortKey>("liquidity");
   const [sortAsc, setSortAsc] = useState(false);
@@ -82,11 +104,10 @@ export function PeruScreen({
   const rows = useMemo(() => {
     if (!data || !eeff) return [];
     const quotes = new Map<string, BvlQuote>(data.quotes.map((q) => [q.nemonico, q]));
-    const bulletin = fund?.companies ?? {};
     return eeff.issuers
-      .map((issuer) => screenRow(issuer, quotes, bulletin, data.asOf))
+      .map((issuer) => screenRow(issuer, quotes, data.asOf))
       .filter((r): r is ScreenRow => !!r);
-  }, [data, eeff, fund]);
+  }, [data, eeff]);
 
   const valued = useMemo(() => rows.filter((r) => !r.blocked), [rows]);
 
@@ -124,8 +145,12 @@ export function PeruScreen({
       switch (sortKey) {
         case "liquidity":
           return r.liquidity;
+        case "days":
+          return r.tradedDaysAvg;
         case "cap":
           return r.marketCap;
+        case "listed":
+          return r.listedWeight;
         case "pe":
           return r.pe;
         case "pb":
@@ -158,6 +183,15 @@ export function PeruScreen({
     }
   }
 
+  function pct(n: number | null) {
+    return n == null ? "—" : `${(n * 100).toFixed(n < 0.995 ? 1 : 0)}%`;
+  }
+
+  /** True where the multiples are carrying a class that does not trade */
+  function partial(r: ScreenRow) {
+    return r.listedWeight != null && r.listedWeight < 0.98;
+  }
+
   if (!data || !eeff) {
     return (
       <p className="py-10 text-center text-sm text-muted-foreground">
@@ -176,8 +210,11 @@ export function PeruScreen({
           <p className="max-w-4xl text-xs text-muted-foreground">
             Filed figures on the group basis where the company reports one, profit and equity as
             attributable to its own shareholders, and market capitalisation summed across every class
-            it has issued at each class&apos;s own price. A company is left out rather than guessed at:{" "}
-            {blocked.length} are listed below the table with the reason.
+            that trades at each class&apos;s own price. Where a company keeps a class unlisted, the{" "}
+            <strong className="font-normal text-yellow-500">Listed</strong> column says how much of
+            its capital is on the board and the multiples carry the rest at the same value per unit of
+            capital. A company is left out rather than guessed at: {blocked.length} are listed below
+            the table with the reason.
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex gap-1">
@@ -254,14 +291,48 @@ export function PeruScreen({
                           {r.staleFilings && " ⚠"}
                         </span>
                       </TableCell>
-                      <TableCell className="text-right font-mono">
+                      <TableCell
+                        className="text-right font-mono"
+                        title={`Median ${fmtMoney(r.depth)} on the sessions it did trade`}
+                      >
                         {fmtMoney(r.liquidity)}
-                        <span className="ml-1 text-xs text-muted-foreground">
-                          {r.tradedDays1y}d
+                      </TableCell>
+                      <TableCell
+                        className="text-right font-mono"
+                        title={`${r.tradedDays1y} of the last ${data.sessions1y} sessions`}
+                      >
+                        {r.tradedDaysAvg == null ? "—" : r.tradedDaysAvg.toFixed(0)}
+                        <span className="ml-1.5 text-xs text-muted-foreground">
+                          ({r.tradedDays1y})
                         </span>
                       </TableCell>
-                      <TableCell className="text-right font-mono">
+                      <TableCell
+                        className="text-right font-mono"
+                        title={
+                          partial(r)
+                            ? `What trades. The whole company comes to ${fmtMoney(r.companyValue, l.currency)} at the same value per unit of capital.`
+                            : undefined
+                        }
+                      >
                         {fmtMoney(r.marketCap, l.currency)}
+                      </TableCell>
+                      <TableCell
+                        className={`text-right font-mono ${partial(r) || r.parSuspect ? "text-yellow-500" : ""}`}
+                        title={
+                          partial(r)
+                            ? "Only this much of the subscribed capital is on the board; the rest is an unlisted class, usually the voting one"
+                            : undefined
+                        }
+                      >
+                        {pct(r.listedWeight)}
+                        {r.parSuspect && (
+                          <span
+                            className="ml-1 text-xs text-yellow-500"
+                            title="The share count works out to a par value above S/10 a share in a company that trades regularly, which is what a count covering only the free float looks like. A parent or the state may hold unlisted shares of the same class, and the capital accounts cannot separate one holder of a class from another."
+                          >
+                            ?
+                          </span>
+                        )}
                       </TableCell>
                       <TableCell className="text-right font-mono">
                         <Num value={r.pe} />
@@ -305,11 +376,11 @@ export function PeruScreen({
             Listed, traded, and not valued here: {blocked.length}
           </CardTitle>
           <p className="max-w-4xl text-xs text-muted-foreground">
-            Most of these are a minority class of non-voting shares whose company keeps its common
-            shares unlisted. Dividing the whole company&apos;s equity by the listed class alone prints
-            a price-to-book of a few hundredths, which reads as deep value and is an artefact of the
-            share count. The test is whether capital issued divided by the share count comes to a
-            round par value.
+            Every one of these is now the same problem, and it is no longer the share count: the
+            company reports in dollars and its shares are quoted in soles, or the other way round.
+            Volcan, Minsur, Nexa, Engie, Buenaventura and Southern all file in dollars.
+            Dividing across the two would need an exchange rate, and a multiple that quietly depends
+            on which day&apos;s rate was used is worth less than a blank.
           </p>
         </CardHeader>
         <CardContent>
@@ -355,9 +426,11 @@ export function PeruScreen({
           it, since one good year on this board says very little.
         </p>
         <p>
-          Turnover is in soles for every line, dollar-quoted ones included, and is the median of
-          the sessions a company&apos;s shares actually traded in rather than an average over an
-          empty calendar.{" "}
+          Turnover is in soles for every line, dollar-quoted ones included, and is averaged over
+          every session the market held rather than over the handful a thin line dealt in: the
+          median on days that traded is in the tooltip, and the gap between the two is the whole
+          story of this board. Days a year is the average across a line&apos;s full history, with
+          the last twelve months beside it.{" "}
           <a href="/bvl/statements/eeff.csv" className="underline hover:text-foreground">
             Every account of every filer as CSV
           </a>

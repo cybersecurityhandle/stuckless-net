@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "source": "https://www.bvl.com.pe/",
  "api": "https://dataondemand.bvl.com.pe/v1/financial-statements/",
  "note": "Statements as filed with the Lima exchange, from its own filings endpoint. Figures are in the filer's reporting currency, in units (the filings print thousands). 'individual' is the parent company alone, 'consolidated' the group. A period with full=false is a year still in progress, cumulative to that quarter.",
@@ -264,7 +264,33 @@
     "shares": 554677,
     "sharesSource": "bulletin",
     "sharesIssued": 554677,
-    "par": null,
+    "par": 100.00054085530859,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 55468000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 55468000,
+       "weight": 1,
+       "tickers": [
+        "INTEGRC1"
+       ],
+       "counted": {
+        "INTEGRC1": 554677
+       },
+       "shares": 554677,
+       "estimated": false,
+       "par": 100.00054085530859
+      }
+     ],
+     "sharesIssued": 554677,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": true,
+     "treasury": null
+    },
     "revenue": 407922000,
     "netIncome": 126518000,
     "equity": 786889000,
@@ -318,6 +344,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 3910402341,
     "par": 0.09999994013403747,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 391040000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 391040000,
+       "weight": 1,
+       "tickers": [
+        "AIPC1"
+       ],
+       "counted": {
+        "AIPC1": 3910402341
+       },
+       "shares": 3910402341,
+       "estimated": false,
+       "par": 0.09999994013403747
+      }
+     ],
+     "sharesIssued": 3910402341,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": -203000
+    },
     "revenue": 445449000,
     "netIncome": 674903000,
     "equity": 2443068000,
@@ -371,6 +423,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 1786624577,
     "par": 0.9099997956649625,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 1625828000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 1625828000,
+       "weight": 1,
+       "tickers": [
+        "AENZAC1"
+       ],
+       "counted": {
+        "AENZAC1": 1786624577
+       },
+       "shares": 1786624577,
+       "estimated": false,
+       "par": 0.9099997956649625
+      }
+     ],
+     "sharesIssued": 1786624577,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 1767507000,
     "netIncome": -285782000,
     "equity": 873167000,
@@ -421,7 +499,33 @@
     "shares": 41826232,
     "sharesSource": "bulletin",
     "sharesIssued": 41826232,
-    "par": null,
+    "par": 0.9999944532416881,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 41826000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 41826000,
+       "weight": 1,
+       "tickers": [
+        "HABITAC1"
+       ],
+       "counted": {
+        "HABITAC1": 41826232
+       },
+       "shares": 41826232,
+       "estimated": false,
+       "par": 0.9999944532416881
+      }
+     ],
+     "sharesIssued": 41826232,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": null
+    },
     "revenue": 169890000,
     "netIncome": 53968000,
     "equity": 164794000,
@@ -475,6 +579,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 237958555,
     "par": 1.0000018700735513,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 237959000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 237959000,
+       "weight": 1,
+       "tickers": [
+        "CAYALTC1"
+       ],
+       "counted": {
+        "CAYALTC1": 237958555
+       },
+       "shares": 237958555,
+       "estimated": false,
+       "par": 1.0000018700735513
+      }
+     ],
+     "sharesIssued": 237958555,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 211961000,
     "netIncome": 52552000,
     "equity": 394578000,
@@ -528,6 +658,30 @@
     "sharesSource": "capital, par assumed",
     "sharesIssued": 332710000,
     "par": 1,
+    "capital": {
+     "year": 2018,
+     "currency": "PEN",
+     "capital": 332710000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 332710000,
+       "weight": 1,
+       "tickers": [
+        "PARAMOC1"
+       ],
+       "counted": {},
+       "shares": 332710000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 332710000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": -884000
+    },
     "revenue": 233305000,
     "netIncome": 7113000,
     "equity": 528331000,
@@ -581,6 +735,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 11563369,
     "par": 16.569911415954987,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 191604000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 191604000,
+       "weight": 1,
+       "tickers": [
+        "LAREDOC1"
+       ],
+       "counted": {
+        "LAREDOC1": 11563369
+       },
+       "shares": 11563369,
+       "estimated": false,
+       "par": 16.569911415954987
+      }
+     ],
+     "sharesIssued": 11563369,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": true,
+     "treasury": 0
+    },
     "revenue": 384792000,
     "netIncome": 38718000,
     "equity": 616382000,
@@ -634,6 +814,30 @@
     "sharesSource": "capital, par assumed",
     "sharesIssued": 102895000,
     "par": 1,
+    "capital": {
+     "year": 2017,
+     "currency": "PEN",
+     "capital": 102895000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 102895000,
+       "weight": 1,
+       "tickers": [
+        "AIBC1"
+       ],
+       "counted": {},
+       "shares": 102895000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 102895000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 175018000,
     "netIncome": 7020000,
     "equity": 215943000,
@@ -687,6 +891,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 28452786,
     "par": 10.000180650147932,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 284533000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 284533000,
+       "weight": 1,
+       "tickers": [
+        "SNJACIC1"
+       ],
+       "counted": {
+        "SNJACIC1": 28452786
+       },
+       "shares": 28452786,
+       "estimated": false,
+       "par": 10.000180650147932
+      }
+     ],
+     "sharesIssued": 28452786,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 288328000,
     "netIncome": 1840000,
     "equity": 341409000,
@@ -733,6 +963,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 343791248,
     "par": 0.9999992786320145,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 343791000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 343791000,
+       "weight": 1,
+       "tickers": [
+        "PALOALC1"
+       ],
+       "counted": {
+        "PALOALC1": 343791248
+       },
+       "shares": 343791248,
+       "estimated": false,
+       "par": 0.9999992786320145
+      }
+     ],
+     "sharesIssued": 343791248,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 277069000,
     "netIncome": -3108000,
     "equity": 225815000,
@@ -787,6 +1043,34 @@
     "sharesSource": "bulletin",
     "sharesIssued": 2389472087,
     "par": 0.8984524287518911,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 2146827000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 2146827000,
+       "weight": 1,
+       "tickers": [
+        "ALFINAC1",
+        "ALFINBC1"
+       ],
+       "counted": {
+        "ALFINAC1": 2068983621,
+        "ALFINBC1": 320488466
+       },
+       "shares": 2389472087,
+       "estimated": false,
+       "par": 0.8984524287518911
+      }
+     ],
+     "sharesIssued": 2389472087,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 8000000,
     "equity": 136007000,
@@ -840,7 +1124,47 @@
     "shares": 576961476,
     "sharesSource": "bulletin",
     "sharesIssued": 576961476,
-    "par": 0.9999991749882448,
+    "par": 0.9999999894657929,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 576961000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 569573000,
+       "weight": 0.9871949750503067,
+       "tickers": [
+        "ALICORC1"
+       ],
+       "counted": {
+        "ALICORC1": 569573006
+       },
+       "shares": 569573006,
+       "estimated": false,
+       "par": 0.9999999894657929
+      },
+      {
+       "kind": "investment",
+       "capital": 7388000,
+       "weight": 0.012805024949693307,
+       "tickers": [
+        "ALICORI1"
+       ],
+       "counted": {
+        "ALICORI1": 7388470
+       },
+       "shares": 7388470,
+       "estimated": false,
+       "par": 0.9999363873711337
+      }
+     ],
+     "sharesIssued": 576961476,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": -13492000
+    },
     "revenue": 11763822000,
     "netIncome": 446334000,
     "equity": 1317071000,
@@ -894,6 +1218,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 324359348,
     "par": 0.9999989271158604,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 324359000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 324359000,
+       "weight": 1,
+       "tickers": [
+        "AIHC1"
+       ],
+       "counted": {
+        "AIHC1": 324359348
+       },
+       "shares": 324359348,
+       "estimated": false,
+       "par": 0.9999989271158604
+      }
+     ],
+     "sharesIssued": 324359348,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": -29229000
+    },
     "revenue": 551048000,
     "netIncome": -17641000,
     "equity": 799110000,
@@ -943,7 +1293,33 @@
     "shares": 254991898,
     "sharesSource": "bulletin",
     "sharesIssued": 254991898,
-    "par": null,
+    "par": 1.0000004000127094,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 254992000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 254992000,
+       "weight": 1,
+       "tickers": [
+        "AUGUSC1"
+       ],
+       "counted": {
+        "AUGUSC1": 254991898
+       },
+       "shares": 254991898,
+       "estimated": false,
+       "par": 1.0000004000127094
+      }
+     ],
+     "sharesIssued": 254991898,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 16942000,
     "netIncome": 18560000,
     "equity": 296726000,
@@ -997,6 +1373,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 259003254,
     "par": 1.500000459453687,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 388505000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 388505000,
+       "weight": 1,
+       "tickers": [
+        "AUSTRAC1"
+       ],
+       "counted": {
+        "AUSTRAC1": 259003254
+       },
+       "shares": 259003254,
+       "estimated": false,
+       "par": 1.500000459453687
+      }
+     ],
+     "sharesIssued": 259003254,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 927366000,
     "netIncome": 59095000,
     "equity": 573525000,
@@ -1044,7 +1446,33 @@
     "shares": 94824727,
     "sharesSource": "bulletin",
     "sharesIssued": 94824727,
-    "par": null,
+    "par": 1.0000028789958972,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 94825000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 94825000,
+       "weight": 1,
+       "tickers": [
+        "AVLASGC1"
+       ],
+       "counted": {
+        "AVLASGC1": 94824727
+       },
+       "shares": 94824727,
+       "estimated": false,
+       "par": 1.0000028789958972
+      }
+     ],
+     "sharesIssued": 94824727,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 84304000,
     "netIncome": 12249000,
     "equity": 102860000,
@@ -1093,6 +1521,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 12907627,
     "par": 1.0000288976432306,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 12908000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 12908000,
+       "weight": 1,
+       "tickers": [
+        "AZZAROC1"
+       ],
+       "counted": {
+        "AZZAROC1": 12907627
+       },
+       "shares": 12907627,
+       "estimated": false,
+       "par": 1.0000288976432306
+      }
+     ],
+     "sharesIssued": 12907627,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 1114703000,
     "netIncome": 11946000,
     "equity": 42224000,
@@ -1146,6 +1600,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 9649413642,
     "par": 1.0000000371006998,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 9649414000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 9649414000,
+       "weight": 1,
+       "tickers": [
+        "BBVAC1"
+       ],
+       "counted": {
+        "BBVAC1": 9649413642
+       },
+       "shares": 9649413642,
+       "estimated": false,
+       "par": 1.0000000371006998
+      }
+     ],
+     "sharesIssued": 9649413642,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 2390911000,
     "equity": 14991629000,
@@ -1188,6 +1668,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 231910000,
     "par": 3.7199991375964814,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 862705000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 862705000,
+       "weight": 1,
+       "tickers": [
+        "BCIPEC1"
+       ],
+       "counted": {
+        "BCIPEC1": 231910000
+       },
+       "shares": 231910000,
+       "estimated": false,
+       "par": 3.7199991375964814
+      }
+     ],
+     "sharesIssued": 231910000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 37405000,
     "equity": 900994000,
@@ -1241,6 +1747,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 371986113,
     "par": 0.999999696225219,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 371986000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 371986000,
+       "weight": 1,
+       "tickers": [
+        "BANCOMC1"
+       ],
+       "counted": {
+        "BANCOMC1": 371986113
+       },
+       "shares": 371986113,
+       "estimated": false,
+       "par": 0.999999696225219
+      }
+     ],
+     "sharesIssued": 371986113,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 16716000,
     "equity": 422976000,
@@ -1294,6 +1826,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 12973174634,
     "par": 1.0000000282120614,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 12973175000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 12973175000,
+       "weight": 1,
+       "tickers": [
+        "CREDITC1"
+       ],
+       "counted": {
+        "CREDITC1": 12973174634
+       },
+       "shares": 12973174634,
+       "estimated": false,
+       "par": 1.0000000282120614
+      }
+     ],
+     "sharesIssued": 12973174634,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 6499046000,
     "equity": 27356989000,
@@ -1347,6 +1905,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 264442528,
     "par": 1.0000017848868847,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 264443000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 264443000,
+       "weight": 1,
+       "tickers": [
+        "EFECTIC1"
+       ],
+       "counted": {
+        "EFECTIC1": 264442528
+       },
+       "shares": 264442528,
+       "estimated": false,
+       "par": 1.0000017848868847
+      }
+     ],
+     "sharesIssued": 264442528,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 95645000,
     "equity": 405289000,
@@ -1400,6 +1984,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 807926584,
     "par": 1.0000005148982696,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 807927000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 807927000,
+       "weight": 1,
+       "tickers": [
+        "BANFALC1"
+       ],
+       "counted": {
+        "BANFALC1": 807926584
+       },
+       "shares": 807926584,
+       "estimated": false,
+       "par": 1.0000005148982696
+      }
+     ],
+     "sharesIssued": 807926584,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 178723000,
     "equity": 1201743000,
@@ -1453,6 +2063,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 684668990,
     "par": 1.000000014605598,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 684669000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 684669000,
+       "weight": 1,
+       "tickers": [
+        "GNBC1"
+       ],
+       "counted": {
+        "GNBC1": 684668990
+       },
+       "shares": 684668990,
+       "estimated": false,
+       "par": 1.000000014605598
+      }
+     ],
+     "sharesIssued": 684668990,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 67296000,
     "equity": 868448000,
@@ -1506,6 +2142,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 53382616,
     "par": 30.00000974099883,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 1601479000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 1601479000,
+       "weight": 1,
+       "tickers": [
+        "BIFC1"
+       ],
+       "counted": {
+        "BIFC1": 53382616
+       },
+       "shares": 53382616,
+       "estimated": false,
+       "par": 30.00000974099883
+      }
+     ],
+     "sharesIssued": 53382616,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": true,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 276285000,
     "equity": 2202580000,
@@ -1559,6 +2221,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 5910626850,
     "par": 0.17561876706867394,
+    "capital": {
+     "year": 2023,
+     "currency": "PEN",
+     "capital": 1038017000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 1038017000,
+       "weight": 1,
+       "tickers": [
+        "INTERBC1"
+       ],
+       "counted": {
+        "INTERBC1": 5910626850
+       },
+       "shares": 5910626850,
+       "estimated": false,
+       "par": 0.17561876706867394
+      }
+     ],
+     "sharesIssued": 5910626850,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": -84309000
+    },
     "revenue": null,
     "netIncome": 1079276000,
     "equity": 9950217000,
@@ -1613,6 +2301,34 @@
     "sharesSource": "bulletin",
     "sharesIssued": 973057683,
     "par": 1.0000003257771923,
+    "capital": {
+     "year": 2021,
+     "currency": "PEN",
+     "capital": 973058000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 973058000,
+       "weight": 1,
+       "tickers": [
+        "BPICHC1",
+        "BPICHPC1"
+       ],
+       "counted": {
+        "BPICHC1": 892508081,
+        "BPICHPC1": 80549602
+       },
+       "shares": 973057683,
+       "estimated": false,
+       "par": 1.0000003257771923
+      }
+     ],
+     "sharesIssued": 973057683,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": -104114000,
     "equity": 880542000,
@@ -1666,6 +2382,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 413057695,
     "par": 0.9999983174263344,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 413057000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 413057000,
+       "weight": 1,
+       "tickers": [
+        "BRIPLEC1"
+       ],
+       "counted": {
+        "BRIPLEC1": 413057695
+       },
+       "shares": 413057695,
+       "estimated": false,
+       "par": 0.9999983174263344
+      }
+     ],
+     "sharesIssued": 413057695,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 63051000,
     "equity": 442808000,
@@ -1719,6 +2461,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 715963931,
     "par": 1.00000009637357,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 715964000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 715964000,
+       "weight": 1,
+       "tickers": [
+        "SANC1"
+       ],
+       "counted": {
+        "SANC1": 715963931
+       },
+       "shares": 715963931,
+       "estimated": false,
+       "par": 1.00000009637357
+      }
+     ],
+     "sharesIssued": 715963931,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 277398000,
     "equity": 1578323000,
@@ -1763,6 +2531,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 265200064,
     "par": 0.9999997586727581,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 265200000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 265200000,
+       "weight": 1,
+       "tickers": [
+        "BOCPEC1"
+       ],
+       "counted": {
+        "BOCPEC1": 265200064
+       },
+       "shares": 265200064,
+       "estimated": false,
+       "par": 0.9999997586727581
+      }
+     ],
+     "sharesIssued": 265200064,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 30785000,
     "equity": 333169000,
@@ -1815,7 +2609,33 @@
     "shares": 248771812,
     "sharesSource": "bulletin",
     "sharesIssued": 248771812,
-    "par": null,
+    "par": 1.0000007557126287,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 248772000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 248772000,
+       "weight": 1,
+       "tickers": [
+        "CARDIFC1"
+       ],
+       "counted": {
+        "CARDIFC1": 248771812
+       },
+       "shares": 248771812,
+       "estimated": false,
+       "par": 1.0000007557126287
+      }
+     ],
+     "sharesIssued": 248771812,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 487391000,
     "netIncome": 57771000,
     "equity": 364353000,
@@ -1859,6 +2679,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 13010000,
     "par": 10.214757878554957,
+    "capital": {
+     "year": 2023,
+     "currency": "PEN",
+     "capital": 132894000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 132894000,
+       "weight": 1,
+       "tickers": [
+        "BVLC1"
+       ],
+       "counted": {
+        "BVLC1": 13010000
+       },
+       "shares": 13010000,
+       "estimated": false,
+       "par": 10.214757878554957
+      }
+     ],
+     "sharesIssued": 13010000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 81956000,
     "netIncome": 22789000,
     "equity": 165268000,
@@ -1902,6 +2748,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 90000000,
     "par": 0.26355555555555554,
+    "capital": {
+     "year": 2025,
+     "currency": "USD",
+     "capital": 23720000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 23720000,
+       "weight": 1,
+       "tickers": [
+        "BAMC1"
+       ],
+       "counted": {
+        "BAMC1": 90000000
+       },
+       "shares": 90000000,
+       "estimated": false,
+       "par": 0.26355555555555554
+      }
+     ],
+     "sharesIssued": 90000000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 430000,
     "netIncome": -3466000,
     "equity": 46457000,
@@ -1947,6 +2819,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 803892967,
     "par": 1.000000041050241,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 803893000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 803893000,
+       "weight": 1,
+       "tickers": [
+        "CMAQPC1"
+       ],
+       "counted": {
+        "CMAQPC1": 803892967
+       },
+       "shares": 803892967,
+       "estimated": false,
+       "par": 1.000000041050241
+      }
+     ],
+     "sharesIssued": 803892967,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 162412000,
     "equity": 1180267000,
@@ -1996,6 +2894,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 110230792,
     "par": 1.0000018869500638,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 110231000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 110231000,
+       "weight": 1,
+       "tickers": [
+        "CRANDEC1"
+       ],
+       "counted": {
+        "CRANDEC1": 110230792
+       },
+       "shares": 110230792,
+       "estimated": false,
+       "par": 1.0000018869500638
+      }
+     ],
+     "sharesIssued": 110230792,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 2013000,
     "equity": 111083000,
@@ -2049,6 +2973,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 20675896,
     "par": 10.00034049310366,
+    "capital": {
+     "year": 2022,
+     "currency": "PEN",
+     "capital": 206766000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 206766000,
+       "weight": 1,
+       "tickers": [
+        "CARTAVC1"
+       ],
+       "counted": {
+        "CARTAVC1": 20675896
+       },
+       "shares": 20675896,
+       "estimated": false,
+       "par": 10.00034049310366
+      }
+     ],
+     "sharesIssued": 20675896,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 466062000,
     "netIncome": 131716000,
     "equity": 391200000,
@@ -2102,6 +3052,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 84234550,
     "par": 10.055612572275866,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 847030000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 847030000,
+       "weight": 1,
+       "tickers": [
+        "CASAGRC1"
+       ],
+       "counted": {
+        "CASAGRC1": 84234550
+       },
+       "shares": 84234550,
+       "estimated": false,
+       "par": 10.055612572275866
+      }
+     ],
+     "sharesIssued": 84234550,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 698594000,
     "netIncome": -33221000,
     "equity": 952428000,
@@ -2146,6 +3122,42 @@
     "sharesSource": "capital, par assumed",
     "sharesIssued": 45339000,
     "par": 1,
+    "capital": {
+     "year": 2015,
+     "currency": "USD",
+     "capital": 45339000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 32788000,
+       "weight": 0.7231743090937163,
+       "tickers": [
+        "CASTROC1"
+       ],
+       "counted": {},
+       "shares": 32788000,
+       "estimated": true,
+       "par": 1
+      },
+      {
+       "kind": "investment",
+       "capital": 12551000,
+       "weight": 0.2768256909062838,
+       "tickers": [
+        "CASTROI1"
+       ],
+       "counted": {},
+       "shares": 12551000,
+       "estimated": true,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 45339000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 5971000,
     "netIncome": -6943000,
     "equity": 26394000,
@@ -2197,6 +3209,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 29950385,
     "par": 0.9999871454073128,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 29950000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 29950000,
+       "weight": 1,
+       "tickers": [
+        "CAVALIC1"
+       ],
+       "counted": {
+        "CAVALIC1": 29950385
+       },
+       "shares": 29950385,
+       "estimated": false,
+       "par": 0.9999871454073128
+      }
+     ],
+     "sharesIssued": 29950385,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 55525000,
     "netIncome": 0,
     "equity": 39970000,
@@ -2248,8 +3286,44 @@
     "currency": "PEN",
     "shares": 464147343,
     "sharesSource": "bulletin",
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 464145778.53020185,
+    "par": 1.0000026316512067,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 464147000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 423868000,
+       "weight": 0.9132193033672522,
+       "tickers": [],
+       "counted": {},
+       "shares": 423866884.53020185,
+       "estimated": true,
+       "par": 1.0000026316512067
+      },
+      {
+       "kind": "investment",
+       "capital": 40279000,
+       "weight": 0.08678069663274782,
+       "tickers": [
+        "CPACASI1"
+       ],
+       "counted": {
+        "CPACASI1": 40278894
+       },
+       "shares": 40278894,
+       "estimated": false,
+       "par": 1.0000026316512067
+      }
+     ],
+     "sharesIssued": 464145778.53020185,
+     "listedWeight": 0.08678069663274782,
+     "partlyListed": true,
+     "parSuspect": false,
+     "treasury": -121258000
+    },
     "revenue": 2116883000,
     "netIncome": 154205000,
     "equity": 1191365000,
@@ -2303,6 +3377,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 2342501,
     "par": 25.176510063389514,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 58976000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 58976000,
+       "weight": 1,
+       "tickers": [
+        "CHUCARC1"
+       ],
+       "counted": {
+        "CHUCARC1": 2342501
+       },
+       "shares": 2342501,
+       "estimated": false,
+       "par": 25.176510063389514
+      }
+     ],
+     "sharesIssued": 2342501,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": true,
+     "treasury": 0
+    },
     "revenue": 10688000,
     "netIncome": -4994000,
     "equity": 150082000,
@@ -2356,7 +3456,47 @@
     "shares": 98083236,
     "sharesSource": "bulletin",
     "sharesIssued": 98083236,
-    "par": 0.999997593880365,
+    "par": 0.9999971447608951,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 98083000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 84406000,
+       "weight": 0.8605568752994912,
+       "tickers": [
+        "SNJUANC1"
+       ],
+       "counted": {
+        "SNJUANC1": 84406241
+       },
+       "shares": 84406241,
+       "estimated": false,
+       "par": 0.9999971447608951
+      },
+      {
+       "kind": "investment",
+       "capital": 13677000,
+       "weight": 0.13944312470050876,
+       "tickers": [
+        "SNJUANI1"
+       ],
+       "counted": {
+        "SNJUANI1": 13676995
+       },
+       "shares": 13676995,
+       "estimated": false,
+       "par": 1.0000003655773801
+      }
+     ],
+     "sharesIssued": 98083236,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 1364425000,
     "netIncome": 525386000,
     "equity": 641413000,
@@ -2409,7 +3549,33 @@
     "shares": 36019385,
     "sharesSource": "bulletin",
     "sharesIssued": 36019385,
-    "par": null,
+    "par": 0.9999893113111176,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 36019000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 36019000,
+       "weight": 1,
+       "tickers": [
+        "CESCEPC1"
+       ],
+       "counted": {
+        "CESCEPC1": 36019385
+       },
+       "shares": 36019385,
+       "estimated": false,
+       "par": 0.9999893113111176
+      }
+     ],
+     "sharesIssued": 36019385,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 92274000,
     "netIncome": 62015000,
     "equity": 127846000,
@@ -2462,7 +3628,33 @@
     "shares": 6800000,
     "sharesSource": "bulletin",
     "sharesIssued": 6800000,
-    "par": null,
+    "par": 11.26,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 76568000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 76568000,
+       "weight": 1,
+       "tickers": [
+        "CHUBSGC1"
+       ],
+       "counted": {
+        "CHUBSGC1": 6800000
+       },
+       "shares": 6800000,
+       "estimated": false,
+       "par": 11.26
+      }
+     ],
+     "sharesIssued": 6800000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": true,
+     "treasury": 0
+    },
     "revenue": 187548000,
     "netIncome": 34343000,
     "equity": 145218000,
@@ -2516,6 +3708,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 443174687,
     "par": 1.0000007062677747,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 443175000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 443175000,
+       "weight": 1,
+       "tickers": [
+        "CITIBKC1"
+       ],
+       "counted": {
+        "CITIBKC1": 443174687
+       },
+       "shares": 443174687,
+       "estimated": false,
+       "par": 1.0000007062677747
+      }
+     ],
+     "sharesIssued": 443174687,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 412125000,
     "equity": 1141320000,
@@ -2567,8 +3785,44 @@
     "currency": "USD",
     "shares": 275634564,
     "sharesSource": "bulletin",
-    "sharesIssued": 275634564,
-    "par": 2.725666872460886,
+    "sharesIssued": 707255494.71555,
+    "par": 1.0622582724538032,
+    "capital": {
+     "year": 2025,
+     "currency": "USD",
+     "capital": 751288000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 750497000,
+       "weight": 0.9989471414424296,
+       "tickers": [],
+       "counted": {},
+       "shares": 706510854.71555,
+       "estimated": true,
+       "par": 1.0622582724538032
+      },
+      {
+       "kind": "investment",
+       "capital": 791000,
+       "weight": 0.0010528585575704658,
+       "tickers": [
+        "BUENAVI1"
+       ],
+       "counted": {
+        "BUENAVI1": 744640
+       },
+       "shares": 744640,
+       "estimated": false,
+       "par": 1.0622582724538032
+      }
+     ],
+     "sharesIssued": 707255494.71555,
+     "listedWeight": 0.0010528585575704658,
+     "partlyListed": true,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 1731639000,
     "netIncome": 782145000,
     "equity": 4061890000,
@@ -2622,6 +3876,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 1000000000,
     "par": 1,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 1000000000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 1000000000,
+       "weight": 1,
+       "tickers": [
+        "PODERC1"
+       ],
+       "counted": {
+        "PODERC1": 1000000000
+       },
+       "shares": 1000000000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 1000000000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 3474265000,
     "netIncome": 720352000,
     "equity": 2206957000,
@@ -2675,7 +3955,47 @@
     "shares": 63524651,
     "sharesSource": "bulletin",
     "sharesIssued": 63524651,
-    "par": 1.0000054939302225,
+    "par": 0.9999920880668698,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 63525000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 52452000,
+       "weight": 0.8256906729634003,
+       "tickers": [
+        "MOROCOC1"
+       ],
+       "counted": {
+        "MOROCOC1": 52452415
+       },
+       "shares": 52452415,
+       "estimated": false,
+       "par": 0.9999920880668698
+      },
+      {
+       "kind": "investment",
+       "capital": 11073000,
+       "weight": 0.17430932703659976,
+       "tickers": [
+        "MOROCOI1"
+       ],
+       "counted": {
+        "MOROCOI1": 11072236
+       },
+       "shares": 11072236,
+       "estimated": false,
+       "par": 1.0000690014194062
+      }
+     ],
+     "sharesIssued": 63524651,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 0,
     "netIncome": -114224000,
     "equity": -130441000,
@@ -2727,8 +4047,44 @@
     "currency": "PEN",
     "shares": 664672,
     "sharesSource": "bulletin",
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 2231004.041580042,
+    "par": 4.341991237783448,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 9687000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 6801000,
+       "weight": 0.7020749458036544,
+       "tickers": [],
+       "counted": {},
+       "shares": 1566332.0415800416,
+       "estimated": true,
+       "par": 4.341991237783448
+      },
+      {
+       "kind": "investment",
+       "capital": 2886000,
+       "weight": 0.29792505419634563,
+       "tickers": [
+        "LUISAI1"
+       ],
+       "counted": {
+        "LUISAI1": 664672
+       },
+       "shares": 664672,
+       "estimated": false,
+       "par": 4.341991237783448
+      }
+     ],
+     "sharesIssued": 2231004.041580042,
+     "listedWeight": 0.29792505419634563,
+     "partlyListed": true,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 503955000,
     "netIncome": 92966000,
     "equity": 383742000,
@@ -2782,7 +4138,47 @@
     "shares": 128719589,
     "sharesSource": "bulletin",
     "sharesIssued": 128719589,
-    "par": 0.9999954241618966,
+    "par": 0.9999952107731751,
+    "capital": {
+     "year": 2021,
+     "currency": "PEN",
+     "capital": 128719000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 86026000,
+       "weight": 0.6683240236484125,
+       "tickers": [
+        "UNITEXC1"
+       ],
+       "counted": {
+        "UNITEXC1": 86026412
+       },
+       "shares": 86026412,
+       "estimated": false,
+       "par": 0.9999952107731751
+      },
+      {
+       "kind": "investment",
+       "capital": 42693000,
+       "weight": 0.3316759763515876,
+       "tickers": [
+        "UNITEXI1"
+       ],
+       "counted": {
+        "UNITEXI1": 42693177
+       },
+       "shares": 42693177,
+       "estimated": false,
+       "par": 0.9999958541384728
+      }
+     ],
+     "sharesIssued": 128719589,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 4498000,
     "netIncome": -15819000,
     "equity": 94603000,
@@ -2836,6 +4232,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 24229804,
     "par": 34.77997593377148,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 842712000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 842712000,
+       "weight": 1,
+       "tickers": [
+        "COMPARC1"
+       ],
+       "counted": {
+        "COMPARC1": 24229804
+       },
+       "shares": 24229804,
+       "estimated": false,
+       "par": 34.77997593377148
+      }
+     ],
+     "sharesIssued": 24229804,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": true,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 246487000,
     "equity": 1207729000,
@@ -2887,8 +4309,44 @@
     "currency": "PEN",
     "shares": 25914091,
     "sharesSource": "bulletin",
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 279548981.665046,
+    "par": 0.9999964883969883,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 279548000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 253634000,
+       "weight": 0.9073003562894386,
+       "tickers": [],
+       "counted": {},
+       "shares": 253634890.66504595,
+       "estimated": true,
+       "par": 0.9999964883969883
+      },
+      {
+       "kind": "investment",
+       "capital": 25914000,
+       "weight": 0.09269964371056133,
+       "tickers": [
+        "CONCESI1"
+       ],
+       "counted": {
+        "CONCESI1": 25914091
+       },
+       "shares": 25914091,
+       "estimated": false,
+       "par": 0.9999964883969883
+      }
+     ],
+     "sharesIssued": 279548981.665046,
+     "listedWeight": 0.09269964371056133,
+     "partlyListed": true,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 3394556000,
     "netIncome": 257877000,
     "equity": 3888232000,
@@ -2930,6 +4388,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 248501652,
     "par": 0.9999973762749875,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 248501000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 248501000,
+       "weight": 1,
+       "tickers": [
+        "COPENC1"
+       ],
+       "counted": {
+        "COPENC1": 248501652
+       },
+       "shares": 248501652,
+       "estimated": false,
+       "par": 0.9999973762749875
+      }
+     ],
+     "sharesIssued": 248501652,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 116800000,
     "netIncome": -17007000,
     "equity": 110579000,
@@ -2998,8 +4482,66 @@
     "currency": "PEN",
     "shares": 4143000,
     "sharesSource": "capital, par assumed",
-    "sharesIssued": 4143000,
-    "par": 1,
+    "sharesIssued": 5275932,
+    "par": 0.7852641012052468,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 4143000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 4143000,
+       "weight": 1,
+       "tickers": [
+        "FICCMP13",
+        "FICCMP16",
+        "FICOCMP1",
+        "FICOCMP2",
+        "FICOCMP4",
+        "FICOCMP5",
+        "FICOCMP6",
+        "FICOIF5",
+        "FICOIF7",
+        "FICRPS12",
+        "FICRPS13",
+        "FICRPS14",
+        "FICRPS15",
+        "FICRPS16",
+        "FICRPS18",
+        "FICRPS19",
+        "FICRPS20",
+        "FICRPS21"
+       ],
+       "counted": {
+        "FICCMP13": 150000,
+        "FICCMP16": 150000,
+        "FICOCMP1": 61682,
+        "FICOCMP2": 33231,
+        "FICOCMP4": 20000,
+        "FICOCMP5": 70000,
+        "FICOCMP6": 129000,
+        "FICOIF5": 3526945,
+        "FICOIF7": 35074,
+        "FICRPS12": 150000,
+        "FICRPS13": 150000,
+        "FICRPS15": 150000,
+        "FICRPS16": 150000,
+        "FICRPS18": 150000,
+        "FICRPS19": 150000,
+        "FICRPS21": 200000
+       },
+       "shares": 5275932,
+       "estimated": false,
+       "par": 0.7852641012052468
+      }
+     ],
+     "sharesIssued": 5275932,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 33102000,
     "netIncome": 10485000,
     "equity": 19868000,
@@ -3053,7 +4595,47 @@
     "shares": 1073265820,
     "sharesSource": "bulletin",
     "sharesIssued": 1073265820,
-    "par": 1.0000001677124126,
+    "par": 0.999999654266007,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 1073266000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 890858000,
+       "weight": 0.8300439965488519,
+       "tickers": [
+        "CORAREC1"
+       ],
+       "counted": {
+        "CORAREC1": 890858308
+       },
+       "shares": 890858308,
+       "estimated": false,
+       "par": 0.999999654266007
+      },
+      {
+       "kind": "investment",
+       "capital": 182408000,
+       "weight": 0.16995600345114817,
+       "tickers": [
+        "CORAREI1"
+       ],
+       "counted": {
+        "CORAREI1": 182407512
+       },
+       "shares": 182407512,
+       "estimated": false,
+       "par": 1.0000026753284152
+      }
+     ],
+     "sharesIssued": 1073265820,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 5197599000,
     "netIncome": 296122000,
     "equity": 3055957000,
@@ -3107,7 +4689,47 @@
     "shares": 38853928,
     "sharesSource": "bulletin",
     "sharesIssued": 38853928,
-    "par": 6.117759831129558,
+    "par": 9.832989768483493,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 237699000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 223960000,
+       "weight": 0.9422000092554028,
+       "tickers": [
+        "COCESUC1"
+       ],
+       "counted": {
+        "COCESUC1": 22776389
+       },
+       "shares": 22776389,
+       "estimated": false,
+       "par": 9.832989768483493
+      },
+      {
+       "kind": "investment",
+       "capital": 13739000,
+       "weight": 0.05779999074459716,
+       "tickers": [
+        "COCESUI1"
+       ],
+       "counted": {
+        "COCESUI1": 16077539
+       },
+       "shares": 16077539,
+       "estimated": false,
+       "par": 0.8545462088445253
+      }
+     ],
+     "sharesIssued": 38853928,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 785283000,
     "netIncome": 55218000,
     "equity": 1240489000,
@@ -3161,6 +4783,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 593927763,
     "par": 3.3175330785134554,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 1970375000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 1970375000,
+       "weight": 1,
+       "tickers": [
+        "COFIDCC1"
+       ],
+       "counted": {
+        "COFIDCC1": 593927763
+       },
+       "shares": 593927763,
+       "estimated": false,
+       "par": 3.3175330785134554
+      }
+     ],
+     "sharesIssued": 593927763,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 100174000,
     "equity": 2309239000,
@@ -3209,7 +4857,33 @@
     "shares": 85221043,
     "sharesSource": "bulletin",
     "sharesIssued": 85221043,
-    "par": null,
+    "par": 0.9999994954297848,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 85221000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 85221000,
+       "weight": 1,
+       "tickers": [
+        "CRECERC1"
+       ],
+       "counted": {
+        "CRECERC1": 85221043
+       },
+       "shares": 85221043,
+       "estimated": false,
+       "par": 0.9999994954297848
+      }
+     ],
+     "sharesIssued": 85221043,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 196414000,
     "netIncome": 18168000,
     "equity": 105152000,
@@ -3262,6 +4936,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 133526667,
     "par": 0.7000024946327762,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 93469000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 93469000,
+       "weight": 1,
+       "tickers": [
+        "CRECAPC1"
+       ],
+       "counted": {
+        "CRECAPC1": 133526667
+       },
+       "shares": 133526667,
+       "estimated": false,
+       "par": 0.7000024946327762
+      }
+     ],
+     "sharesIssued": 133526667,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 310243000,
     "netIncome": 23612000,
     "equity": 165035000,
@@ -3315,6 +5015,30 @@
     "sharesSource": "capital, par assumed",
     "sharesIssued": 6534000,
     "par": 1,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 6534000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 6534000,
+       "weight": 1,
+       "tickers": [
+        "FIBCCAP"
+       ],
+       "counted": {},
+       "shares": 6534000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 6534000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 4728000,
     "netIncome": 1766000,
     "equity": 9273000,
@@ -3368,7 +5092,47 @@
     "shares": 173670056,
     "sharesSource": "bulletin",
     "sharesIssued": 173670056,
-    "par": 1.000005435594493,
+    "par": 1.0000035662984503,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 173671000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 163195000,
+       "weight": 0.9396790483154931,
+       "tickers": [
+        "CRETEXC1"
+       ],
+       "counted": {
+        "CRETEXC1": 163194418
+       },
+       "shares": 163194418,
+       "estimated": false,
+       "par": 1.0000035662984503
+      },
+      {
+       "kind": "investment",
+       "capital": 10476000,
+       "weight": 0.060320951684506914,
+       "tickers": [
+        "CRETEXI1"
+       ],
+       "counted": {
+        "CRETEXI1": 10475638
+       },
+       "shares": 10475638,
+       "estimated": false,
+       "par": 1.0000345563678317
+      }
+     ],
+     "sharesIssued": 173670056,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 324260000,
     "netIncome": 1162000,
     "equity": 391583000,
@@ -3421,6 +5185,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 67512260,
     "par": 0.9999961488476315,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 67512000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 67512000,
+       "weight": 1,
+       "tickers": [
+        "DUNENC1"
+       ],
+       "counted": {
+        "DUNENC1": 67512260
+       },
+       "shares": 67512260,
+       "estimated": false,
+       "par": 0.9999961488476315
+      }
+     ],
+     "sharesIssued": 67512260,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 589163000,
     "netIncome": 79001000,
     "equity": 206809000,
@@ -3474,6 +5264,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 170269928,
     "par": 0.3964998446466718,
+    "capital": {
+     "year": 2024,
+     "currency": "PEN",
+     "capital": 67512000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 67512000,
+       "weight": 1,
+       "tickers": [
+        "EDUNASC1"
+       ],
+       "counted": {
+        "EDUNASC1": 170269928
+       },
+       "shares": 170269928,
+       "estimated": false,
+       "par": 0.3964998446466718
+      }
+     ],
+     "sharesIssued": 170269928,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 155735000,
     "netIncome": 22338000,
     "equity": 191417000,
@@ -3525,8 +5341,44 @@
     "currency": "PEN",
     "shares": 11474673,
     "sharesSource": "bulletin",
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 12222859.351746516,
+    "par": 13.697122349368911,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 167418000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 157170000,
+       "weight": 0.9387879439486794,
+       "tickers": [
+        "EPUNOBC1"
+       ],
+       "counted": {
+        "EPUNOBC1": 11474673
+       },
+       "shares": 11474673,
+       "estimated": false,
+       "par": 13.697122349368911
+      },
+      {
+       "kind": "investment",
+       "capital": 10248000,
+       "weight": 0.06121205605132065,
+       "tickers": [],
+       "counted": {},
+       "shares": 748186.3517465164,
+       "estimated": true,
+       "par": 13.697122349368911
+      }
+     ],
+     "sharesIssued": 12222859.351746516,
+     "listedWeight": 0.9387879439486794,
+     "partlyListed": true,
+     "parSuspect": true,
+     "treasury": 0
+    },
     "revenue": 332734000,
     "netIncome": 61577000,
     "equity": 317781000,
@@ -3580,6 +5432,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 12836255,
     "par": 36.80956789967167,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 472497000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 472497000,
+       "weight": 1,
+       "tickers": [
+        "ESUREBC1"
+       ],
+       "counted": {
+        "ESUREBC1": 12836255
+       },
+       "shares": 12836255,
+       "estimated": false,
+       "par": 36.80956789967167
+      }
+     ],
+     "sharesIssued": 12836255,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": true,
+     "treasury": 0
+    },
     "revenue": 755934000,
     "netIncome": 118353000,
     "equity": 755263000,
@@ -3633,6 +5511,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 37688396,
     "par": 21.059267154802768,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 793690000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 793690000,
+       "weight": 1,
+       "tickers": [
+        "HIDRA2C1"
+       ],
+       "counted": {
+        "HIDRA2C1": 37688396
+       },
+       "shares": 37688396,
+       "estimated": false,
+       "par": 21.059267154802768
+      }
+     ],
+     "sharesIssued": 37688396,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": true,
+     "treasury": 0
+    },
     "revenue": 1387909000,
     "netIncome": 39243000,
     "equity": 986282000,
@@ -3673,6 +5577,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 227462392,
     "par": 0.21130526051972584,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 48064000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 48064000,
+       "weight": 1,
+       "tickers": [
+        "ANDAHUC1"
+       ],
+       "counted": {
+        "ANDAHUC1": 227462392
+       },
+       "shares": 227462392,
+       "estimated": false,
+       "par": 0.21130526051972584
+      }
+     ],
+     "sharesIssued": 227462392,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 30625000,
     "netIncome": -12982000,
     "equity": 51440000,
@@ -3726,6 +5656,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 177742,
     "par": 5.001631578355144,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 889000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 889000,
+       "weight": 1,
+       "tickers": [
+        "CHIQUIC1"
+       ],
+       "counted": {
+        "CHIQUIC1": 177742
+       },
+       "shares": 177742,
+       "estimated": false,
+       "par": 5.001631578355144
+      }
+     ],
+     "sharesIssued": 177742,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 26136000,
     "netIncome": 524000,
     "equity": 99529000,
@@ -3779,6 +5735,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 60000000,
     "par": 1,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 60000000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 60000000,
+       "weight": 1,
+       "tickers": [
+        "ASJUANC1"
+       ],
+       "counted": {
+        "ASJUANC1": 60000000
+       },
+       "shares": 60000000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 60000000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 115081000,
     "netIncome": 9819000,
     "equity": 164625000,
@@ -3830,8 +5812,44 @@
     "currency": "PEN",
     "shares": 315110369,
     "sharesSource": "bulletin",
-    "sharesIssued": 315110369,
-    "par": 1.0718879263538295,
+    "sharesIssued": 317014730.6038322,
+    "par": 1.0654489125998898,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 337763000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 335734000,
+       "weight": 0.9939928292915446,
+       "tickers": [
+        "POMALCC1"
+       ],
+       "counted": {
+        "POMALCC1": 315110369
+       },
+       "shares": 315110369,
+       "estimated": false,
+       "par": 1.0654489125998898
+      },
+      {
+       "kind": "investment",
+       "capital": 2029000,
+       "weight": 0.006007170708455337,
+       "tickers": [],
+       "counted": {},
+       "shares": 1904361.6038322004,
+       "estimated": true,
+       "par": 1.0654489125998898
+      }
+     ],
+     "sharesIssued": 317014730.6038322,
+     "listedWeight": 0.9939928292915446,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 238037000,
     "netIncome": -5983000,
     "equity": 667898000,
@@ -3874,6 +5892,30 @@
     "sharesSource": "capital, par assumed",
     "sharesIssued": 361898000,
     "par": 1,
+    "capital": {
+     "year": 2014,
+     "currency": "PEN",
+     "capital": 361898000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 361898000,
+       "weight": 1,
+       "tickers": [
+        "TUMANC1"
+       ],
+       "counted": {},
+       "shares": 361898000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 361898000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 87685000,
     "netIncome": -29164000,
     "equity": 570947000,
@@ -3927,6 +5969,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 13276415,
     "par": 9.999988701769265,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 132764000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 132764000,
+       "weight": 1,
+       "tickers": [
+        "EGESUBC1"
+       ],
+       "counted": {
+        "EGESUBC1": 13276415
+       },
+       "shares": 13276415,
+       "estimated": false,
+       "par": 9.999988701769265
+      }
+     ],
+     "sharesIssued": 13276415,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 80377000,
     "netIncome": 22870000,
     "equity": 164295000,
@@ -3980,6 +6048,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 31929661,
     "par": 10.000012214348283,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 319297000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 319297000,
+       "weight": 1,
+       "tickers": [
+        "SANGABC1"
+       ],
+       "counted": {
+        "SANGABC1": 31929661
+       },
+       "shares": 31929661,
+       "estimated": false,
+       "par": 10.000012214348283
+      }
+     ],
+     "sharesIssued": 31929661,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 145826000,
     "netIncome": 73435000,
     "equity": 452281000,
@@ -4031,8 +6125,44 @@
     "currency": "PEN",
     "shares": 35794872,
     "sharesSource": "bulletin",
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 311697885.38980305,
+    "par": 1.0000035759312116,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 311699000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 275904000,
+       "weight": 0.8851616463318779,
+       "tickers": [],
+       "counted": {},
+       "shares": 275903013.38980305,
+       "estimated": true,
+       "par": 1.0000035759312116
+      },
+      {
+       "kind": "investment",
+       "capital": 35795000,
+       "weight": 0.11483835366812213,
+       "tickers": [
+        "ELCOMEI1"
+       ],
+       "counted": {
+        "ELCOMEI1": 35794872
+       },
+       "shares": 35794872,
+       "estimated": false,
+       "par": 1.0000035759312116
+      }
+     ],
+     "sharesIssued": 311697885.38980305,
+     "listedWeight": 0.11483835366812213,
+     "partlyListed": true,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 610944000,
     "netIncome": -69553000,
     "equity": 846268000,
@@ -4086,6 +6216,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 216264562,
     "par": 10.000001757107112,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 2162646000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 2162646000,
+       "weight": 1,
+       "tickers": [
+        "ELECPBC1"
+       ],
+       "counted": {
+        "ELECPBC1": 216264562
+       },
+       "shares": 216264562,
+       "estimated": false,
+       "par": 10.000001757107112
+      }
+     ],
+     "sharesIssued": 216264562,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 2569215000,
     "netIncome": 566567000,
     "equity": 3031855000,
@@ -4139,6 +6295,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 14206465,
     "par": 10.310024344550175,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 146469000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 146469000,
+       "weight": 1,
+       "tickers": [
+        "ELESUDC1"
+       ],
+       "counted": {
+        "ELESUDC1": 14206465
+       },
+       "shares": 14206465,
+       "estimated": false,
+       "par": 10.310024344550175
+      }
+     ],
+     "sharesIssued": 14206465,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 291862000,
     "netIncome": 26810000,
     "equity": 210869000,
@@ -4192,6 +6374,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 700000000,
     "par": 1,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 700000000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 700000000,
+       "weight": 1,
+       "tickers": [
+        "SIDERC1"
+       ],
+       "counted": {
+        "SIDERC1": 700000000
+       },
+       "shares": 700000000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 700000000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 2360502000,
     "netIncome": 137409000,
     "equity": 977409000,
@@ -4245,6 +6453,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 99681065,
     "par": 2.5000033857984962,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 249203000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 249203000,
+       "weight": 1,
+       "tickers": [
+        "EGEPIBC1"
+       ],
+       "counted": {
+        "EGEPIBC1": 99681065
+       },
+       "shares": 99681065,
+       "estimated": false,
+       "par": 2.5000033857984962
+      }
+     ],
+     "sharesIssued": 99681065,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 256340000,
     "netIncome": 57021000,
     "equity": 285230000,
@@ -4298,7 +6532,47 @@
     "shares": 256424481,
     "sharesSource": "bulletin",
     "sharesIssued": 256424481,
-    "par": 0.02126162049246772,
+    "par": 0.021263325210476212,
+    "capital": {
+     "year": 2025,
+     "currency": "USD",
+     "capital": 5452000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 4674000,
+       "weight": 0.8573000733675715,
+       "tickers": [
+        "ENPACIC1"
+       ],
+       "counted": {
+        "ENPACIC1": 219815102
+       },
+       "shares": 219815102,
+       "estimated": false,
+       "par": 0.021263325210476212
+      },
+      {
+       "kind": "investment",
+       "capital": 778000,
+       "weight": 0.14269992663242848,
+       "tickers": [
+        "ENPACII1"
+       ],
+       "counted": {
+        "ENPACII1": 36609379
+       },
+       "shares": 36609379,
+       "estimated": false,
+       "par": 0.02125138478858109
+      }
+     ],
+     "sharesIssued": 256424481,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 0,
     "netIncome": 1681000,
     "equity": 17900000,
@@ -4352,6 +6626,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 601370011,
     "par": 0.3642998420152348,
+    "capital": {
+     "year": 2025,
+     "currency": "USD",
+     "capital": 219079000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 219079000,
+       "weight": 1,
+       "tickers": [
+        "ENGIEC1"
+       ],
+       "counted": {
+        "ENGIEC1": 601370011
+       },
+       "shares": 601370011,
+       "estimated": false,
+       "par": 0.3642998420152348
+      }
+     ],
+     "sharesIssued": 601370011,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 653020000,
     "netIncome": 76636000,
     "equity": 1213785000,
@@ -4398,6 +6698,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 218364751,
     "par": 0.2875601474708709,
+    "capital": {
+     "year": 2025,
+     "currency": "USD",
+     "capital": 62793000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 62793000,
+       "weight": 1,
+       "tickers": [
+        "EXPERTC1"
+       ],
+       "counted": {
+        "EXPERTC1": 218364751
+       },
+       "shares": 218364751,
+       "estimated": false,
+       "par": 0.2875601474708709
+      }
+     ],
+     "sharesIssued": 218364751,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 23182000,
     "netIncome": 4886000,
     "equity": 62262000,
@@ -4449,8 +6775,42 @@
     "currency": "PEN",
     "shares": 43530000,
     "sharesSource": "capital, par assumed",
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 43530000,
+    "par": 1,
+    "capital": {
+     "year": 2014,
+     "currency": "PEN",
+     "capital": 43530000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 20898000,
+       "weight": 0.48008270158511374,
+       "tickers": [],
+       "counted": {},
+       "shares": 20898000,
+       "estimated": true,
+       "par": 1
+      },
+      {
+       "kind": "investment",
+       "capital": 22632000,
+       "weight": 0.5199172984148863,
+       "tickers": [
+        "ETNAI1"
+       ],
+       "counted": {},
+       "shares": 22632000,
+       "estimated": true,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 43530000,
+     "listedWeight": 0.5199172984148863,
+     "partlyListed": true,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 105669000,
     "netIncome": 12792000,
     "equity": 107883000,
@@ -4502,8 +6862,44 @@
     "currency": "PEN",
     "shares": 5177620,
     "sharesSource": "bulletin",
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 39432105.96755504,
+    "par": 1.0000733927943728,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 39435000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 34257000,
+       "weight": 0.8686953214149867,
+       "tickers": [],
+       "counted": {},
+       "shares": 34254485.96755504,
+       "estimated": true,
+       "par": 1.0000733927943728
+      },
+      {
+       "kind": "investment",
+       "capital": 5178000,
+       "weight": 0.13130467858501332,
+       "tickers": [
+        "ETERNII1"
+       ],
+       "counted": {
+        "ETERNII1": 5177620
+       },
+       "shares": 5177620,
+       "estimated": false,
+       "par": 1.0000733927943728
+      }
+     ],
+     "sharesIssued": 39432105.96755504,
+     "listedWeight": 0.13130467858501332,
+     "partlyListed": true,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 315345000,
     "netIncome": 21697000,
     "equity": 342296000,
@@ -4557,6 +6953,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 946063288,
     "par": 0.9999996955806195,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 946063000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 946063000,
+       "weight": 1,
+       "tickers": [
+        "FERREYC1"
+       ],
+       "counted": {
+        "FERREYC1": 946063288
+       },
+       "shares": 946063288,
+       "estimated": false,
+       "par": 0.9999996955806195
+      }
+     ],
+     "sharesIssued": 946063288,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 7792426000,
     "netIncome": 480503000,
     "equity": 2988588000,
@@ -4608,8 +7030,44 @@
     "currency": "PEN",
     "shares": 11751083,
     "sharesSource": "bulletin",
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 35253249,
+    "par": 0.9999929368212275,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 35253000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 23502000,
+       "weight": 0.6666666666666666,
+       "tickers": [],
+       "counted": {},
+       "shares": 23502166,
+       "estimated": true,
+       "par": 0.9999929368212275
+      },
+      {
+       "kind": "investment",
+       "capital": 11751000,
+       "weight": 0.3333333333333333,
+       "tickers": [
+        "FILAMEI1"
+       ],
+       "counted": {
+        "FILAMEI1": 11751083
+       },
+       "shares": 11751083,
+       "estimated": false,
+       "par": 0.9999929368212275
+      }
+     ],
+     "sharesIssued": 35253249,
+     "listedWeight": 0.3333333333333333,
+     "partlyListed": true,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 28687000,
     "netIncome": 66000,
     "equity": 79589000,
@@ -4663,6 +7121,30 @@
     "sharesSource": "capital, par assumed",
     "sharesIssued": 131502000,
     "par": 1,
+    "capital": {
+     "year": 2012,
+     "currency": "PEN",
+     "capital": 131502000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 131502000,
+       "weight": 1,
+       "tickers": [
+        "FCONFIC1"
+       ],
+       "counted": {},
+       "shares": 131502000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 131502000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 36116000,
     "equity": 223018000,
@@ -4712,6 +7194,30 @@
     "sharesSource": "capital, par assumed",
     "sharesIssued": 181807000,
     "par": 1,
+    "capital": {
+     "year": 2018,
+     "currency": "PEN",
+     "capital": 181807000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 181807000,
+       "weight": 1,
+       "tickers": [
+        "FCREDIC1"
+       ],
+       "counted": {},
+       "shares": 181807000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 181807000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": -15731000,
     "equity": 230448000,
@@ -4765,6 +7271,34 @@
     "sharesSource": "bulletin",
     "sharesIssued": 7855977,
     "par": 9.892467862367724,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 77715000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 77715000,
+       "weight": 1,
+       "tickers": [
+        "FPROEMC1",
+        "FPROEMP1"
+       ],
+       "counted": {
+        "FPROEMC1": 3292686,
+        "FPROEMP1": 4563291
+       },
+       "shares": 7855977,
+       "estimated": false,
+       "par": 9.892467862367724
+      }
+     ],
+     "sharesIssued": 7855977,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 915000,
     "equity": 70410000,
@@ -4818,6 +7352,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 101605568,
     "par": 0.999994409755182,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 101605000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 101605000,
+       "weight": 1,
+       "tickers": [
+        "QAPAQC1"
+       ],
+       "counted": {
+        "QAPAQC1": 101605568
+       },
+       "shares": 101605568,
+       "estimated": false,
+       "par": 0.999994409755182
+      }
+     ],
+     "sharesIssued": 101605568,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 16371000,
     "equity": 67665000,
@@ -4864,6 +7424,30 @@
     "sharesSource": "capital, par assumed",
     "sharesIssued": 142293000,
     "par": 1,
+    "capital": {
+     "year": 2013,
+     "currency": "PEN",
+     "capital": 142293000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 142293000,
+       "weight": 1,
+       "tickers": [
+        "FINTFCC1"
+       ],
+       "counted": {},
+       "shares": 142293000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 142293000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 2551000,
     "equity": 146199000,
@@ -4908,6 +7492,30 @@
     "sharesSource": "capital, par assumed",
     "sharesIssued": 1860000,
     "par": 1,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 1860000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 1860000,
+       "weight": 1,
+       "tickers": [
+        "ETFPERUD"
+       ],
+       "counted": {},
+       "shares": 1860000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 1860000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 2832000,
     "netIncome": -460000,
     "equity": 2307000,
@@ -4959,8 +7567,42 @@
     "currency": "PEN",
     "shares": 117818000,
     "sharesSource": "capital, par assumed",
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 117818000,
+    "par": 1,
+    "capital": {
+     "year": 2018,
+     "currency": "PEN",
+     "capital": 117818000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 107594000,
+       "weight": 0.9132220883056918,
+       "tickers": [
+        "FOSPACC1"
+       ],
+       "counted": {},
+       "shares": 107594000,
+       "estimated": true,
+       "par": 1
+      },
+      {
+       "kind": "investment",
+       "capital": 10224000,
+       "weight": 0.08677791169430817,
+       "tickers": [],
+       "counted": {},
+       "shares": 10224000,
+       "estimated": true,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 117818000,
+     "listedWeight": 0.9132220883056918,
+     "partlyListed": true,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 0,
     "netIncome": -4029000,
     "equity": 265526000,
@@ -5009,7 +7651,47 @@
     "shares": 4910766,
     "sharesSource": "bulletin",
     "sharesIssued": 4910766,
-    "par": 0.5746557665341823,
+    "par": 0.5746362643870904,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 2822000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 2577000,
+       "weight": 0.91318214032601,
+       "tickers": [
+        "FOSSALC1"
+       ],
+       "counted": {
+        "FOSSALC1": 4484576
+       },
+       "shares": 4484576,
+       "estimated": false,
+       "par": 0.5746362643870904
+      },
+      {
+       "kind": "investment",
+       "capital": 245000,
+       "weight": 0.08681785967399008,
+       "tickers": [
+        "FOSSALI1"
+       ],
+       "counted": {
+        "FOSSALI1": 426190
+       },
+       "shares": 426190,
+       "estimated": false,
+       "par": 0.5748609774982989
+      }
+     ],
+     "sharesIssued": 4910766,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 0,
     "netIncome": -6363000,
     "equity": 1558000,
@@ -5062,8 +7744,44 @@
     "currency": "PEN",
     "shares": null,
     "sharesSource": null,
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 269036000,
+    "par": 1,
+    "capital": {
+     "year": 2011,
+     "currency": "PEN",
+     "capital": 269036000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 179359000,
+       "weight": 0.6666728616244666,
+       "tickers": [
+        "FUTURAC1"
+       ],
+       "counted": {},
+       "shares": 179359000,
+       "estimated": true,
+       "par": 1
+      },
+      {
+       "kind": "investment",
+       "capital": 89677000,
+       "weight": 0.3333271383755334,
+       "tickers": [
+        "FUTURAI1"
+       ],
+       "counted": {},
+       "shares": 89677000,
+       "estimated": true,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 269036000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": -6870000
+    },
     "revenue": 174950000,
     "netIncome": 15257000,
     "equity": 357878000,
@@ -5117,6 +7835,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 148604735,
     "par": 1.00000178325408,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 148605000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 148605000,
+       "weight": 1,
+       "tickers": [
+        "GRHOLDC1"
+       ],
+       "counted": {
+        "GRHOLDC1": 148604735
+       },
+       "shares": 148604735,
+       "estimated": false,
+       "par": 1.00000178325408
+      }
+     ],
+     "sharesIssued": 148604735,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 1346167000,
     "netIncome": 144514000,
     "equity": 433659000,
@@ -5171,6 +7915,31 @@
     "sharesSource": "capital",
     "sharesIssued": 132894000,
     "par": 1,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 132894000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 132894000,
+       "weight": 1,
+       "tickers": [
+        "GBVLAC1",
+        "GBVLBC1"
+       ],
+       "counted": {},
+       "shares": 132894000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 132894000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 96111000,
     "netIncome": 26172000,
     "equity": 165915000,
@@ -5221,6 +7990,30 @@
     "sharesSource": "capital, par assumed",
     "sharesIssued": 32512000,
     "par": 1,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 32512000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 32512000,
+       "weight": 1,
+       "tickers": [
+        "FIBPRIME"
+       ],
+       "counted": {},
+       "shares": 32512000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 32512000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 24690000,
     "netIncome": 9620000,
     "equity": 48195000,
@@ -5269,6 +8062,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 87250000,
     "par": 1,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 87250000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 87250000,
+       "weight": 1,
+       "tickers": [
+        "HERMESC1"
+       ],
+       "counted": {
+        "HERMESC1": 87250000
+       },
+       "shares": 87250000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 87250000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 432807000,
     "netIncome": 87436000,
     "equity": 891041000,
@@ -5320,8 +8139,44 @@
     "currency": "PEN",
     "shares": 21602650,
     "sharesSource": "bulletin",
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 75572775.59135306,
+    "par": 1.0000162017159933,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 75574000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 53971000,
+       "weight": 0.7141477227617964,
+       "tickers": [],
+       "counted": {},
+       "shares": 53970125.59135305,
+       "estimated": true,
+       "par": 1.0000162017159933
+      },
+      {
+       "kind": "investment",
+       "capital": 21603000,
+       "weight": 0.2858522772382036,
+       "tickers": [
+        "HIDROSI1"
+       ],
+       "counted": {
+        "HIDROSI1": 21602650
+       },
+       "shares": 21602650,
+       "estimated": false,
+       "par": 1.0000162017159933
+      }
+     ],
+     "sharesIssued": 75572775.59135306,
+     "listedWeight": 0.2858522772382036,
+     "partlyListed": true,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 151958000,
     "netIncome": 7536000,
     "equity": 283720000,
@@ -5372,6 +8227,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 364780200,
     "par": 0.9999994517246276,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 364780000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 364780000,
+       "weight": 1,
+       "tickers": [
+        "ICBCC1"
+       ],
+       "counted": {
+        "ICBCC1": 364780200
+       },
+       "shares": 364780200,
+       "estimated": false,
+       "par": 0.9999994517246276
+      }
+     ],
+     "sharesIssued": 364780200,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 25291000,
     "equity": 566184000,
@@ -5416,8 +8297,32 @@
     "currency": "PEN",
     "shares": null,
     "sharesSource": null,
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 25294000,
+    "par": 1,
+    "capital": {
+     "year": 2018,
+     "currency": "PEN",
+     "capital": 25294000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 25294000,
+       "weight": 1,
+       "tickers": [
+        "INCRAIC1"
+       ],
+       "counted": {},
+       "shares": 25294000,
+       "estimated": true,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 25294000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 82712000,
     "netIncome": 9795000,
     "equity": 116322000,
@@ -5469,8 +8374,44 @@
     "currency": "USD",
     "shares": 4868936,
     "sharesSource": "bulletin",
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 170744523.46246058,
+    "par": 0.3255331349600816,
+    "capital": {
+     "year": 2025,
+     "currency": "USD",
+     "capital": 55583000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 53998000,
+       "weight": 0.9714840868610907,
+       "tickers": [],
+       "counted": {},
+       "shares": 165875587.46246058,
+       "estimated": true,
+       "par": 0.3255331349600816
+      },
+      {
+       "kind": "investment",
+       "capital": 1585000,
+       "weight": 0.028515913138909377,
+       "tickers": [
+        "INDECOI1"
+       ],
+       "counted": {
+        "INDECOI1": 4868936
+       },
+       "shares": 4868936,
+       "estimated": false,
+       "par": 0.3255331349600816
+      }
+     ],
+     "sharesIssued": 170744523.46246058,
+     "listedWeight": 0.028515913138909377,
+     "partlyListed": true,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 554030000,
     "netIncome": 30575000,
     "equity": 92768000,
@@ -5516,6 +8457,42 @@
     "sharesSource": "capital, par assumed",
     "sharesIssued": 69594000,
     "par": 1,
+    "capital": {
+     "year": 2016,
+     "currency": "PEN",
+     "capital": 69594000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 56844000,
+       "weight": 0.8167945512544185,
+       "tickers": [
+        "PIURAC1"
+       ],
+       "counted": {},
+       "shares": 56844000,
+       "estimated": true,
+       "par": 1
+      },
+      {
+       "kind": "investment",
+       "capital": 12750000,
+       "weight": 0.1832054487455815,
+       "tickers": [
+        "PIURAI1"
+       ],
+       "counted": {},
+       "shares": 12750000,
+       "estimated": true,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 69594000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 43401000,
     "netIncome": -26465000,
     "equity": 70994000,
@@ -5567,8 +8544,44 @@
     "currency": "USD",
     "shares": 13365837,
     "sharesSource": "bulletin",
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 58868829.06774635,
+    "par": 0.32800040880342923,
+    "capital": {
+     "year": 2025,
+     "currency": "USD",
+     "capital": 19309000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 14925000,
+       "weight": 0.772955616551867,
+       "tickers": [],
+       "counted": {},
+       "shares": 45502992.06774635,
+       "estimated": true,
+       "par": 0.32800040880342923
+      },
+      {
+       "kind": "investment",
+       "capital": 4384000,
+       "weight": 0.227044383448133,
+       "tickers": [
+        "IEQSAI1"
+       ],
+       "counted": {
+        "IEQSAI1": 13365837
+       },
+       "shares": 13365837,
+       "estimated": false,
+       "par": 0.32800040880342923
+      }
+     ],
+     "sharesIssued": 58868829.06774635,
+     "listedWeight": 0.227044383448133,
+     "partlyListed": true,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 115698000,
     "netIncome": 2733000,
     "equity": 37929000,
@@ -5622,6 +8635,30 @@
     "sharesSource": "capital, par assumed",
     "sharesIssued": 445740000,
     "par": 1,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 445740000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 445740000,
+       "weight": 1,
+       "tickers": [
+        "INFIXPC1"
+       ],
+       "counted": {},
+       "shares": 445740000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 445740000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 24674000,
     "equity": 374003000,
@@ -5675,7 +8712,47 @@
     "shares": 12105393,
     "sharesSource": "bulletin",
     "sharesIssued": 12105393,
-    "par": 111.54012100226734,
+    "par": 86.52058948040347,
+    "capital": {
+     "year": 2023,
+     "currency": "PEN",
+     "capital": 1350237000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 780722000,
+       "weight": 0.578211084424438,
+       "tickers": [
+        "IIDEC1"
+       ],
+       "counted": {
+        "IIDEC1": 9023540
+       },
+       "shares": 9023540,
+       "estimated": false,
+       "par": 86.52058948040347
+      },
+      {
+       "kind": "investment",
+       "capital": 569515000,
+       "weight": 0.4217889155755619,
+       "tickers": [
+        "IIDEI1"
+       ],
+       "counted": {
+        "IIDEI1": 3081853
+       },
+       "shares": 3081853,
+       "estimated": false,
+       "par": 184.79628976463187
+      }
+     ],
+     "sharesIssued": 12105393,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": true,
+     "treasury": -2046000
+    },
     "revenue": 7394356000,
     "netIncome": 2073226000,
     "equity": 6904700000,
@@ -5720,6 +8797,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 93291575,
     "par": 5.526822759718656,
+    "capital": {
+     "year": 2023,
+     "currency": "PEN",
+     "capital": 515606000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 515606000,
+       "weight": 1,
+       "tickers": [
+        "ISICC1"
+       ],
+       "counted": {
+        "ISICC1": 93291575
+       },
+       "shares": 93291575,
+       "estimated": false,
+       "par": 5.526822759718656
+      }
+     ],
+     "sharesIssued": 93291575,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": -203000
+    },
     "revenue": 386611000,
     "netIncome": 189962000,
     "equity": 2348566000,
@@ -5772,6 +8875,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 108746887,
     "par": 21.718092951019372,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 2361775000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 2361775000,
+       "weight": 1,
+       "tickers": [
+        "INRETC1"
+       ],
+       "counted": {
+        "INRETC1": 108746887
+       },
+       "shares": 108746887,
+       "estimated": false,
+       "par": 21.718092951019372
+      }
+     ],
+     "sharesIssued": 108746887,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": true,
+     "treasury": -84814000
+    },
     "revenue": 22819679000,
     "netIncome": 989892000,
     "equity": 6787308000,
@@ -5824,7 +8953,33 @@
     "shares": 36812276,
     "sharesSource": "bulletin",
     "sharesIssued": 36812276,
-    "par": null,
+    "par": 0.9999925025010679,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 36812000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 36812000,
+       "weight": 1,
+       "tickers": [
+        "INSURC1"
+       ],
+       "counted": {
+        "INSURC1": 36812276
+       },
+       "shares": 36812276,
+       "estimated": false,
+       "par": 0.9999925025010679
+      }
+     ],
+     "sharesIssued": 36812276,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 50962000,
     "netIncome": 36752000,
     "equity": 185272000,
@@ -5879,6 +9034,34 @@
     "sharesSource": "bulletin",
     "sharesIssued": 16501524224,
     "par": 0.16000000752415341,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 2640244000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 2640244000,
+       "weight": 1,
+       "tickers": [
+        "INTPEBC1",
+        "INTPECC1"
+       ],
+       "counted": {
+        "INTPEBC1": 16501333878,
+        "INTPECC1": 190346
+       },
+       "shares": 16501524224,
+       "estimated": false,
+       "par": 0.16000000752415341
+      }
+     ],
+     "sharesIssued": 16501524224,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 5261930000,
     "netIncome": -1729988000,
     "equity": -675954000,
@@ -5931,7 +9114,33 @@
     "shares": 1032355704,
     "sharesSource": "bulletin",
     "sharesIssued": 1032355704,
-    "par": null,
+    "par": 1.0000002867228794,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 1032356000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 1032356000,
+       "weight": 1,
+       "tickers": [
+        "INTSEGC1"
+       ],
+       "counted": {
+        "INTSEGC1": 1032355704
+       },
+       "shares": 1032355704,
+       "estimated": false,
+       "par": 1.0000002867228794
+      }
+     ],
+     "sharesIssued": 1032355704,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 1163081000,
     "netIncome": 429658000,
     "equity": 1733948000,
@@ -5976,6 +9185,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 35148932466,
     "par": 0.0999999929841397,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 3514893000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 3514893000,
+       "weight": 1,
+       "tickers": [
+        "INVFALC1"
+       ],
+       "counted": {
+        "INVFALC1": 35148932466
+       },
+       "shares": 35148932466,
+       "estimated": false,
+       "par": 0.0999999929841397
+      }
+     ],
+     "sharesIssued": 35148932466,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 14798253000,
     "netIncome": 710315000,
     "equity": 5915704000,
@@ -6015,6 +9250,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 1245653750,
     "par": 0.09999969895326048,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 124565000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 124565000,
+       "weight": 1,
+       "tickers": [
+        "INVERPC1"
+       ],
+       "counted": {
+        "INVERPC1": 1245653750
+       },
+       "shares": 1245653750,
+       "estimated": false,
+       "par": 0.09999969895326048
+      }
+     ],
+     "sharesIssued": 1245653750,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 14244000,
     "netIncome": 35309000,
     "equity": 180670000,
@@ -6068,6 +9329,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 577245314,
     "par": 0.9999994560371607,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 577245000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 577245000,
+       "weight": 1,
+       "tickers": [
+        "INVCENC1"
+       ],
+       "counted": {
+        "INVCENC1": 577245314
+       },
+       "shares": 577245314,
+       "estimated": false,
+       "par": 0.9999994560371607
+      }
+     ],
+     "sharesIssued": 577245314,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 552954000,
     "netIncome": -98208000,
     "equity": 2310333000,
@@ -6112,7 +9399,47 @@
     "shares": 3356043,
     "sharesSource": "bulletin",
     "sharesIssued": 3356043,
-    "par": 2.3331047903736635,
+    "par": 4.466644662727652,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 7830000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 5765000,
+       "weight": 0.7362707535121328,
+       "tickers": [
+        "INVCO2C1"
+       ],
+       "counted": {
+        "INVCO2C1": 1290678
+       },
+       "shares": 1290678,
+       "estimated": false,
+       "par": 4.466644662727652
+      },
+      {
+       "kind": "investment",
+       "capital": 2065000,
+       "weight": 0.26372924648786716,
+       "tickers": [
+        "INVCORI1"
+       ],
+       "counted": {
+        "INVCORI1": 2065365
+       },
+       "shares": 2065365,
+       "estimated": false,
+       "par": 0.9998232757890252
+      }
+     ],
+     "sharesIssued": 3356043,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 2232000,
     "netIncome": 36000,
     "equity": 70547000,
@@ -6166,6 +9493,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 21722635,
     "par": 0.9956895192503119,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 21629000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 21629000,
+       "weight": 1,
+       "tickers": [
+        "INVERTC1"
+       ],
+       "counted": {
+        "INVERTC1": 21722635
+       },
+       "shares": 21722635,
+       "estimated": false,
+       "par": 0.9956895192503119
+      }
+     ],
+     "sharesIssued": 21722635,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 29024000,
     "netIncome": 633000,
     "equity": 49329000,
@@ -6207,6 +9560,34 @@
     "sharesSource": "bulletin",
     "sharesIssued": 4076572175,
     "par": 0.032475568766300575,
+    "capital": {
+     "year": 2025,
+     "currency": "USD",
+     "capital": 132389000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 132389000,
+       "weight": 1,
+       "tickers": [
+        "IPCHAC1",
+        "IPCHBC1"
+       ],
+       "counted": {
+        "IPCHAC1": 1633414553,
+        "IPCHBC1": 2443157622
+       },
+       "shares": 4076572175,
+       "estimated": false,
+       "par": 0.032475568766300575
+      }
+     ],
+     "sharesIssued": 4076572175,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 0,
     "netIncome": -5309000,
     "equity": 126134000,
@@ -6254,6 +9635,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 83400000,
     "par": 1,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 83400000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 83400000,
+       "weight": 1,
+       "tickers": [
+        "JPMORGC1"
+       ],
+       "counted": {
+        "JPMORGC1": 83400000
+       },
+       "shares": 83400000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 83400000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 73024000,
     "equity": 396700000,
@@ -6306,7 +9713,33 @@
     "shares": 772999579,
     "sharesSource": "bulletin",
     "sharesIssued": 772999579,
-    "par": null,
+    "par": 1.0000005446316031,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 773000000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 773000000,
+       "weight": 1,
+       "tickers": [
+        "POSITIC1"
+       ],
+       "counted": {
+        "POSITIC1": 772999579
+       },
+       "shares": 772999579,
+       "estimated": false,
+       "par": 1.0000005446316031
+      }
+     ],
+     "sharesIssued": 772999579,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": null
+    },
     "revenue": 2043001000,
     "netIncome": 183738000,
     "equity": 1098869000,
@@ -6359,7 +9792,33 @@
     "shares": 576549718,
     "sharesSource": "bulletin",
     "sharesIssued": 576549718,
-    "par": null,
+    "par": 0.9401218716752542,
+    "capital": {
+     "year": 2023,
+     "currency": "PEN",
+     "capital": 542027000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 542027000,
+       "weight": 1,
+       "tickers": [
+        "POSITVC1"
+       ],
+       "counted": {
+        "POSITVC1": 576549718
+       },
+       "shares": 576549718,
+       "estimated": false,
+       "par": 0.9401218716752542
+      }
+     ],
+     "sharesIssued": 576549718,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": null
+    },
     "revenue": 1764693000,
     "netIncome": 150138000,
     "equity": 762066000,
@@ -6413,6 +9872,40 @@
     "sharesSource": "capital, par assumed",
     "sharesIssued": 72612000,
     "par": 1,
+    "capital": {
+     "year": 2011,
+     "currency": "PEN",
+     "capital": 72612000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 72426000,
+       "weight": 0.9974384399272848,
+       "tickers": [
+        "LAIVEBC1"
+       ],
+       "counted": {},
+       "shares": 72426000,
+       "estimated": true,
+       "par": 1
+      },
+      {
+       "kind": "investment",
+       "capital": 186000,
+       "weight": 0.0025615600727152536,
+       "tickers": [],
+       "counted": {},
+       "shares": 186000,
+       "estimated": true,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 72612000,
+     "listedWeight": 0.9974384399272848,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 340740000,
     "netIncome": 7227000,
     "equity": 122936000,
@@ -6464,8 +9957,44 @@
     "currency": "PEN",
     "shares": 39117107,
     "sharesSource": "bulletin",
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 428053204.26316607,
+    "par": 0.9834571866472641,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 420972000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 382502000,
+       "weight": 0.9086162500118773,
+       "tickers": [],
+       "counted": {},
+       "shares": 388936097.26316607,
+       "estimated": true,
+       "par": 0.9834571866472641
+      },
+      {
+       "kind": "investment",
+       "capital": 38470000,
+       "weight": 0.09138374998812272,
+       "tickers": [
+        "GLORIAI1"
+       ],
+       "counted": {
+        "GLORIAI1": 39117107
+       },
+       "shares": 39117107,
+       "estimated": false,
+       "par": 0.9834571866472641
+      }
+     ],
+     "sharesIssued": 428053204.26316607,
+     "listedWeight": 0.09138374998812272,
+     "partlyListed": true,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 6087952000,
     "netIncome": 304914000,
     "equity": 1867031000,
@@ -6512,7 +10041,33 @@
     "shares": 23580000,
     "sharesSource": "bulletin",
     "sharesIssued": 23580000,
-    "par": null,
+    "par": 1,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 23580000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 23580000,
+       "weight": 1,
+       "tickers": [
+        "LIBSEGC1"
+       ],
+       "counted": {
+        "LIBSEGC1": 23580000
+       },
+       "shares": 23580000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 23580000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 25046000,
     "netIncome": 9051000,
     "equity": 34461000,
@@ -6566,6 +10121,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 253753798,
     "par": 1.0000007960471984,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 253754000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 253754000,
+       "weight": 1,
+       "tickers": [
+        "PORTAC1"
+       ],
+       "counted": {
+        "PORTAC1": 253753798
+       },
+       "shares": 253753798,
+       "estimated": false,
+       "par": 1.0000007960471984
+      }
+     ],
+     "sharesIssued": 253753798,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 1005967000,
     "netIncome": 87612000,
     "equity": 881998000,
@@ -6619,6 +10200,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 486951371,
     "par": 0.6800001390693281,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 331127000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 331127000,
+       "weight": 1,
+       "tickers": [
+        "LUSURC1"
+       ],
+       "counted": {
+        "LUSURC1": 486951371
+       },
+       "shares": 486951371,
+       "estimated": false,
+       "par": 0.6800001390693281
+      }
+     ],
+     "sharesIssued": 486951371,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 4668509000,
     "netIncome": 716400000,
     "equity": 5500842000,
@@ -6670,8 +10277,42 @@
     "currency": "PEN",
     "shares": 4200262.2325660605,
     "sharesSource": "capital",
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 15410000,
+    "par": 1,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 15410000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 11632000,
+       "weight": 0.754834523036989,
+       "tickers": [],
+       "counted": {},
+       "shares": 11632000,
+       "estimated": true,
+       "par": 1
+      },
+      {
+       "kind": "investment",
+       "capital": 3778000,
+       "weight": 0.24516547696301103,
+       "tickers": [
+        "RECORDI1"
+       ],
+       "counted": {},
+       "shares": 3778000,
+       "estimated": true,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 15410000,
+     "listedWeight": 0.24516547696301103,
+     "partlyListed": true,
+     "parSuspect": false,
+     "treasury": -8637000
+    },
     "revenue": 22442000,
     "netIncome": 14802000,
     "equity": 26939000,
@@ -6724,7 +10365,33 @@
     "shares": 635800000,
     "sharesSource": "bulletin",
     "sharesIssued": 635800000,
-    "par": null,
+    "par": 1,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 635800000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 635800000,
+       "weight": 1,
+       "tickers": [
+        "MAPFSGC1"
+       ],
+       "counted": {
+        "MAPFSGC1": 635800000
+       },
+       "shares": 635800000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 635800000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": null
+    },
     "revenue": 2106236000,
     "netIncome": 207520000,
     "equity": 1012567000,
@@ -6778,6 +10445,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 1840606313,
     "par": 7.048316040411191,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 12973175000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 12973175000,
+       "weight": 1,
+       "tickers": [
+        "MIBANC1"
+       ],
+       "counted": {
+        "MIBANC1": 1840606313
+       },
+       "shares": 1840606313,
+       "estimated": false,
+       "par": 7.048316040411191
+      }
+     ],
+     "sharesIssued": 1840606313,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 6499046000,
     "equity": 27356989000,
@@ -6829,8 +10522,44 @@
     "currency": "PEN",
     "shares": 3240401,
     "sharesSource": "bulletin",
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 45864996.33037913,
+    "par": 1.2535485577248,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 57494000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 53432000,
+       "weight": 0.9293491494764671,
+       "tickers": [],
+       "counted": {},
+       "shares": 42624595.33037913,
+       "estimated": true,
+       "par": 1.2535485577248
+      },
+      {
+       "kind": "investment",
+       "capital": 4062000,
+       "weight": 0.07065085052353288,
+       "tickers": [
+        "MICHEI1"
+       ],
+       "counted": {
+        "MICHEI1": 3240401
+       },
+       "shares": 3240401,
+       "estimated": false,
+       "par": 1.2535485577248
+      }
+     ],
+     "sharesIssued": 45864996.33037913,
+     "listedWeight": 0.07065085052353288,
+     "partlyListed": true,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 484941000,
     "netIncome": 25140000,
     "equity": 456129000,
@@ -6885,6 +10614,34 @@
     "sharesSource": "bulletin",
     "sharesIssued": 43358157,
     "par": 0.1000042506419265,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 4336000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 4336000,
+       "weight": 1,
+       "tickers": [
+        "ANDEXAC1",
+        "ANDEXBC1"
+       ],
+       "counted": {
+        "ANDEXAC1": 29354179,
+        "ANDEXBC1": 14003978
+       },
+       "shares": 43358157,
+       "estimated": false,
+       "par": 0.1000042506419265
+      }
+     ],
+     "sharesIssued": 43358157,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 39334000,
     "netIncome": 33331000,
     "equity": 33637000,
@@ -6936,8 +10693,44 @@
     "currency": "USD",
     "shares": 961000841,
     "sharesSource": "bulletin",
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 2883005719.580696,
+    "par": 0.31283427357583343,
+    "capital": {
+     "year": 2025,
+     "currency": "USD",
+     "capital": 901903000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 601269000,
+       "weight": 0.6666670362555619,
+       "tickers": [],
+       "counted": {},
+       "shares": 1922004878.580696,
+       "estimated": true,
+       "par": 0.31283427357583343
+      },
+      {
+       "kind": "investment",
+       "capital": 300634000,
+       "weight": 0.33333296374443816,
+       "tickers": [
+        "MINSURI1"
+       ],
+       "counted": {
+        "MINSURI1": 961000841
+       },
+       "shares": 961000841,
+       "estimated": false,
+       "par": 0.31283427357583343
+      }
+     ],
+     "sharesIssued": 2883005719.580696,
+     "listedWeight": 0.33333296374443816,
+     "partlyListed": true,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 2748580000,
     "netIncome": 623762000,
     "equity": 1683297000,
@@ -6991,6 +10784,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 156747,
     "par": 1800.6915602850454,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 282253000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 282253000,
+       "weight": 1,
+       "tickers": [
+        "MITSUFC1"
+       ],
+       "counted": {
+        "MITSUFC1": 156747
+       },
+       "shares": 156747,
+       "estimated": false,
+       "par": 1800.6915602850454
+      }
+     ],
+     "sharesIssued": 156747,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": true,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 82881000,
     "equity": 439106000,
@@ -7043,8 +10862,46 @@
     "currency": "USD",
     "shares": 944805723,
     "sharesSource": "bulletin",
-    "sharesIssued": 944805723,
-    "par": 0.4528814650289751,
+    "sharesIssued": 954962740.4977039,
+    "par": 0.4480646017424685,
+    "capital": {
+     "year": 2023,
+     "currency": "USD",
+     "capital": 427885000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 423334000,
+       "weight": 0.989363964616661,
+       "tickers": [
+        "ATACOAC1",
+        "ATACOBC1"
+       ],
+       "counted": {
+        "ATACOAC1": 520914220,
+        "ATACOBC1": 423891503
+       },
+       "shares": 944805723,
+       "estimated": false,
+       "par": 0.4480646017424685
+      },
+      {
+       "kind": "investment",
+       "capital": 4551000,
+       "weight": 0.01063603538333898,
+       "tickers": [],
+       "counted": {},
+       "shares": 10157017.497703942,
+       "estimated": true,
+       "par": 0.4480646017424684
+      }
+     ],
+     "sharesIssued": 954962740.4977039,
+     "listedWeight": 0.989363964616661,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 735337000,
     "netIncome": 48341000,
     "equity": 718983000,
@@ -7098,7 +10955,47 @@
     "shares": 1279169815,
     "sharesSource": "bulletin",
     "sharesIssued": 1279169815,
-    "par": 0.33450210830686306,
+    "par": 0.3365792366293643,
+    "capital": {
+     "year": 2025,
+     "currency": "USD",
+     "capital": 427885000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 423334000,
+       "weight": 0.989363964616661,
+       "tickers": [
+        "NEXAPEC1"
+       ],
+       "counted": {
+        "NEXAPEC1": 1257754353
+       },
+       "shares": 1257754353,
+       "estimated": false,
+       "par": 0.3365792366293643
+      },
+      {
+       "kind": "investment",
+       "capital": 4551000,
+       "weight": 0.01063603538333898,
+       "tickers": [
+        "NEXAPEI1"
+       ],
+       "counted": {
+        "NEXAPEI1": 21415462
+       },
+       "shares": 21415462,
+       "estimated": false,
+       "par": 0.2125100079559339
+      }
+     ],
+     "sharesIssued": 1279169815,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 1063503000,
     "netIncome": 256949000,
     "equity": 852619000,
@@ -7152,6 +11049,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 3134886677,
     "par": 1.0000001030340275,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 3134887000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 3134887000,
+       "weight": 1,
+       "tickers": [
+        "ORYGENC1"
+       ],
+       "counted": {
+        "ORYGENC1": 3134886677
+       },
+       "shares": 3134886677,
+       "estimated": false,
+       "par": 1.0000001030340275
+      }
+     ],
+     "sharesIssued": 3134886677,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 2593194000,
     "netIncome": 788057000,
     "equity": 3752343000,
@@ -7204,7 +11127,33 @@
     "shares": 146531675,
     "sharesSource": "bulletin",
     "sharesIssued": 146531675,
-    "par": null,
+    "par": 10.000001706115759,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 1465317000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 1465317000,
+       "weight": 1,
+       "tickers": [
+        "PACIFIC1"
+       ],
+       "counted": {
+        "PACIFIC1": 146531675
+       },
+       "shares": 146531675,
+       "estimated": false,
+       "par": 10.000001706115759
+      }
+     ],
+     "sharesIssued": 146531675,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": null
+    },
     "revenue": 4900741000,
     "netIncome": 626365000,
     "equity": 3303157000,
@@ -7258,6 +11207,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 661427867,
     "par": 0.1001424392661702,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 66237000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 66237000,
+       "weight": 1,
+       "tickers": [
+        "PHTBC1"
+       ],
+       "counted": {
+        "PHTBC1": 661427867
+       },
+       "shares": 661427867,
+       "estimated": false,
+       "par": 0.1001424392661702
+      }
+     ],
+     "sharesIssued": 661427867,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 4236000,
     "netIncome": 2698000,
     "equity": 47572000,
@@ -7312,6 +11287,34 @@
     "sharesSource": "bulletin",
     "sharesIssued": 3449756,
     "par": 10.000127545252475,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 34498000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 34498000,
+       "weight": 1,
+       "tickers": [
+        "PERENAC1",
+        "PERENBC1"
+       ],
+       "counted": {
+        "PERENAC1": 2585963,
+        "PERENBC1": 863793
+       },
+       "shares": 3449756,
+       "estimated": false,
+       "par": 10.000127545252475
+      }
+     ],
+     "sharesIssued": 3449756,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 0,
     "netIncome": 20102000,
     "equity": 137863000,
@@ -7365,6 +11368,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 295536144,
     "par": 0.30375980001958747,
+    "capital": {
+     "year": 2025,
+     "currency": "USD",
+     "capital": 89772000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 89772000,
+       "weight": 1,
+       "tickers": [
+        "EXALMC1"
+       ],
+       "counted": {
+        "EXALMC1": 295536144
+       },
+       "shares": 295536144,
+       "estimated": false,
+       "par": 0.30375980001958747
+      }
+     ],
+     "sharesIssued": 295536144,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 655351000,
     "netIncome": 67397000,
     "equity": 345793000,
@@ -7418,6 +11447,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 3134496171,
     "par": 1.3695661968636044,
+    "capital": {
+     "year": 2025,
+     "currency": "USD",
+     "capital": 4292900000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 4292900000,
+       "weight": 1,
+       "tickers": [
+        "PETROBC1"
+       ],
+       "counted": {
+        "PETROBC1": 3134496171
+       },
+       "shares": 3134496171,
+       "estimated": false,
+       "par": 1.3695661968636044
+      }
+     ],
+     "sharesIssued": 3134496171,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 3439270000,
     "netIncome": -468295000,
     "equity": 1963433000,
@@ -7471,6 +11526,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 3033046862,
     "par": 1.0000000454988025,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 3033047000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 3033047000,
+       "weight": 1,
+       "tickers": [
+        "PLUZENC1"
+       ],
+       "counted": {
+        "PLUZENC1": 3033046862
+       },
+       "shares": 3033046862,
+       "estimated": false,
+       "par": 1.0000000454988025
+      }
+     ],
+     "sharesIssued": 3033046862,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 4219641000,
     "netIncome": 456142000,
     "equity": 3820664000,
@@ -7520,10 +11601,36 @@
     "year": 2025,
     "basis": "individual",
     "currency": "PEN",
-    "shares": null,
-    "sharesSource": null,
-    "sharesIssued": null,
-    "par": null,
+    "shares": 96242,
+    "sharesSource": "capital",
+    "sharesIssued": 96242,
+    "par": 1000,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 96242000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 96242000,
+       "weight": 1,
+       "tickers": [
+        "PRIMAC1"
+       ],
+       "counted": {
+        "PRIMAC1": 96242
+       },
+       "shares": 96242,
+       "estimated": false,
+       "par": 1000
+      }
+     ],
+     "sharesIssued": 96242,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": true,
+     "treasury": null
+    },
     "revenue": 383468000,
     "netIncome": 133611000,
     "equity": 455396000,
@@ -7576,7 +11683,33 @@
     "shares": 19290724,
     "sharesSource": "bulletin",
     "sharesIssued": 19290724,
-    "par": null,
+    "par": 1.00001430739458,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 19291000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 19291000,
+       "weight": 1,
+       "tickers": [
+        "PROFUTC1"
+       ],
+       "counted": {
+        "PROFUTC1": 19290724
+       },
+       "shares": 19290724,
+       "estimated": false,
+       "par": 1.00001430739458
+      }
+     ],
+     "sharesIssued": 19290724,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": null
+    },
     "revenue": 280229000,
     "netIncome": 123919000,
     "equity": 953967000,
@@ -7629,7 +11762,33 @@
     "shares": 342696581,
     "sharesSource": "bulletin",
     "sharesIssued": 342696581,
-    "par": null,
+    "par": 1.0000012226559096,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 342697000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 342697000,
+       "weight": 1,
+       "tickers": [
+        "PROTECC1"
+       ],
+       "counted": {
+        "PROTECC1": 342696581
+       },
+       "shares": 342696581,
+       "estimated": false,
+       "par": 1.0000012226559096
+      }
+     ],
+     "sharesIssued": 342696581,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 142398000,
     "netIncome": 48467000,
     "equity": 425523000,
@@ -7680,7 +11839,33 @@
     "shares": 313796744,
     "sharesSource": "bulletin",
     "sharesIssued": 313796744,
-    "par": null,
+    "par": 1.000000815814711,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 313797000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 313797000,
+       "weight": 1,
+       "tickers": [
+        "QUALSGC1"
+       ],
+       "counted": {
+        "QUALSGC1": 313796744
+       },
+       "shares": 313796744,
+       "estimated": false,
+       "par": 1.000000815814711
+      }
+     ],
+     "sharesIssued": 313796744,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 110217000,
     "netIncome": -10972000,
     "equity": 89404000,
@@ -7734,7 +11919,47 @@
     "shares": 503200807,
     "sharesSource": "bulletin",
     "sharesIssued": 503200807,
-    "par": 0.3225412156383923,
+    "par": 0.32254071065424383,
+    "capital": {
+     "year": 2025,
+     "currency": "USD",
+     "capital": 162303000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 139131000,
+       "weight": 0.8572299957486923,
+       "tickers": [
+        "QUIMPAC1"
+       ],
+       "counted": {
+        "QUIMPAC1": 431359501
+       },
+       "shares": 431359501,
+       "estimated": false,
+       "par": 0.32254071065424383
+      },
+      {
+       "kind": "investment",
+       "capital": 23172000,
+       "weight": 0.14277000425130773,
+       "tickers": [
+        "QUIMPAI1"
+       ],
+       "counted": {
+        "QUIMPAI1": 71841306
+       },
+       "shares": 71841306,
+       "estimated": false,
+       "par": 0.32254424773402646
+      }
+     ],
+     "sharesIssued": 503200807,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 447270000,
     "netIncome": 32021000,
     "equity": 449812000,
@@ -7786,6 +12011,34 @@
     "sharesSource": "bulletin",
     "sharesIssued": 240397366,
     "par": 0.010000109568588201,
+    "capital": {
+     "year": 2023,
+     "currency": "PEN",
+     "capital": 2404000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 2404000,
+       "weight": 1,
+       "tickers": [
+        "RBCBC1",
+        "RBCAC1"
+       ],
+       "counted": {
+        "RBCBC1": 42372474,
+        "RBCAC1": 198024892
+       },
+       "shares": 240397366,
+       "estimated": false,
+       "par": 0.010000109568588201
+      }
+     ],
+     "sharesIssued": 240397366,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 1809000,
     "netIncome": -698000,
     "equity": -2202000,
@@ -7839,6 +12092,30 @@
     "sharesSource": "capital, par assumed",
     "sharesIssued": 729434000,
     "par": 1,
+    "capital": {
+     "year": 2018,
+     "currency": "PEN",
+     "capital": 729434000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 729434000,
+       "weight": 1,
+       "tickers": [
+        "RVIA5BC1"
+       ],
+       "counted": {},
+       "shares": 729434000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 729434000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 4200909000,
     "netIncome": -74222000,
     "equity": 2102490000,
@@ -7891,7 +12168,33 @@
     "shares": 2190000000,
     "sharesSource": "bulletin",
     "sharesIssued": 2190000000,
-    "par": null,
+    "par": 1,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 2190000000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 2190000000,
+       "weight": 1,
+       "tickers": [
+        "RIMSEGC1"
+       ],
+       "counted": {
+        "RIMSEGC1": 2190000000
+       },
+       "shares": 2190000000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 2190000000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": null
+    },
     "revenue": 5207235000,
     "netIncome": 449015000,
     "equity": 3036719000,
@@ -7945,6 +12248,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 156709425,
     "par": 0.9999972879742236,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 156709000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 156709000,
+       "weight": 1,
+       "tickers": [
+        "SAGAC1"
+       ],
+       "counted": {
+        "SAGAC1": 156709425
+       },
+       "shares": 156709425,
+       "estimated": false,
+       "par": 0.9999972879742236
+      }
+     ],
+     "sharesIssued": 156709425,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 4195423000,
     "netIncome": 247986000,
     "equity": 652593000,
@@ -7998,6 +12327,30 @@
     "sharesSource": "capital, par assumed",
     "sharesIssued": 8226779000,
     "par": 1,
+    "capital": {
+     "year": 2023,
+     "currency": "PEN",
+     "capital": 8226779000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 8226779000,
+       "weight": 1,
+       "tickers": [
+        "SANTCOC1"
+       ],
+       "counted": {},
+       "shares": 8226779000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 8226779000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": -2000
+    },
     "revenue": null,
     "netIncome": 779512000,
     "equity": 11561006000,
@@ -8038,6 +12391,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 191941625,
     "par": 1.000001953719002,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 191942000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 191942000,
+       "weight": 1,
+       "tickers": [
+        "SANFINC1"
+       ],
+       "counted": {
+        "SANFINC1": 191941625
+       },
+       "shares": 191941625,
+       "estimated": false,
+       "par": 1.000001953719002
+      }
+     ],
+     "sharesIssued": 191941625,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 1675000,
     "equity": 134938000,
@@ -8091,6 +12470,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 822677853,
     "par": 10.000000571305035,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 8226779000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 8226779000,
+       "weight": 1,
+       "tickers": [
+        "SCOTIAC1"
+       ],
+       "counted": {
+        "SCOTIAC1": 822677853
+       },
+       "shares": 822677853,
+       "estimated": false,
+       "par": 10.000000571305035
+      }
+     ],
+     "sharesIssued": 822677853,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": -2000
+    },
     "revenue": null,
     "netIncome": 1482193000,
     "equity": 11710929000,
@@ -8144,6 +12549,30 @@
     "sharesSource": "capital",
     "sharesIssued": 618999.590922564,
     "par": 6486.409779392377,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 4015085000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 4015085000,
+       "weight": 1,
+       "tickers": [
+        "SEDAPBC1"
+       ],
+       "counted": {},
+       "shares": 618999.590922564,
+       "estimated": false,
+       "par": 6486.409779392377
+      }
+     ],
+     "sharesIssued": 618999.590922564,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": true,
+     "treasury": 0
+    },
     "revenue": 2920783000,
     "netIncome": 721511000,
     "equity": 6016622000,
@@ -8197,6 +12626,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 94041778,
     "par": 1.000002360652943,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 94042000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 94042000,
+       "weight": 1,
+       "tickers": [
+        "SHOUGEC1"
+       ],
+       "counted": {
+        "SHOUGEC1": 94041778
+       },
+       "shares": 94041778,
+       "estimated": false,
+       "par": 1.000002360652943
+      }
+     ],
+     "sharesIssued": 94041778,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 103541000,
     "netIncome": 1246000,
     "equity": 86181000,
@@ -8250,6 +12705,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 446050471,
     "par": 0.9999989440656818,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 446050000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 446050000,
+       "weight": 1,
+       "tickers": [
+        "SHPC1"
+       ],
+       "counted": {
+        "SHPC1": 446050471
+       },
+       "shares": 446050471,
+       "estimated": false,
+       "par": 0.9999989440656818
+      }
+     ],
+     "sharesIssued": 446050471,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 4382847000,
     "netIncome": 1261285000,
     "equity": 2841180000,
@@ -8303,6 +12784,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 25995325,
     "par": 9.53798423370356,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 247943000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 247943000,
+       "weight": 1,
+       "tickers": [
+        "SEALDC1"
+       ],
+       "counted": {
+        "SEALDC1": 25995325
+       },
+       "shares": 25995325,
+       "estimated": false,
+       "par": 9.53798423370356
+      }
+     ],
+     "sharesIssued": 25995325,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 808556000,
     "netIncome": 69010000,
     "equity": 440939000,
@@ -8356,6 +12863,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 350056012,
     "par": 2.8300013884635127,
+    "capital": {
+     "year": 2025,
+     "currency": "USD",
+     "capital": 990659000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 990659000,
+       "weight": 1,
+       "tickers": [
+        "CVERDEC1"
+       ],
+       "counted": {
+        "CVERDEC1": 350056012
+       },
+       "shares": 350056012,
+       "estimated": false,
+       "par": 2.8300013884635127
+      }
+     ],
+     "sharesIssued": 350056012,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 4728340000,
     "netIncome": 1367129000,
     "equity": 7601005000,
@@ -8408,8 +12941,44 @@
     "currency": "USD",
     "shares": null,
     "sharesSource": null,
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 11519000,
+    "par": 1,
+    "capital": {
+     "year": 2011,
+     "currency": "USD",
+     "capital": 11519000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 10210000,
+       "weight": 0.8863616633388315,
+       "tickers": [
+        "MINCORC1"
+       ],
+       "counted": {},
+       "shares": 10210000,
+       "estimated": true,
+       "par": 1
+      },
+      {
+       "kind": "investment",
+       "capital": 1309000,
+       "weight": 0.1136383366611685,
+       "tickers": [
+        "MINCORI1"
+       ],
+       "counted": {},
+       "shares": 1309000,
+       "estimated": true,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 11519000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 119469000,
     "netIncome": 49045000,
     "equity": 72744000,
@@ -8463,7 +13032,47 @@
     "shares": 162497656,
     "sharesSource": "bulletin",
     "sharesIssued": 162497656,
-    "par": 4.623377459672403,
+    "par": 4.811759559087444,
+    "capital": {
+     "year": 2024,
+     "currency": "USD",
+     "capital": 751288000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 750497000,
+       "weight": 0.9989471414424296,
+       "tickers": [
+        "BROCALC1"
+       ],
+       "counted": {
+        "BROCALC1": 155971426
+       },
+       "shares": 155971426,
+       "estimated": false,
+       "par": 4.811759559087444
+      },
+      {
+       "kind": "investment",
+       "capital": 791000,
+       "weight": 0.0010528585575704658,
+       "tickers": [
+        "BROCALI1"
+       ],
+       "counted": {
+        "BROCALI1": 6526230
+       },
+       "shares": 6526230,
+       "estimated": false,
+       "par": 0.12120320613891941
+      }
+     ],
+     "sharesIssued": 162497656,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 1154605000,
     "netIncome": 402689000,
     "equity": 3390689000,
@@ -8517,6 +13126,30 @@
     "sharesSource": "capital, par assumed",
     "sharesIssued": 12973175000,
     "par": 1,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 12973175000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 12973175000,
+       "weight": 1,
+       "tickers": [
+        "SOLUCIC1"
+       ],
+       "counted": {},
+       "shares": 12973175000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 12973175000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 6499046000,
     "equity": 27356989000,
@@ -8569,8 +13202,46 @@
     "currency": "USD",
     "shares": 57649479,
     "sharesSource": "bulletin",
-    "sharesIssued": null,
-    "par": null,
+    "sharesIssued": 415460526.77061355,
+    "par": 0.8993489776377683,
+    "capital": {
+     "year": 2025,
+     "currency": "USD",
+     "capital": 373644000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 321797000,
+       "weight": 0.8612395756388433,
+       "tickers": [],
+       "counted": {},
+       "shares": 357811047.77061355,
+       "estimated": true,
+       "par": 0.8993489776377683
+      },
+      {
+       "kind": "investment",
+       "capital": 51847000,
+       "weight": 0.1387604243611566,
+       "tickers": [
+        "SPCCPI1",
+        "SPCCPI2"
+       ],
+       "counted": {
+        "SPCCPI1": 54209936,
+        "SPCCPI2": 3439543
+       },
+       "shares": 57649479,
+       "estimated": false,
+       "par": 0.8993489776377684
+      }
+     ],
+     "sharesIssued": 415460526.77061355,
+     "listedWeight": 0.1387604243611566,
+     "partlyListed": true,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 5247623000,
     "netIncome": 2029245000,
     "equity": 7005058000,
@@ -8610,6 +13281,30 @@
     "sharesSource": "capital, par assumed",
     "sharesIssued": 32124000,
     "par": 1,
+    "capital": {
+     "year": 2011,
+     "currency": "PEN",
+     "capital": 32124000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 32124000,
+       "weight": 1,
+       "tickers": [
+        "SNCRISC1"
+       ],
+       "counted": {},
+       "shares": 32124000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 32124000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 82826000,
     "netIncome": -8559000,
     "equity": 2515000,
@@ -8663,6 +13358,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 689145,
     "par": 100.00072553671579,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 68915000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 68915000,
+       "weight": 1,
+       "tickers": [
+        "TOTALSC1"
+       ],
+       "counted": {
+        "TOTALSC1": 689145
+       },
+       "shares": 689145,
+       "estimated": false,
+       "par": 100.00072553671579
+      }
+     ],
+     "sharesIssued": 689145,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": true,
+     "treasury": 0
+    },
     "revenue": null,
     "netIncome": 7764000,
     "equity": 77937000,
@@ -8715,6 +13436,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 174600000,
     "par": 1,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 174600000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 174600000,
+       "weight": 1,
+       "tickers": [
+        "TRADIC1"
+       ],
+       "counted": {
+        "TRADIC1": 174600000
+       },
+       "shares": 174600000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 174600000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 550193000,
     "netIncome": 25713000,
     "equity": 326381000,
@@ -8768,6 +13515,32 @@
     "sharesSource": "bulletin",
     "sharesIssued": 1600000000,
     "par": 1,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 1600000000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 1600000000,
+       "weight": 1,
+       "tickers": [
+        "UNACEMC1"
+       ],
+       "counted": {
+        "UNACEMC1": 1600000000
+       },
+       "shares": 1600000000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 1600000000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 7035540000,
     "netIncome": 468842000,
     "equity": 5955184000,
@@ -8825,7 +13598,55 @@
     "shares": 647586917,
     "sharesSource": "bulletin",
     "sharesIssued": 647586917,
-    "par": 2.0834284396143845,
+    "par": 9.999999743826875,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 1349201000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 780722000,
+       "weight": 0.5786550706677508,
+       "tickers": [
+        "BACKUAC1",
+        "BACKUAC2",
+        "BACKUBC1",
+        "BACKUBC2"
+       ],
+       "counted": {
+        "BACKUAC1": 319894,
+        "BACKUAC2": 75726601,
+        "BACKUBC1": 1935383,
+        "BACKUBC2": 90324
+       },
+       "shares": 78072202,
+       "estimated": false,
+       "par": 9.999999743826875
+      },
+      {
+       "kind": "investment",
+       "capital": 568479000,
+       "weight": 0.4213449293322492,
+       "tickers": [
+        "BACKUSI1",
+        "BACKUSI2"
+       ],
+       "counted": {
+        "BACKUSI1": 63228324,
+        "BACKUSI2": 506286391
+       },
+       "shares": 569514715,
+       "estimated": false,
+       "par": 0.9981814078324561
+      }
+     ],
+     "sharesIssued": 647586917,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": -2046000
+    },
     "revenue": 7936602000,
     "netIncome": 3118492000,
     "equity": 8956368000,
@@ -8875,7 +13696,33 @@
     "shares": 165697937,
     "sharesSource": "bulletin",
     "sharesIssued": 165697937,
-    "par": null,
+    "par": 1.0000003802099238,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 165698000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 165698000,
+       "weight": 1,
+       "tickers": [
+        "VIVSEGC1"
+       ],
+       "counted": {
+        "VIVSEGC1": 165697937
+       },
+       "shares": 165697937,
+       "estimated": false,
+       "par": 1.0000003802099238
+      }
+     ],
+     "sharesIssued": 165697937,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 526731000,
     "netIncome": 133862000,
     "equity": 328657000,
@@ -8930,6 +13777,34 @@
     "sharesSource": "bulletin",
     "sharesIssued": 4076572175,
     "par": 0.1899375177872326,
+    "capital": {
+     "year": 2025,
+     "currency": "USD",
+     "capital": 774294000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 774294000,
+       "weight": 1,
+       "tickers": [
+        "VOLCAAC1",
+        "VOLCABC1"
+       ],
+       "counted": {
+        "VOLCAAC1": 1633414553,
+        "VOLCABC1": 2443157622
+       },
+       "shares": 4076572175,
+       "estimated": false,
+       "par": 0.1899375177872326
+      }
+     ],
+     "sharesIssued": 4076572175,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": -41511000
+    },
     "revenue": 1180687000,
     "netIncome": 208550000,
     "equity": 533600000,
@@ -8972,6 +13847,31 @@
     "sharesSource": "capital, par assumed",
     "sharesIssued": 9196000,
     "par": 1,
+    "capital": {
+     "year": 2025,
+     "currency": "PEN",
+     "capital": 9196000,
+     "classes": [
+      {
+       "kind": "common",
+       "capital": 9196000,
+       "weight": 1,
+       "tickers": [
+        "FIYAKUD",
+        "FIYAKUS"
+       ],
+       "counted": {},
+       "shares": 9196000,
+       "estimated": false,
+       "par": 1
+      }
+     ],
+     "sharesIssued": 9196000,
+     "listedWeight": 1,
+     "partlyListed": false,
+     "parSuspect": false,
+     "treasury": 0
+    },
     "revenue": 1201000,
     "netIncome": -3522000,
     "equity": 4886000,

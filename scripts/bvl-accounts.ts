@@ -206,6 +206,9 @@ const INSURER: AccountMap = {
   equity: "1E0901",
   equityOwners: "1E0813",
   minorityInterest: "1E0701",
+  capital: "1E0801",
+  capitalReserves: "1E0802",
+  treasuryShares: "1E0812",
 
   // Income statement. "revenue" is premiums earned net, the line an insurer's
   // own commentary treats as its top line.
@@ -250,6 +253,8 @@ const PENSION: AccountMap = {
   nonCurrentLiabilities: "1A04ST",
   totalLiabilities: "1A040T",
   equity: "1A07ST",
+  capital: "1A0701",
+  capitalReserves: "1A0702",
 
   // Income statement
   revenue: "2A01ST",

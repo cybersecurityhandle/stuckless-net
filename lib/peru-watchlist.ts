@@ -23,7 +23,7 @@ export const PERU_WATCHLIST: PeruWatch[] = [
   {
     nemonico: "BACKUSI1",
     note: "The best return on equity on the board that is not a single-asset miner, and it has not had a weak year in fifteen filed ones. Net cash, and nearly all the free cash flow goes back out as dividends.",
-    risk: "A controlled subsidiary with a minimal float. These are the non-voting shares, and they trade near a tenth of the voting ones, which is the market pricing what a minority holder can expect to influence.",
+    risk: "A controlled subsidiary with a minimal float. These are the non-voting shares, and they cost a ninth of the voting ones a share, which sounds like a discount and is not: the voting shares carry ten soles of par against one, so per unit of par the two classes price within an eighth of each other, and the B series within a percent. The float is the risk, not the class.",
   },
   {
     nemonico: "FERREYC1",

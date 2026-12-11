@@ -125,13 +125,23 @@ export interface BvlQuote {
   close5y: number | null;
   /**
    * Median turnover in soles on the sessions this line actually traded, over
-   * the last two years. On this board liquidity decides what is investable
-   * long before valuation does: the deepest name turns over about a million
-   * soles a day and most of the board turns over nothing at all.
+   * the last two years. Depth when it deals, not liquidity: a line that trades
+   * ten times a year at fifty thousand soles has a median of fifty thousand
+   * and is not a line anyone can deal in.
    */
   turnoverMedian: number | null;
+  /**
+   * Turnover in soles a session over the last year, averaged across every
+   * session the market held, the ones this line did not trade in included. On
+   * this board liquidity decides what is investable long before valuation
+   * does: the deepest name averages a few hundred thousand soles a day and
+   * most of the board averages nothing at all.
+   */
+  turnoverAvg1y: number | null;
   /** Sessions with a trade in the last year */
   tradedDays1y: number;
+  /** Sessions traded a year, averaged over this line's whole history */
+  tradedDaysAvg: number | null;
 }
 
 export interface BvlQuotesJson {
@@ -142,6 +152,8 @@ export interface BvlQuotesJson {
   asOf: string | null;
   count: number;
   traded: number;
+  /** Sessions the market held in the last year, the denominator for days traded */
+  sessions1y: number;
   quotes: BvlQuote[];
 }
 
@@ -337,6 +349,16 @@ async function main() {
   const yearAgo = shift(today, -365);
   const twoAgo = shift(today, -2 * 365);
   const fiveAgo = shift(today, -5 * 365);
+
+  // Sessions the market itself held in the last year, across every instrument.
+  // An average turnover a day needs the whole calendar as its denominator, not
+  // the handful of days one thin line happened to trade in.
+  const marketDays = new Set<string>();
+  for (const bars of closes.values()) {
+    for (const d of bars.keys()) if (d >= yearAgo) marketDays.add(d);
+  }
+  const sessions1y = marketDays.size;
+
   const quotes: BvlQuote[] = [];
   for (const r of local) {
     const nemonico = r.nemonico!;
@@ -351,6 +373,11 @@ async function main() {
     const lows = window.map((b) => b.low ?? b.close);
     const highs = window.map((b) => b.high ?? b.close);
     const newest = sorted.length ? sorted[sorted.length - 1] : null;
+    const tradedDays1y = window.filter((b) => b.turnover != null && b.turnover > 0).length;
+    const tradedEver = sorted.filter(([, b]) => b.turnover != null && b.turnover > 0).length;
+    const listedYears = sorted.length
+      ? Math.max(0.25, (Date.parse(sorted[sorted.length - 1][0]) - Date.parse(sorted[0][0])) / (365 * 864e5))
+      : 0;
 
     // The board carries the live price; the history's last close stands in for
     // a name that is quoted but has not traded today
@@ -386,7 +413,14 @@ async function main() {
       close1y: closeAsOf(sorted, yearAgo),
       close5y: closeAsOf(sorted, fiveAgo),
       turnoverMedian: turnovers.length ? turnovers[Math.floor(turnovers.length / 2)] : null,
-      tradedDays1y: window.filter((b) => b.turnover != null && b.turnover > 0).length,
+      turnoverAvg1y: sessions1y
+        ? window.reduce((n, b) => n + (b.turnover ?? 0), 0) / sessions1y
+        : null,
+      tradedDays1y,
+      // Over the whole history rather than the last year, so a line that has
+      // been listed three months is not read as one that trades four days a
+      // year. Years of listing, not years of calendar.
+      tradedDaysAvg: listedYears > 0 ? tradedEver / listedYears : null,
     });
   }
 
@@ -400,6 +434,7 @@ async function main() {
     asOf,
     count: quotes.length,
     traded,
+    sessions1y,
     quotes,
   };
   mkdirSync(DIR, { recursive: true });

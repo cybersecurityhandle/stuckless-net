@@ -24,7 +24,9 @@ import {
 import {
   balance,
   cagr5,
+  capitalStructure,
   cashflow,
+  classValue,
   fmtCount,
   fmtMoney,
   fmtPct,
@@ -44,6 +46,7 @@ import {
   type BvlYear,
   type EeffIndexEntry,
   type EeffIssuer,
+  type CapitalStructure,
   type EeffPeriod,
 } from "@/lib/peru";
 
@@ -81,11 +84,20 @@ function Stat({ label, value, hint, tone }: { label: string; value: string; hint
 
 export function PeruCompany({
   quote,
+  quotes,
+  sessions1y,
+  bulletin,
   years,
   statementYears,
   filer,
 }: {
   quote: BvlQuote;
+  /** Every instrument on the board, so the other classes of this company can be priced */
+  quotes: Map<string, BvlQuote>;
+  /** Sessions the market held in the last year, to read days traded against */
+  sessions1y: number;
+  /** The bulletin keyed by ticker, for every class this company lists */
+  bulletin: Record<string, { years: BvlYear[] }>;
   years: BvlYear[];
   statementYears: number[];
   /** The issuer behind this ticker in public/bvl/eeff/index.json, if any */
@@ -129,7 +141,10 @@ export function PeruCompany({
   // resolves after the one that asked for it may have changed
   const bars = series?.nemonico === quote.nemonico ? series : null;
   const filed = eeff?.rpjCode === filer?.rpjCode ? eeff : null;
-  const periods: EeffPeriod[] = (filed ? filed[basis] : []) ?? [];
+  const cur = quote.currency;
+  // Memoised because it is a dependency of the per-year capital structures,
+  // and a fresh array each render would rebuild them each render
+  const periods: EeffPeriod[] = useMemo(() => (filed ? filed[basis] : []) ?? [], [filed, basis]);
   const fullYears = periods.filter((p) => p.full);
   const period = latestFull(periods);
   const cf = cashflow(period);
@@ -144,18 +159,54 @@ export function PeruCompany({
     () => new Map((filed?.shares ?? []).map((x) => [x.year, x])),
     [filed],
   );
-  const issued = (period && sharesByYear.get(period.year)) || null;
-  const perShare = (value: number | null) =>
-    value != null && issued?.shares ? value / issued.shares : null;
 
-  // The bulletin's own count is unusable for some companies, so the figures
-  // on this page use the repaired one wherever the filings supply it
+  // Every class of share, year by year. The bulletin counts only the classes
+  // that trade, so for a company that lists its non-voting minority alone its
+  // count is a fraction of the company and every per-share figure read off it
+  // is out by that fraction. Gloria's count is a tenth of its shares.
+  const structures = useMemo(() => {
+    const out = new Map<number, CapitalStructure>();
+    if (!filed) return out;
+    for (const p of periods) {
+      if (!p.full) continue;
+      const st = capitalStructure(p, filed.tickers, bulletin, sharesByYear.get(p.year)?.shares ?? null);
+      if (st) out.set(p.year, st);
+    }
+    return out;
+  }, [filed, periods, bulletin, sharesByYear]);
+
+  // The bulletin's own count is unusable for some companies, so the figures on
+  // this page use the capital accounts wherever they reach further
   const repair = (y: BvlYear): BvlYear => {
-    const fixed = sharesByYear.get(y.year)?.shares;
+    const fixed = structures.get(y.year)?.sharesIssued ?? sharesByYear.get(y.year)?.shares;
     return fixed == null ? y : { ...y, sharesAllClasses: fixed };
   };
+  // What the board puts on the company, class by class at each class's own
+  // price, and then the whole company at that same value per unit of capital
+  const structure =
+    (period && structures.get(period.year)) ?? filer?.latest?.capital ?? null;
+  const classRows = (structure?.classes ?? []).map((cls) => ({
+    cls,
+    ...classValue(cls, quotes),
+  }));
+  const listedValue = classRows.reduce<number | null>(
+    (n, r) => (r.value == null ? n : (n ?? 0) + r.value),
+    null,
+  );
+  const companyValue =
+    listedValue == null || !structure?.listedWeight ? null : listedValue / structure.listedWeight;
+
+  // Every share in issue for the filed year, the unlisted classes included, so
+  // that a per-share figure is the whole company's divided by the whole company
+  const counted = period ? sharesByYear.get(period.year) : undefined;
+  const issued = structure?.sharesIssued ?? counted?.shares ?? null;
+  const issuedFrom = structure?.sharesIssued != null ? "capital accounts" : counted?.source;
+  const perShare = (value: number | null) => (value != null && issued ? value / issued : null);
+
   const latest = years.length ? repair(years[years.length - 1]) : null;
-  const f = figures(latest, quote);
+  // Price times share count would not do here: where a company's classes carry
+  // different par values no single price describes them
+  const f = figures(latest, quote, cur === "PEN" ? companyValue : null);
   const fcfYield = sameCurrency && cf.free != null && f.marketCap ? cf.free / f.marketCap : null;
   const payoutYield =
     sameCurrency && cf.returned != null && f.marketCap ? cf.returned / f.marketCap : null;
@@ -209,7 +260,10 @@ export function PeruCompany({
       : null;
 
   const pos = rangePos(quote);
-  const cur = quote.currency;
+
+  // Every class of share the company has issued, the ones that do not trade
+  // included. On this exchange that is often most of the company: the common
+  // shares stay with the founding family and only the non-voting class lists.
 
   return (
     <div className="space-y-6">
@@ -368,18 +422,41 @@ export function PeruCompany({
           <CardHeader>
             <CardTitle className="text-base">Valuation</CardTitle>
             <p className="text-xs text-muted-foreground">
-              On the bulletin&apos;s parent-company accounts, in soles. The cards below use the
-              filings themselves, on the basis chosen above and in the currency the company
-              reports in, so the two sets of figures need not agree.
+              Profit and equity from the bulletin&apos;s parent-company accounts, in soles, over
+              every share the company has issued rather than only the class that trades. The cards
+              below use the filings themselves, on the basis chosen above and in the currency the
+              company reports in, so the two sets of figures need not agree.
             </p>
           </CardHeader>
           <CardContent className="pt-0">
             <Stat
-              label="Market cap"
+              label={structure?.partlyListed ? "Company value" : "Market cap"}
               value={fmtMoney(f.marketCap)}
-              hint={cur === "USD" ? "Not shown: dollar quote against filings in soles" : "Price times every class of share"}
+              hint={
+                cur === "USD"
+                  ? "Not shown: dollar quote against filings in soles"
+                  : structure?.partlyListed
+                    ? `Each class that trades at its own price (${fmtMoney(listedValue)}), and the unlisted classes at the same value per unit of capital`
+                    : "Each class the company has issued, at its own price"
+              }
             />
-            <Stat label="Shares (all classes)" value={fmtCount(f.shares)} />
+            {structure?.partlyListed && (
+              <Stat
+                label="Of that, on the board"
+                value={fmtMoney(listedValue)}
+                hint={`${(structure.listedWeight * 100).toFixed(1)}% of subscribed capital`}
+                tone="text-yellow-500"
+              />
+            )}
+            <Stat
+              label="Shares (all classes)"
+              value={fmtCount(f.shares)}
+              hint={
+                structure?.partlyListed
+                  ? "Every class, the unlisted one included. The bulletin counts only what trades."
+                  : undefined
+              }
+            />
             <Stat label={`EPS (FY${latest?.year ?? "—"})`} value={fmtPrice(f.eps, "PEN")} />
             <Stat label="P/E" value={f.pe == null ? "—" : f.pe.toFixed(1)} />
             <Stat label="Book value a share" value={fmtPrice(f.bvps, "PEN")} />
@@ -405,6 +482,25 @@ export function PeruCompany({
               value={fmtPct(cagr5(quote.last, quote.close5y))}
               tone={pctClass(cagr5(quote.last, quote.close5y))}
             />
+            <Stat
+              label="Traded a day"
+              value={fmtMoney(quote.turnoverAvg1y)}
+              hint="Turnover averaged over every session the market held in the last year, the ones this line did not trade in included"
+            />
+            <Stat
+              label="Depth when it deals"
+              value={fmtMoney(quote.turnoverMedian)}
+              hint="Median turnover on the sessions this line actually traded, over two years"
+            />
+            <Stat
+              label="Days a year"
+              value={quote.tradedDaysAvg == null ? "—" : quote.tradedDaysAvg.toFixed(0)}
+              hint="Sessions a year this line trades in, averaged over its whole history"
+            />
+            <Stat
+              label="Days traded, last year"
+              value={sessions1y ? `${quote.tradedDays1y} of ${sessions1y}` : fmtCount(quote.tradedDays1y)}
+            />
             <Stat label="Sessions on file" value={fmtCount(quote.sessions)} />
             <Stat label="History since" value={quote.firstDate ?? "—"} />
             <Stat label="Board" value={quote.segment === "RV1" ? "Main (RV1)" : quote.segment === "RV2" ? "Thin (RV2)" : quote.segment} />
@@ -412,6 +508,166 @@ export function PeruCompany({
           </CardContent>
         </Card>
       </div>
+
+      {/* ── Capital structure ── */}
+      {structure && (
+        <Card>
+          <CardHeader className="gap-1">
+            <CardTitle className="text-base">Capital structure · FY{structure.year}</CardTitle>
+            <p className="max-w-4xl text-xs text-muted-foreground">
+              Every class of share the company has subscribed, from its capital accounts, whether or
+              not it trades. Peruvian companies carry two kinds: acciones comunes, which vote, and
+              acciones de inversion, which do not and which began as a compulsory profit share for
+              employees. Dozens of companies on this board list only the second kind and leave the
+              voting shares unlisted, so the share count the bulletin prints is a fraction of the
+              company.{" "}
+              {structure.partlyListed
+                ? `Here ${(structure.listedWeight * 100).toFixed(1)}% of the capital is on the board.`
+                : "Here every class is on the board."}
+            </p>
+          </CardHeader>
+          <CardContent>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Class</TableHead>
+                    <TableHead>On the board</TableHead>
+                    <TableHead className="text-right">Capital</TableHead>
+                    <TableHead className="text-right">Of capital</TableHead>
+                    <TableHead className="text-right">Shares</TableHead>
+                    <TableHead className="text-right">Par</TableHead>
+                    <TableHead className="text-right">Price</TableHead>
+                    <TableHead className="text-right">Value</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {classRows.map(({ cls, price, prices, value }) => (
+                    <TableRow key={cls.kind}>
+                      <TableCell className="whitespace-nowrap">
+                        {cls.kind === "common" ? "Common" : "Investment"}
+                        <span className="ml-2 text-xs text-muted-foreground">
+                          {cls.kind === "common" ? "votes" : "no vote"}
+                        </span>
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap font-mono text-xs">
+                        {cls.tickers.length ? (
+                          cls.tickers.join(" · ")
+                        ) : (
+                          <span className="font-sans text-yellow-500">not listed</span>
+                        )}
+                      </TableCell>
+                      <TableCell className="text-right font-mono">
+                        {fmtMoney(cls.capital, structure.currency)}
+                      </TableCell>
+                      <TableCell className="text-right font-mono">
+                        {(cls.weight * 100).toFixed(1)}%
+                      </TableCell>
+                      <TableCell
+                        className="text-right font-mono"
+                        title={
+                          cls.estimated
+                            ? "Read off this class's capital at the other class's par, because only a listed class is counted anywhere. The two pars need not agree."
+                            : undefined
+                        }
+                      >
+                        {fmtCount(cls.shares)}
+                        {cls.estimated && <span className="ml-1 text-xs text-yellow-500">est</span>}
+                      </TableCell>
+                      <TableCell className="text-right font-mono">
+                        {fmtPrice(cls.par, structure.currency)}
+                      </TableCell>
+                      <TableCell
+                        className="text-right font-mono"
+                        title={
+                          prices.length > 1
+                            ? prices
+                                .map(([series, p]) => `${series} ${fmtPrice(p, quote.currency)}`)
+                                .join(" · ")
+                            : undefined
+                        }
+                      >
+                        {fmtPrice(price, quote.currency)}
+                        {prices.length > 1 && (
+                          <sup className="ml-0.5 text-[9px] text-muted-foreground">
+                            +{prices.length - 1}
+                          </sup>
+                        )}
+                      </TableCell>
+                      <TableCell className="text-right font-mono">
+                        {fmtMoney(value, quote.currency)}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                  <TableRow className="border-t-2 font-bold">
+                    <TableCell>All classes</TableCell>
+                    <TableCell />
+                    <TableCell className="text-right font-mono">
+                      {fmtMoney(structure.capital, structure.currency)}
+                    </TableCell>
+                    <TableCell className="text-right font-mono">100.0%</TableCell>
+                    <TableCell className="text-right font-mono">
+                      {fmtCount(structure.sharesIssued)}
+                    </TableCell>
+                    <TableCell />
+                    <TableCell />
+                    <TableCell className="text-right font-mono">
+                      {fmtMoney(listedValue, quote.currency)}
+                    </TableCell>
+                  </TableRow>
+                </TableBody>
+              </Table>
+            </div>
+            <div className="mt-3 space-y-1 text-xs text-muted-foreground">
+              {structure.partlyListed && (
+                <p className="text-yellow-500">
+                  The value above is only the part of the company that trades. Carried at the same
+                  value per unit of capital, the whole company comes to{" "}
+                  <span className="font-mono">
+                    {fmtMoney(
+                      listedValue == null ? null : listedValue / (structure.listedWeight || 1),
+                      quote.currency,
+                    )}
+                  </span>
+                  . That is an assumption. Backus is the one company on this board with both
+                  kinds listed, and there it holds to within about an eighth: against S/29.10 a sol
+                  of par for the non-voting class, its B series prices at S/29.00 and its A series,
+                  which is most of the voting class, at S/25.50. Voting shares being the cheaper per
+                  unit of capital, a company whose only listed line is the non-voting class tends to
+                  read dearer this way than it is.
+                </p>
+              )}
+              {structure.parSuspect && (
+                <p className="text-yellow-500">
+                  Capital over this count comes to{" "}
+                  {fmtPrice(
+                    [...structure.classes].sort((a, b) => b.capital - a.capital)[0]?.par ?? null,
+                    structure.currency,
+                  )}{" "}
+                  of par a share. That is ordinary in a company that is closely held and barely
+                  trades, and several here are: Prima AFP&apos;s shares are S/1,000 each. In one
+                  that trades regularly it is instead the signature of a count covering only the
+                  free float, with a parent or the state holding unlisted shares of the same class.
+                  If that is the case here, the count is too small and every per-share figure on
+                  this page too large. The capital accounts cannot separate one holder of a class
+                  from another, so it is flagged rather than corrected.
+                </p>
+              )}
+              {!!structure.treasury && (
+                <p>
+                  Shares held in treasury: {fmtMoney(structure.treasury, structure.currency)} of
+                  capital, which the figures above do not net off.
+                </p>
+              )}
+              <p>
+                Par is capital over shares, and it is not the same for both kinds. Peruvian capital
+                accounts were restated for inflation, so a par of S/0.68 or S/1.25 is ordinary here
+                and says nothing is wrong.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* ── Cash ── */}
       {period && (
@@ -444,7 +700,7 @@ export function PeruCompany({
               <Stat
                 label="Free cash flow a share"
                 value={fmtPrice(perShare(cf.free), period.currency)}
-                hint={issued ? `Over ${fmtCount(issued.shares)} shares (${issued.source})` : undefined}
+                hint={issued ? `Over ${fmtCount(issued)} shares (${issuedFrom})` : undefined}
               />
             </CardContent>
           </Card>
@@ -603,11 +859,14 @@ export function PeruCompany({
               <span className="font-mono">{fmtPct(growth(fullYears, "operatingCashFlow"))}</span> a year,
               revenue <span className="font-mono">{fmtPct(growth(fullYears, "revenue"))}</span>, equity{" "}
               <span className="font-mono">{fmtPct(growth(fullYears, "equity"))}</span>.{" "}
-              {issued && issued.source !== "bulletin" && (
+              {issued && issuedFrom !== "bulletin" && (
                 <>
-                  Per-share figures use <span className="font-mono">{fmtCount(issued.shares)}</span>{" "}
-                  shares, read off capital issued ({issued.source}), because the bulletin&apos;s count
-                  for this company is unusable.{" "}
+                  Per-share figures use <span className="font-mono">{fmtCount(issued)}</span>{" "}
+                  shares, from the {issuedFrom}
+                  {structure?.partlyListed
+                    ? ", because the bulletin counts only the class that trades and that is a fraction of this company"
+                    : ", because the bulletin's count for this company is unusable"}
+                  .{" "}
                 </>
               )}
               <a href="/bvl/statements/eeff.csv" className="underline hover:text-foreground">
@@ -624,10 +883,11 @@ export function PeruCompany({
         <CardHeader>
           <CardTitle className="text-base">Filed figures</CardTitle>
           <p className="text-xs text-muted-foreground">
-            Per-share figures, from the exchange&apos;s quarterly bulletin: the only source here that
-            prints a share count, which is why earnings per share and book value come from it rather
-            than from the filings above. Parent-company accounts, so revenue is the parent&apos;s own and
-            means little for a holding company. The group figures are in the tables above.
+            Profit, equity and revenue from the exchange&apos;s quarterly bulletin, over every share
+            in issue. Parent-company accounts, so revenue is the parent&apos;s own and means little for
+            a holding company; the group figures are in the tables above. The share count is the
+            bulletin&apos;s where it counts the whole company, and the capital accounts&apos; where it
+            counts only the class that trades.
           </p>
         </CardHeader>
         <CardContent>

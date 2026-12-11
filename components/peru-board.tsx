@@ -299,6 +299,9 @@ export function PeruBoard() {
     return (
       <PeruCompany
         quote={chosen}
+        quotes={new Map(data.quotes.map((q) => [q.nemonico, q]))}
+        sessions1y={data.sessions1y ?? 0}
+        bulletin={fund?.companies ?? {}}
         years={fund?.companies[chosen.nemonico]?.years ?? []}
         statementYears={fund?.years ?? []}
         filer={filerOf(chosen.nemonico)}
@@ -316,8 +319,8 @@ export function PeruBoard() {
           The multiples in this table come from the exchange&apos;s quarterly bulletin, which prints
           parent-company accounts: subsidiaries are equity-accounted, so profit and equity are the
           shareholders&apos; share. Open a ticker for the filings themselves, where the balance sheet,
-          income statement and cash flow statement are available on both the parent and the group
-          basis, back to 2011.
+          income statement, cash flow statement and capital structure are available on both the
+          parent and the group basis, back to 2011.
         </p>
         {asOf && (
           <p className="text-xs text-muted-foreground">
@@ -340,8 +343,8 @@ export function PeruBoard() {
         ))}
       </div>
 
-      {view === "screen" && <PeruScreen data={data} fund={fund} eeff={eeff} />}
-      {view === "watchlist" && <PeruWatchlist data={data} fund={fund} eeff={eeff} />}
+      {view === "screen" && <PeruScreen data={data} eeff={eeff} />}
+      {view === "watchlist" && <PeruWatchlist data={data} eeff={eeff} />}
 
       {view === "board" && error && (
         <div className="py-10 text-center text-sm text-muted-foreground space-y-2">

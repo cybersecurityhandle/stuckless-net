@@ -37,11 +37,21 @@ export interface BvlQuote {
   /**
    * Median turnover in soles on the sessions this line actually traded, over
    * the last two years. On this board liquidity decides what is investable
-   * long before valuation does.
+   * long before valuation does. This is depth when it trades, not liquidity:
+   * a line that trades ten times a year at fifty thousand soles has a median
+   * of fifty thousand and is not a line anyone can deal in.
    */
   turnoverMedian: number | null;
+  /**
+   * Turnover in soles a session over the last year, averaged across every
+   * session the market held, the ones this line did not trade in included.
+   * The honest liquidity figure, and for most of this board a very small one.
+   */
+  turnoverAvg1y: number | null;
   /** Sessions with a trade in the last year */
   tradedDays1y: number;
+  /** Sessions traded a year, averaged over this line's whole history */
+  tradedDaysAvg: number | null;
 }
 
 export interface BvlQuotesJson {
@@ -51,6 +61,8 @@ export interface BvlQuotesJson {
   asOf: string | null;
   count: number;
   traded: number;
+  /** Sessions the market held in the last year, the denominator for days traded */
+  sessions1y: number;
   quotes: BvlQuote[];
 }
 
@@ -165,7 +177,18 @@ export function rangePos(q: BvlQuote) {
  * of share it lists, not just the one being quoted. The filings are in soles,
  * so a line quoted in dollars gets no price multiples.
  */
-export function figures(year: BvlYear | null, quote: Pick<BvlQuote, "last" | "currency"> | null) {
+export function figures(
+  year: BvlYear | null,
+  quote: Pick<BvlQuote, "last" | "currency"> | null,
+  /**
+   * What the whole company is worth, where the caller knows better than price
+   * times share count. It does know better whenever a company's classes carry
+   * different par values, since then no single price describes them: Backus's
+   * voting shares are S/10 of par against S/1, so its price a share times its
+   * shares comes to little over half the company.
+   */
+  companyValue?: number | null,
+) {
   // The bulletin is a PDF read by column, and now and then a blank cell shifts
   // the row: Grupo BVL's 2024 count reads 1,736. A count that small is a
   // misread, not a company with a thousand shares, and dividing by it turns
@@ -177,14 +200,18 @@ export function figures(year: BvlYear | null, quote: Pick<BvlQuote, "last" | "cu
   const roe = year?.netIncome != null && year.equity ? year.netIncome / year.equity : null;
   const comparable = quote?.currency === "PEN";
   const last = quote?.last ?? null;
+  const marketCap =
+    companyValue ?? (comparable && last && shares ? last * shares : null);
+  const net = year?.netIncome ?? null;
+  const equity = year?.equity ?? null;
   return {
     shares,
     eps,
     bvps,
     roe,
-    marketCap: comparable && last && shares ? last * shares : null,
-    pe: comparable && eps && eps > 0 && last ? last / eps : null,
-    pb: comparable && bvps && bvps > 0 && last ? last / bvps : null,
+    marketCap,
+    pe: marketCap && net != null && net > 0 ? marketCap / net : null,
+    pb: marketCap && equity != null && equity > 0 ? marketCap / equity : null,
   };
 }
 
@@ -223,13 +250,15 @@ export interface EeffLatest {
   shares: number | null;
   sharesSource: EeffShares["source"] | null;
   /**
-   * Every share the company has issued, listed or not, from capital issued
-   * over par. Null where capital and the share count do not reconcile to a
-   * round par, which is the signal that the listed line is a minority class
-   * and the company cannot be valued from it. See `marketCap`.
+   * Every share the company has issued, each class of them, listed or not.
+   * Where a class is unlisted its count is read off its capital at the listed
+   * class's par, so this can exceed `shares`, which is only what the bulletin
+   * counted. See `capital` for the breakdown and `capitalStructure`.
    */
   sharesIssued: number | null;
   par: number | null;
+  /** Every class of share the company has issued, and which of them trade */
+  capital: CapitalStructure | null;
   revenue: number | null;
   netIncome: number | null;
   equity: number | null;
@@ -496,7 +525,267 @@ export function shareCount(periods: EeffPeriod[], bulletin: BvlYear[]): EeffShar
   return out;
 }
 
+/* ── Capital structure ─────────────────────────── */
+
+/**
+ * One kind of share a company has issued.
+ *
+ * Peruvian companies carry two: acciones comunes, which vote, and acciones de
+ * inversion, which do not. The second kind began as a compulsory profit share
+ * for employees and was later made tradable, and it participates in dividends
+ * in proportion to its nominal value rather than its number, which is why
+ * capital rather than share count is the weight to value a company by.
+ */
+export interface CapitalClass {
+  kind: "common" | "investment";
+  /** Capital subscribed to this kind, in the filing's currency */
+  capital: number;
+  /** This kind's share of all capital subscribed */
+  weight: number;
+  /** Board tickers of this kind. Empty where the kind does not trade. */
+  tickers: string[];
+  /**
+   * Shares counted against each board ticker of this kind. Kept per ticker
+   * because series of one kind trade apart: Backus's A shares are S/255 and
+   * its B shares S/290, both of them common.
+   */
+  counted: Record<string, number>;
+  /** Shares of this kind */
+  shares: number | null;
+  /**
+   * True where the count was read off capital rather than counted: the
+   * bulletin only counts a class that is listed.
+   */
+  estimated: boolean;
+  /**
+   * Capital over shares. It is not the same for both kinds: Backus's common
+   * shares carry S/10 of par and its investment shares S/1, which is why one
+   * class's count cannot be taken as the other's.
+   */
+  par: number | null;
+}
+
+export interface CapitalStructure {
+  year: number;
+  currency: string;
+  /** Capital subscribed, every kind together */
+  capital: number;
+  classes: CapitalClass[];
+  /** Every share of every kind, the estimated counts included */
+  sharesIssued: number | null;
+  /** Capital in kinds that trade, over all capital */
+  listedWeight: number;
+  /** True where a kind of share the company has issued does not trade */
+  partlyListed: boolean;
+  /**
+   * True where capital over the share count comes to more than S/10.50 a share.
+   * Nothing that trades properly on this board is above S/10 of par: Backus's
+   * voting shares are exactly that and are the dearest of them.
+   *
+   * On its own it means nothing. A company that is closely held and barely
+   * trades really can carry a large par, and several here do: Prima AFP's
+   * shares are S/1,000 each and Sedapal's S/6,486, both of them wholly owned.
+   * In a company that trades regularly it is the signature of a count covering
+   * only the free float, with a parent or the state holding unlisted shares of
+   * the same class. Hidrandina's count comes to S/21 of par against a price of
+   * S/0.95 and it trades a hundred days a year, which is the second case.
+   *
+   * The capital accounts cannot separate one holder of a class from another, so
+   * nothing in the filings settles it. See `screenRow`, which only passes this
+   * on for a company with a real market.
+   */
+  parSuspect: boolean;
+  /** Shares the company holds in itself, as the filing carries it: negative */
+  treasury: number | null;
+}
+
+/**
+ * ALICORI1 and ALICORC1 are one company; ALICORI1 and ALICORI2 one series.
+ * The character before the trailing digits says which kind of share it is.
+ */
+function seriesOf(nemonico: string) {
+  return nemonico.replace(/\d+$/, "");
+}
+
+function kindOf(nemonico: string): CapitalClass["kind"] {
+  return seriesOf(nemonico).slice(-1) === "I" ? "investment" : "common";
+}
+
+/**
+ * Every class of share a company has issued, from its capital accounts.
+ *
+ * This is the fact the rest of the Lima pages turn on. Dozens of companies
+ * here list only their non-voting minority class and leave the common shares
+ * with the founding family, unlisted and uncounted: the bulletin's share count
+ * for Gloria is 39.1m, which is its investment shares alone, while its common
+ * capital is ten times larger. Divide the whole company's equity by the listed
+ * count and price to book comes to a few hundredths, which reads as deep value
+ * and is an artefact of the denominator.
+ *
+ * The capital accounts give the whole picture: common capital and
+ * investment-share capital are filed on separate lines, so the weight of what
+ * trades is `listedWeight` and the rest is the stake nobody can buy. Counts
+ * come from the bulletin for a class that trades, and from capital at the
+ * other class's par for one that does not, which is marked `estimated`
+ * because the two pars need not agree.
+ */
+export function capitalStructure(
+  period: EeffPeriod | null,
+  tickers: string[],
+  bulletin: Record<string, { years: BvlYear[] }>,
+  companyShares: number | null = null,
+): CapitalStructure | null {
+  if (!period) return null;
+  const subscribed: Record<CapitalClass["kind"], number> = {
+    common: period.values.capital ?? 0,
+    investment: period.values.investmentShares ?? 0,
+  };
+  const total = subscribed.common + subscribed.investment;
+  if (total <= 0) return null;
+
+  // What the bulletin counted, per class. A class with several series on the
+  // board is the sum of them: Backus lists four lines of common shares, one of
+  // them only 90,324 shares, so no count here is too small to matter.
+  //
+  // The count must come from the filing's own year. Capital changes: Grupo BVL
+  // reduced its by a fifth in 2023, and a count from a later year read against
+  // an earlier year's capital invents a par value.
+  const countedBy: Record<CapitalClass["kind"], Record<string, number>> = {
+    common: {},
+    investment: {},
+  };
+  const listedBy: Record<CapitalClass["kind"], string[]> = { common: [], investment: [] };
+  for (const ticker of tickers) {
+    const kind = kindOf(ticker);
+    listedBy[kind].push(ticker);
+    const shares = bulletin[ticker]?.years.find((y) => y.year === period.year)?.shares;
+    if (shares) countedBy[kind][ticker] = shares;
+  }
+  const countedTotal = (kind: CapitalClass["kind"]) =>
+    Object.values(countedBy[kind]).reduce((a, b) => a + b, 0);
+
+  const kinds = (["common", "investment"] as const).filter((k) => subscribed[k] > 0);
+  // A count the bulletin's PDF column slipped on reads as an absurd par: Grupo
+  // BVL's 2024 row says 1,736 shares against S/132.9m of capital, which would
+  // be S/76,552 a share. The ceiling is loose because a closely held company
+  // here really can carry a large par: Prima AFP's 96,242 shares are S/1,000
+  // each, and that is the filing agreeing with the bulletin, not a misread.
+  for (const kind of kinds) {
+    const sum = countedTotal(kind);
+    const par = sum > 0 ? subscribed[kind] / sum : 0;
+    if (par < 0.01 || par > 10_000) countedBy[kind] = {};
+  }
+  // A par to read an unlisted class's count off its capital. Taken from the
+  // classes that were counted, and S/1 where none was, which is the par most
+  // of this board was issued at.
+  const pars = kinds
+    .filter((k) => countedTotal(k) > 0)
+    .map((k) => subscribed[k] / countedTotal(k));
+  const fallbackPar = pars.length ? pars.reduce((a, b) => a + b, 0) / pars.length : 1;
+
+  const classes: CapitalClass[] = kinds.map((kind) => {
+    // One class and nothing counted: the company-level count stands in, since
+    // with a single kind of share it is that kind's count
+    const whole = kinds.length === 1 && companyShares ? companyShares : null;
+    const sum = countedTotal(kind);
+    const direct = sum > 0 ? sum : whole;
+    const shares = direct ?? (fallbackPar > 0 ? subscribed[kind] / fallbackPar : null);
+    return {
+      kind,
+      capital: subscribed[kind],
+      weight: subscribed[kind] / total,
+      tickers: listedBy[kind],
+      counted: countedBy[kind],
+      shares,
+      estimated: direct == null,
+      par: shares ? subscribed[kind] / shares : null,
+    };
+  });
+
+  const listedCapital = classes
+    .filter((c) => c.tickers.length)
+    .reduce((n, c) => n + c.capital, 0);
+  const issued = classes.reduce<number | null>(
+    (n, c) => (c.shares == null ? n : (n ?? 0) + c.shares),
+    null,
+  );
+
+  // Judged on the class carrying the most capital, and only where its count was
+  // counted rather than read off capital, since an estimated count sets its own
+  // par and would never flag
+  const biggest = [...classes].sort((a, b) => b.capital - a.capital)[0];
+  return {
+    year: period.year,
+    currency: period.currency,
+    capital: total,
+    classes,
+    sharesIssued: issued,
+    listedWeight: listedCapital / total,
+    partlyListed: listedCapital / total < 0.98,
+    parSuspect: !!biggest && !biggest.estimated && (biggest.par ?? 0) > 10.5,
+    treasury: period.values.treasuryShares ?? null,
+  };
+}
+
+/**
+ * What one class of share is worth at the board's prices.
+ *
+ * Each series of the class goes at its own price, because series of one kind
+ * trade apart: Backus's common shares are listed as four lines, the A series
+ * at S/255 and the B series at S/290. A series that is quoted and has never
+ * printed a trade takes its series' price (BACKUAC2 carries 75.7m shares and
+ * no trade of its own), and whatever the bulletin left uncounted goes at the
+ * class's most traded price.
+ */
+export function classValue(cls: CapitalClass, quotes: Map<string, BvlQuote>) {
+  const lines = cls.tickers
+    .map((t) => quotes.get(t))
+    .filter((q): q is BvlQuote => !!q)
+    .sort((a, b) => b.sessions - a.sessions);
+
+  const priceOf = new Map<string, number>();
+  for (const q of lines) {
+    const key = seriesOf(q.nemonico);
+    if (q.last != null && !priceOf.has(key)) priceOf.set(key, q.last);
+  }
+  const lead =
+    lines.map((q) => priceOf.get(seriesOf(q.nemonico))).find((p): p is number => p != null) ?? null;
+
+  let value: number | null = null;
+  if (lead != null && cls.shares != null) {
+    let sum = 0;
+    let left = cls.shares;
+    for (const [ticker, shares] of Object.entries(cls.counted)) {
+      sum += shares * (priceOf.get(seriesOf(ticker)) ?? lead);
+      left -= shares;
+    }
+    if (left > 0) sum += left * lead;
+    value = sum;
+  }
+  // What to print as the class's price: the series carrying the most shares,
+  // not the most traded one. Backus's B series deals more often but its A
+  // series holds 97% of the voting shares, so S/255 is the figure that
+  // describes the class and S/290 is the one that misleads.
+  let headline = lead;
+  let most = 0;
+  for (const [ticker, shares] of Object.entries(cls.counted)) {
+    const price = priceOf.get(seriesOf(ticker));
+    if (price != null && shares > most) {
+      most = shares;
+      headline = price;
+    }
+  }
+  return { lines, price: headline, prices: [...priceOf], value };
+}
+
 /* ── Screening ─────────────────────────────────── */
+
+/**
+ * The least share of a company's capital that can trade and still carry a
+ * valuation of the whole. Gloria at a tenth is a stretch worth printing;
+ * Buenaventura at a thousandth is not a valuation at all.
+ */
+export const MIN_LISTED_WEIGHT = 0.05;
 
 /** Why a listing cannot be valued, or null where it can. */
 export type ScreenBlock =
@@ -505,8 +794,9 @@ export type ScreenBlock =
   | "not traded recently"
   | "classes quoted in different currencies"
   | "quote and filings in different currencies"
-  | "share count does not reconcile to capital issued"
-  | "listed classes are a minority of capital"
+  | "no capital account filed"
+  | "no share count for the class that trades"
+  | "too little of the capital trades"
   | null;
 
 export interface ScreenRow {
@@ -517,44 +807,67 @@ export interface ScreenRow {
   blocked: ScreenBlock;
   /** Sessions since the board's last, for the most recently traded class */
   stale: number | null;
-  /** Median turnover a day in soles, summed across the issuer's classes */
+  /** Turnover a day in soles averaged over every session, across all classes */
   liquidity: number | null;
+  /** Median turnover on the sessions that did trade: depth, not liquidity */
+  depth: number | null;
   /** Sessions the most active class traded in, over the last year */
   tradedDays1y: number;
+  /** Sessions a year the most active class trades in, over its whole history */
+  tradedDaysAvg: number | null;
   /** True where the newest filing is old enough that the price has moved on */
   staleFilings: boolean;
+  /** What the classes that trade are worth: the part of the company on sale */
   marketCap: number | null;
-  /** Share of issued capital the priced classes account for */
-  coverage: number | null;
+  /**
+   * The whole company at the same value per unit of capital, the unlisted
+   * classes included. Equal to `marketCap` where everything is listed.
+   */
+  companyValue: number | null;
+  /** Share of subscribed capital that trades, 1 where all of it does */
+  listedWeight: number | null;
+  /**
+   * True where the share count may be the free float rather than the company:
+   * the par it implies is high and the shares trade often enough that a high
+   * par is hard to credit. See `CapitalStructure.parSuspect`.
+   */
+  parSuspect: boolean;
   pe: number | null;
   pb: number | null;
   fcfYield: number | null;
   payoutYield: number | null;
 }
 
-/** ALICORI1 and ALICORC1 are one company; ALICORI1 and ALICORI2 one series. */
-function seriesOf(nemonico: string) {
-  return nemonico.replace(/\d+$/, "");
-}
-
 /**
  * One row of the screen: what a listing is worth, and whether that can be
  * said at all.
  *
- * Market capitalisation is the sum over every class the company has issued,
- * each at its own price, because a Lima company often lists several classes
- * at very different prices: Backus's voting shares trade near ten times its
- * non-voting ones. A class that is quoted but never trades takes the price of
- * its own series rather than the company's headline price.
+ * Market capitalisation is the sum over every class that trades, each at its
+ * own price, because a Lima company often lists several classes at very
+ * different prices: Backus's voting shares cost nine times its non-voting ones
+ * a share. Per unit of nominal capital the gap mostly closes, which is what
+ * makes `companyValue` possible: where a class does not trade at all, the
+ * company as a whole is carried at the same value per unit of capital as the
+ * classes that do.
  *
- * A row is blocked rather than guessed. The common cases are a company whose
- * filings are in dollars against a quote in soles, and one whose listed class
- * is a minority of its capital.
+ * It closes to within about an eighth, not exactly. Backus is the one company
+ * here with both kinds on the board, and against S/29.10 a sol of par for the
+ * non-voting class its B series prices at S/29.00 and its A series, which is
+ * 97% of the voting class, at S/25.50. The voting shares being the cheaper per
+ * unit of capital, a company whose only listed line is the non-voting class
+ * will tend to read dearer here than it is.
+ *
+ * That is the one assumption in this function. `listedWeight` says how much of
+ * the company it is applied to, so a reader can see when it is doing no work
+ * (most companies, where everything is listed) and when it is carrying the
+ * whole figure (Gloria, where a tenth of the capital trades).
+ *
+ * A row is still blocked rather than guessed where the filings and the quote
+ * are in different currencies, or where nothing counts the shares.
  */
 export function screenRow(
   issuer: EeffIndexEntry,
   quotes: Map<string, BvlQuote>,
-  bulletin: Record<string, { years: BvlYear[] }>,
   asOf: string | null,
   staleDays = 45,
 ): ScreenRow | null {
@@ -568,13 +881,20 @@ export function screenRow(
     tickers: listed.map((q) => q.nemonico),
     blocked: null,
     stale: null,
-    liquidity: listed.reduce((n, q) => n + (q.turnoverMedian ?? 0), 0) || null,
-    // The busiest class, not the sum: six classes of one company trading on
-    // the same two hundred days is two hundred days, not twelve hundred
+    // Turnover adds across classes, since it is value changing hands in the
+    // same company
+    liquidity: listed.reduce((n, q) => n + (q.turnoverAvg1y ?? 0), 0) || null,
+    depth: listed.reduce((n, q) => n + (q.turnoverMedian ?? 0), 0) || null,
+    // Days, though, take the busiest class rather than the sum: six classes of
+    // one company trading on the same two hundred days is two hundred days,
+    // not twelve hundred
     tradedDays1y: Math.max(...listed.map((q) => q.tradedDays1y)),
+    tradedDaysAvg: Math.max(...listed.map((q) => q.tradedDaysAvg ?? 0)) || null,
     staleFilings: false,
     marketCap: null,
-    coverage: null,
+    companyValue: null,
+    listedWeight: null,
+    parSuspect: false,
     pe: null,
     pb: null,
     fcfYield: null,
@@ -598,34 +918,38 @@ export function screenRow(
   if (!currencies.has(latest.currency)) {
     return { ...base, blocked: "quote and filings in different currencies" };
   }
-  if (!latest.sharesIssued) {
-    return { ...base, blocked: "share count does not reconcile to capital issued" };
-  }
+  const structure = latest.capital;
+  if (!structure) return { ...base, blocked: "no capital account filed" };
+  // A large par is only suspicious in a company with a market. In one that
+  // trades a handful of days a year it is ordinary, and most of the ones this
+  // catches are wholly owned subsidiaries whose par really is S/100 or more.
+  base.parSuspect = structure.parSuspect && (base.tradedDaysAvg ?? 0) >= 60;
 
-  // A price for each series, most traded class first
-  const priceOf = new Map<string, number>();
-  for (const q of [...listed].sort((a, b) => b.sessions - a.sessions)) {
-    if (q.last != null) {
-      const key = seriesOf(q.nemonico);
-      if (!priceOf.has(key)) priceOf.set(key, q.last);
-    }
-  }
-
+  // Each class at the price of its own most traded series: a class quoted in
+  // several series takes the price of the one that actually deals, not the
+  // company's headline price
   let cap = 0;
-  let counted = 0;
-  for (const q of listed) {
-    const years = bulletin[q.nemonico]?.years ?? [];
-    const shares = [...years].reverse().find((y) => y.shares)?.shares ?? null;
-    if (!shares) continue;
-    counted += shares;
-    const price = priceOf.get(seriesOf(q.nemonico));
-    if (price != null) cap += shares * price;
+  let pricedCapital = 0;
+  for (const cls of structure.classes) {
+    const { value } = classValue(cls, quotes);
+    if (value == null) continue;
+    cap += value;
+    pricedCapital += cls.capital;
+  }
+  if (!cap || !pricedCapital) {
+    return { ...base, blocked: "no share count for the class that trades" };
   }
 
-  base.coverage = counted / latest.sharesIssued;
-  if (base.coverage < 0.9 || !cap) {
-    return { ...base, blocked: "listed classes are a minority of capital" };
+  // The whole company at what the traded classes are worth per unit of capital
+  base.listedWeight = pricedCapital / structure.capital;
+  // Below a twentieth the sum stops being a valuation and becomes a twenty-fold
+  // extrapolation off a sliver. Buenaventura's Lima line is a thousandth of its
+  // capital, the common shares being listed in New York instead, and Indeco's
+  // is a thirty-fifth.
+  if (base.listedWeight < MIN_LISTED_WEIGHT) {
+    return { ...base, blocked: "too little of the capital trades" };
   }
+  const value = cap / base.listedWeight;
 
   const payout =
     latest.dividendsPaid == null && latest.buybacks == null
@@ -634,9 +958,10 @@ export function screenRow(
   return {
     ...base,
     marketCap: cap,
-    pe: latest.netIncome && latest.netIncome > 0 ? cap / latest.netIncome : null,
-    pb: latest.equity && latest.equity > 0 ? cap / latest.equity : null,
-    fcfYield: latest.freeCashFlow != null ? latest.freeCashFlow / cap : null,
-    payoutYield: payout != null ? payout / cap : null,
+    companyValue: value,
+    pe: latest.netIncome && latest.netIncome > 0 ? value / latest.netIncome : null,
+    pb: latest.equity && latest.equity > 0 ? value / latest.equity : null,
+    fcfYield: latest.freeCashFlow != null ? latest.freeCashFlow / value : null,
+    payoutYield: payout != null ? payout / value : null,
   };
 }
