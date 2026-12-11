@@ -501,6 +501,11 @@ export function PeruCompany({
               label="Days traded, last year"
               value={sessions1y ? `${quote.tradedDays1y} of ${sessions1y}` : fmtCount(quote.tradedDays1y)}
             />
+            <Stat
+              label="Shares traded, last year"
+              value={fmtCount(quote.volume1y)}
+              hint={`Against ${fmtMoney(quote.turnover1y)} of value, in soles`}
+            />
             <Stat label="Sessions on file" value={fmtCount(quote.sessions)} />
             <Stat label="History since" value={quote.firstDate ?? "—"} />
             <Stat label="Board" value={quote.segment === "RV1" ? "Main (RV1)" : quote.segment === "RV2" ? "Thin (RV2)" : quote.segment} />
@@ -539,10 +544,16 @@ export function PeruCompany({
                     <TableHead className="text-right">Par</TableHead>
                     <TableHead className="text-right">Price</TableHead>
                     <TableHead className="text-right">Value</TableHead>
+                    <TableHead
+                      className="text-right"
+                      title="Shares of this class that changed hands over the last year, and what share of the class that is"
+                    >
+                      Traded, 1y
+                    </TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {classRows.map(({ cls, price, prices, value }) => (
+                  {classRows.map(({ cls, price, prices, value, volume1y, turnedOver }) => (
                     <TableRow key={cls.kind}>
                       <TableCell className="whitespace-nowrap">
                         {cls.kind === "common" ? "Common" : "Investment"}
@@ -597,6 +608,14 @@ export function PeruCompany({
                       <TableCell className="text-right font-mono">
                         {fmtMoney(value, quote.currency)}
                       </TableCell>
+                      <TableCell className="text-right font-mono">
+                        {fmtCount(volume1y)}
+                        {turnedOver != null && (
+                          <span className="ml-1.5 text-xs text-muted-foreground">
+                            {(turnedOver * 100).toFixed(turnedOver < 0.0995 ? 2 : 1)}%
+                          </span>
+                        )}
+                      </TableCell>
                     </TableRow>
                   ))}
                   <TableRow className="border-t-2 font-bold">
@@ -613,6 +632,14 @@ export function PeruCompany({
                     <TableCell />
                     <TableCell className="text-right font-mono">
                       {fmtMoney(listedValue, quote.currency)}
+                    </TableCell>
+                    <TableCell className="text-right font-mono">
+                      {fmtCount(
+                        classRows.reduce<number | null>(
+                          (n, r) => (r.volume1y == null ? n : (n ?? 0) + r.volume1y),
+                          null,
+                        ),
+                      )}
                     </TableCell>
                   </TableRow>
                 </TableBody>

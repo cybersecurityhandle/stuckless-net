@@ -142,6 +142,13 @@ export interface BvlQuote {
   tradedDays1y: number;
   /** Sessions traded a year, averaged over this line's whole history */
   tradedDaysAvg: number | null;
+  /**
+   * Shares and soles that changed hands over the last year. Against the shares
+   * in issue these say how much of a company a year of trading actually moves,
+   * which on this board is often a fraction of a percent.
+   */
+  volume1y: number | null;
+  turnover1y: number | null;
 }
 
 export interface BvlQuotesJson {
@@ -417,6 +424,14 @@ async function main() {
         ? window.reduce((n, b) => n + (b.turnover ?? 0), 0) / sessions1y
         : null,
       tradedDays1y,
+      volume1y: window.reduce<number | null>(
+        (n, b) => (b.volume == null ? n : (n ?? 0) + b.volume),
+        null,
+      ),
+      turnover1y: window.reduce<number | null>(
+        (n, b) => (b.turnover == null ? n : (n ?? 0) + b.turnover),
+        null,
+      ),
       // Over the whole history rather than the last year, so a line that has
       // been listed three months is not read as one that trades four days a
       // year. Years of listing, not years of calendar.

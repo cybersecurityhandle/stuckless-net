@@ -52,6 +52,13 @@ export interface BvlQuote {
   tradedDays1y: number;
   /** Sessions traded a year, averaged over this line's whole history */
   tradedDaysAvg: number | null;
+  /**
+   * Shares and soles that changed hands over the last year. Days traded says
+   * how often a line deals; these say how much, and against the shares in issue
+   * they say what share of a company a year of trading moves.
+   */
+  volume1y: number | null;
+  turnover1y: number | null;
 }
 
 export interface BvlQuotesJson {
@@ -775,7 +782,22 @@ export function classValue(cls: CapitalClass, quotes: Map<string, BvlQuote>) {
       headline = price;
     }
   }
-  return { lines, price: headline, prices: [...priceOf], value };
+  // Shares of this class that changed hands over the last year, across every
+  // series of it. A count, not a value: it answers how many shares, where
+  // "days a year" only answers how often.
+  const volume1y = lines.reduce<number | null>(
+    (n, q) => (q.volume1y == null ? n : (n ?? 0) + q.volume1y),
+    null,
+  );
+  return {
+    lines,
+    price: headline,
+    prices: [...priceOf],
+    value,
+    volume1y,
+    /** That volume as a share of the class, so it reads against the structure */
+    turnedOver: volume1y != null && cls.shares ? volume1y / cls.shares : null,
+  };
 }
 
 /* ── Screening ─────────────────────────────────── */
@@ -815,6 +837,14 @@ export interface ScreenRow {
   tradedDays1y: number;
   /** Sessions a year the most active class trades in, over its whole history */
   tradedDaysAvg: number | null;
+  /** Soles that changed hands over the last year, across every class */
+  turnover1y: number | null;
+  /**
+   * What share of the listed value changed hands over the last year. Days
+   * traded says how often a company deals and this says how much: Ferreycorp
+   * turns over a sixth of itself in a year and Grupo BVL a seven-thousandth.
+   */
+  velocity: number | null;
   /** True where the newest filing is old enough that the price has moved on */
   staleFilings: boolean;
   /** What the classes that trade are worth: the part of the company on sale */
@@ -890,6 +920,8 @@ export function screenRow(
     // not twelve hundred
     tradedDays1y: Math.max(...listed.map((q) => q.tradedDays1y)),
     tradedDaysAvg: Math.max(...listed.map((q) => q.tradedDaysAvg ?? 0)) || null,
+    turnover1y: listed.reduce((n, q) => n + (q.turnover1y ?? 0), 0) || null,
+    velocity: null,
     staleFilings: false,
     marketCap: null,
     companyValue: null,
@@ -950,6 +982,9 @@ export function screenRow(
     return { ...base, blocked: "too little of the capital trades" };
   }
   const value = cap / base.listedWeight;
+  // Against what trades, not against the whole company: it is the float a
+  // holder of the listed class has to deal in
+  base.velocity = base.turnover1y == null ? null : base.turnover1y / cap;
 
   const payout =
     latest.dividendsPaid == null && latest.buybacks == null

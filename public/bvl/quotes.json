@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T01:51:21.616Z",
+ "updated": "2026-12-11T02:14:40.901Z",
  "source": "https://www.bvl.com.pe/",
  "api": "https://dataondemand.bvl.com.pe",
  "asOf": "2026-12-10",
@@ -37,6 +37,8 @@
    "turnoverMedian": 44085.931,
    "turnoverAvg1y": 60290.169620967696,
    "tradedDays1y": 176,
+   "volume1y": 38737307,
+   "turnover1y": 14951962.065999988,
    "tradedDaysAvg": 202.02605982749128
   },
   {
@@ -69,6 +71,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -101,6 +105,8 @@
    "turnoverMedian": 9820.79,
    "turnoverAvg1y": 12321.607431451614,
    "tradedDays1y": 31,
+   "volume1y": 2615413,
+   "turnover1y": 3055758.643,
    "tradedDaysAvg": 55.11722355547351
   },
   {
@@ -133,6 +139,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -165,6 +173,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 4
   },
   {
@@ -197,6 +207,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -229,6 +241,8 @@
    "turnoverMedian": 180905.11,
    "turnoverAvg1y": 474035.5494354838,
    "tradedDays1y": 244,
+   "volume1y": 9890470,
+   "turnover1y": 117560816.25999999,
    "tradedDaysAvg": 244.1590242112986
   },
   {
@@ -261,6 +275,8 @@
    "turnoverMedian": 34000,
    "turnoverAvg1y": 8217.501028225806,
    "tradedDays1y": 47,
+   "volume1y": 199738,
+   "turnover1y": 2037940.2550000001,
    "tradedDaysAvg": 46.319109461966605
   },
   {
@@ -293,6 +309,8 @@
    "turnoverMedian": 25500,
    "turnoverAvg1y": 84.48387096774194,
    "tradedDays1y": 2,
+   "volume1y": 139680,
+   "turnover1y": 20952,
    "tradedDaysAvg": 7.015142690739663
   },
   {
@@ -325,6 +343,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -357,6 +377,8 @@
    "turnoverMedian": 8000,
    "turnoverAvg1y": 399.33419354838713,
    "tradedDays1y": 9,
+   "volume1y": 103100,
+   "turnover1y": 99034.88,
    "tradedDaysAvg": 3.7162162162162162
   },
   {
@@ -389,6 +411,8 @@
    "turnoverMedian": 9000,
    "turnoverAvg1y": 49.69758064516129,
    "tradedDays1y": 2,
+   "volume1y": 7500,
+   "turnover1y": 12325,
    "tradedDaysAvg": 2.2071050642479215
   },
   {
@@ -421,6 +445,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -453,6 +479,8 @@
    "turnoverMedian": 9913.41,
    "turnoverAvg1y": 244.7689112903226,
    "tradedDays1y": 4,
+   "volume1y": 137470,
+   "turnover1y": 60702.69,
    "tradedDaysAvg": 7.641121495327102
   },
   {
@@ -485,6 +513,8 @@
    "turnoverMedian": 50967.331,
    "turnoverAvg1y": 114832.3918346774,
    "tradedDays1y": 224,
+   "volume1y": 89747054,
+   "turnover1y": 28478433.174999997,
    "tradedDaysAvg": 165.86649550706034
   },
   {
@@ -517,6 +547,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -549,6 +581,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -581,6 +615,8 @@
    "turnoverMedian": 16000,
    "turnoverAvg1y": 3681.1613709677417,
    "tradedDays1y": 43,
+   "volume1y": 544920,
+   "turnover1y": 912928.0199999999,
    "tradedDaysAvg": 77.41407829443116
   },
   {
@@ -613,6 +649,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -645,6 +683,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -677,6 +717,8 @@
    "turnoverMedian": 23865,
    "turnoverAvg1y": 10542.585806451612,
    "tradedDays1y": 45,
+   "volume1y": 12153,
+   "turnover1y": 2614561.28,
    "tradedDaysAvg": 24.94289924479646
   },
   {
@@ -709,6 +751,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -741,6 +785,8 @@
    "turnoverMedian": 27300,
    "turnoverAvg1y": 38534.17370967742,
    "tradedDays1y": 67,
+   "volume1y": 41457,
+   "turnover1y": 9556475.08,
    "tradedDaysAvg": 42.32175670709298
   },
   {
@@ -773,6 +819,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -805,6 +853,8 @@
    "turnoverMedian": 97145.61,
    "turnoverAvg1y": 246853.22116935477,
    "tradedDays1y": 236,
+   "volume1y": 2431876,
+   "turnover1y": 61219598.84999999,
    "tradedDaysAvg": 194.58188153310104
   },
   {
@@ -837,6 +887,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -869,6 +921,8 @@
    "turnoverMedian": 88264.4,
    "turnoverAvg1y": 7616.90947580645,
    "tradedDays1y": 16,
+   "volume1y": 848219,
+   "turnover1y": 1888993.5499999996,
    "tradedDaysAvg": 14.655831739961759
   },
   {
@@ -901,6 +955,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -933,6 +989,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -965,6 +1023,8 @@
    "turnoverMedian": 349993.98,
    "turnoverAvg1y": 968513.0058064515,
    "tradedDays1y": 248,
+   "volume1y": 117601112,
+   "turnover1y": 240191225.44,
    "tradedDaysAvg": 242.10618008435725
   },
   {
@@ -997,6 +1057,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -1029,6 +1091,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -1061,6 +1125,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -1093,6 +1159,8 @@
    "turnoverMedian": 6000,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 6.034336583298008
   },
   {
@@ -1125,6 +1193,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -1157,6 +1227,8 @@
    "turnoverMedian": 14787.927,
    "turnoverAvg1y": 298.50545161290324,
    "tradedDays1y": 5,
+   "volume1y": 313740,
+   "turnover1y": 74029.352,
    "tradedDaysAvg": 13.458702064896755
   },
   {
@@ -1189,6 +1261,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -1221,6 +1295,8 @@
    "turnoverMedian": 23846.4,
    "turnoverAvg1y": 71348.81177419353,
    "tradedDays1y": 110,
+   "volume1y": 924852,
+   "turnover1y": 17694505.319999997,
    "tradedDaysAvg": 104.35282220996507
   },
   {
@@ -1253,6 +1329,8 @@
    "turnoverMedian": 37500,
    "turnoverAvg1y": 13441.309596774194,
    "tradedDays1y": 55,
+   "volume1y": 242685,
+   "turnover1y": 3333444.7800000003,
    "tradedDaysAvg": 39.90505162241888
   },
   {
@@ -1285,6 +1363,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -1317,6 +1397,8 @@
    "turnoverMedian": 23951,
    "turnoverAvg1y": 11189.815322580645,
    "tradedDays1y": 56,
+   "volume1y": 43602,
+   "turnover1y": 2775074.2,
    "tradedDaysAvg": 8.618336100350488
   },
   {
@@ -1349,6 +1431,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -1381,6 +1465,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -1413,6 +1499,8 @@
    "turnoverMedian": 32245.6,
    "turnoverAvg1y": 18246.033427419356,
    "tradedDays1y": 121,
+   "volume1y": 129289,
+   "turnover1y": 4525016.29,
    "tradedDaysAvg": 84.06588364837586
   },
   {
@@ -1445,6 +1533,8 @@
    "turnoverMedian": 46376.23,
    "turnoverAvg1y": 77485.78179435483,
    "tradedDays1y": 182,
+   "volume1y": 1947600,
+   "turnover1y": 19216473.884999998,
    "tradedDaysAvg": 228.57706422018347
   },
   {
@@ -1477,6 +1567,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 7.551724137931034
   },
   {
@@ -1509,6 +1601,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 11.154499151103566
   },
   {
@@ -1541,6 +1635,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 4.866666666666666
   },
   {
@@ -1573,6 +1669,8 @@
    "turnoverMedian": 19597,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 10.398860398860398
   },
   {
@@ -1605,6 +1703,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -1637,6 +1737,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -1669,6 +1771,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -1701,6 +1805,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 5.5568910256410255
   },
   {
@@ -1733,6 +1839,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -1765,6 +1873,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -1797,6 +1907,8 @@
    "turnoverMedian": 36410.4,
    "turnoverAvg1y": 598.7129032258064,
    "tradedDays1y": 3,
+   "volume1y": 19036,
+   "turnover1y": 148480.8,
    "tradedDaysAvg": 7.1342144452717795
   },
   {
@@ -1829,6 +1941,8 @@
    "turnoverMedian": 10909.6,
    "turnoverAvg1y": 238.26129032258063,
    "tradedDays1y": 6,
+   "volume1y": 73861,
+   "turnover1y": 59088.799999999996,
    "tradedDaysAvg": 10.659412202380953
   },
   {
@@ -1861,6 +1975,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -1893,6 +2009,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -1925,6 +2043,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -1957,6 +2077,8 @@
    "turnoverMedian": 17600,
    "turnoverAvg1y": 784.2932258064516,
    "tradedDays1y": 10,
+   "volume1y": 50675,
+   "turnover1y": 194504.72,
    "tradedDaysAvg": 17.416450055699965
   },
   {
@@ -1989,6 +2111,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -2021,6 +2145,8 @@
    "turnoverMedian": 66500,
    "turnoverAvg1y": 32439.175487903216,
    "tradedDays1y": 44,
+   "volume1y": 3970192,
+   "turnover1y": 8044915.520999998,
    "tradedDaysAvg": 87.73136246786632
   },
   {
@@ -2053,6 +2179,8 @@
    "turnoverMedian": 87835.45,
    "turnoverAvg1y": 169778.26023387094,
    "tradedDays1y": 233,
+   "volume1y": 29723548,
+   "turnover1y": 42105008.537999995,
    "tradedDaysAvg": 230.1247019988997
   },
   {
@@ -2085,6 +2213,8 @@
    "turnoverMedian": 16280,
    "turnoverAvg1y": 6801.486834677418,
    "tradedDays1y": 57,
+   "volume1y": 257467,
+   "turnover1y": 1686768.7349999996,
    "tradedDaysAvg": 30.718485850790152
   },
   {
@@ -2117,6 +2247,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 4
   },
   {
@@ -2149,6 +2281,8 @@
    "turnoverMedian": 40444.7,
    "turnoverAvg1y": 1036.2860483870968,
    "tradedDays1y": 5,
+   "volume1y": 135134,
+   "turnover1y": 256998.94,
    "tradedDaysAvg": 10.680142952870225
   },
   {
@@ -2181,6 +2315,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -2213,6 +2349,8 @@
    "turnoverMedian": 166966.21,
    "turnoverAvg1y": 296386.78277822584,
    "tradedDays1y": 248,
+   "volume1y": 11606196,
+   "turnover1y": 73503922.12900001,
    "tradedDaysAvg": 217.80854575463047
   },
   {
@@ -2245,6 +2383,8 @@
    "turnoverMedian": 19108.34,
    "turnoverAvg1y": 103.72362903225806,
    "tradedDays1y": 2,
+   "volume1y": 29911,
+   "turnover1y": 25723.46,
    "tradedDaysAvg": 1.370824273571852
   },
   {
@@ -2277,6 +2417,8 @@
    "turnoverMedian": 6225.6,
    "turnoverAvg1y": 11.312903225806451,
    "tradedDays1y": 1,
+   "volume1y": 3507,
+   "turnover1y": 2805.6,
    "tradedDaysAvg": 2.8979473276529824
   },
   {
@@ -2309,6 +2451,8 @@
    "turnoverMedian": 14545.02,
    "turnoverAvg1y": 1962.2128064516128,
    "tradedDays1y": 23,
+   "volume1y": 7836394,
+   "turnover1y": 486628.77599999995,
    "tradedDaysAvg": 74.95535714285714
   },
   {
@@ -2341,6 +2485,8 @@
    "turnoverMedian": 286107.72155,
    "turnoverAvg1y": 2197594.92575734,
    "tradedDays1y": 241,
+   "volume1y": 2921490,
+   "turnover1y": 545003541.5878204,
    "tradedDaysAvg": 235.07793874931232
   },
   {
@@ -2373,6 +2519,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -2405,6 +2553,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 7.525773195876289
   },
   {
@@ -2437,6 +2587,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 5.703125
   },
   {
@@ -2469,6 +2621,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -2501,6 +2655,8 @@
    "turnoverMedian": 17400,
    "turnoverAvg1y": 246.17379032258063,
    "tradedDays1y": 4,
+   "volume1y": 13415,
+   "turnover1y": 61051.1,
    "tradedDaysAvg": 12.69624255952381
   },
   {
@@ -2533,6 +2689,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -2565,6 +2723,8 @@
    "turnoverMedian": 14800,
    "turnoverAvg1y": 4231.66545967742,
    "tradedDays1y": 34,
+   "volume1y": 3054189,
+   "turnover1y": 1049453.034,
    "tradedDaysAvg": 31.1313598519889
   },
   {
@@ -2597,6 +2757,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -2629,6 +2791,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -2661,6 +2825,8 @@
    "turnoverMedian": 185066.6,
    "turnoverAvg1y": 698320.8638588705,
    "tradedDays1y": 243,
+   "volume1y": 37765259,
+   "turnover1y": 173183574.23699987,
    "tradedDaysAvg": 170.3894440174225
   },
   {
@@ -2693,6 +2859,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 4.458851264466352
   },
   {
@@ -2725,6 +2893,8 @@
    "turnoverMedian": 7008,
    "turnoverAvg1y": 85.43548387096774,
    "tradedDays1y": 3,
+   "volume1y": 79200,
+   "turnover1y": 21188,
    "tradedDaysAvg": 5.8140396369698095
   },
   {
@@ -2757,6 +2927,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -2789,6 +2961,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 0.5660669975186104
   },
   {
@@ -2821,6 +2995,8 @@
    "turnoverMedian": 11512.8,
    "turnoverAvg1y": 59.44516129032258,
    "tradedDays1y": 2,
+   "volume1y": 7084,
+   "turnover1y": 14742.4,
    "tradedDaysAvg": 9.419354838709678
   },
   {
@@ -2853,6 +3029,8 @@
    "turnoverMedian": 19130.11672,
    "turnoverAvg1y": 610811.6357018345,
    "tradedDays1y": 239,
+   "volume1y": 1845400,
+   "turnover1y": 151481285.65405494,
    "tradedDaysAvg": 214.5419847328244
   },
   {
@@ -2885,6 +3063,8 @@
    "turnoverMedian": 10639.13,
    "turnoverAvg1y": 557057.2315725809,
    "tradedDays1y": 227,
+   "volume1y": 1250107,
+   "turnover1y": 138150193.43000007,
    "tradedDaysAvg": 224.9349593495935
   },
   {
@@ -2917,6 +3097,8 @@
    "turnoverMedian": 10710,
    "turnoverAvg1y": 457.9683870967742,
    "tradedDays1y": 10,
+   "volume1y": 166408,
+   "turnover1y": 113576.16,
    "tradedDaysAvg": 12.151002391024463
   },
   {
@@ -2949,6 +3131,8 @@
    "turnoverMedian": 39190.35,
    "turnoverAvg1y": 4153.2258870967735,
    "tradedDays1y": 28,
+   "volume1y": 394711,
+   "turnover1y": 1030000.0199999999,
    "tradedDaysAvg": 37.02995772835876
   },
   {
@@ -2981,6 +3165,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -3013,6 +3199,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -3045,6 +3233,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 0.9120439780109946
   },
   {
@@ -3077,6 +3267,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 2.802303262955854
   },
   {
@@ -3109,6 +3301,8 @@
    "turnoverMedian": 678835.48,
    "turnoverAvg1y": 2932676.943721774,
    "tradedDays1y": 248,
+   "volume1y": 178591978,
+   "turnover1y": 727303882.043,
    "tradedDaysAvg": 247.32715936181918
   },
   {
@@ -3141,6 +3335,8 @@
    "turnoverMedian": 10888.9875,
    "turnoverAvg1y": 2334.7449128225812,
    "tradedDays1y": 36,
+   "volume1y": 3374,
+   "turnover1y": 579016.7383800001,
    "tradedDaysAvg": 14.880506091846298
   },
   {
@@ -3173,6 +3369,8 @@
    "turnoverMedian": 39191.32987,
    "turnoverAvg1y": 81304.58706376214,
    "tradedDays1y": 224,
+   "volume1y": 885577,
+   "turnover1y": 20163537.59181301,
    "tradedDaysAvg": 72.14087919695396
   },
   {
@@ -3205,6 +3403,8 @@
    "turnoverMedian": 241379.48172,
    "turnoverAvg1y": 343138.96017739916,
    "tradedDays1y": 208,
+   "volume1y": 193216,
+   "turnover1y": 85098462.12399499,
    "tradedDaysAvg": 179.85173501577287
   },
   {
@@ -3237,6 +3437,8 @@
    "turnoverMedian": 299939.305725,
    "turnoverAvg1y": 502051.0333677216,
    "tradedDays1y": 235,
+   "volume1y": 314509,
+   "turnover1y": 124508656.27519496,
    "tradedDaysAvg": 216.91016781836132
   },
   {
@@ -3269,6 +3471,8 @@
    "turnoverMedian": 291040.14358,
    "turnoverAvg1y": 569617.8892930041,
    "tradedDays1y": 227,
+   "volume1y": 388357,
+   "turnover1y": 141265236.544665,
    "tradedDaysAvg": 218.86405959031657
   },
   {
@@ -3301,6 +3505,8 @@
    "turnoverMedian": 465715.88024,
    "turnoverAvg1y": 1063109.007124053,
    "tradedDays1y": 229,
+   "volume1y": 748429,
+   "turnover1y": 263651033.76676518,
    "tradedDaysAvg": 223.0071599045346
   },
   {
@@ -3333,6 +3539,8 @@
    "turnoverMedian": 773639.12944,
    "turnoverAvg1y": 794343.2373567941,
    "tradedDays1y": 71,
+   "volume1y": 571868,
+   "turnover1y": 196997122.86448494,
    "tradedDaysAvg": 176.2925170068027
   },
   {
@@ -3365,6 +3573,8 @@
    "turnoverMedian": 304822.478125,
    "turnoverAvg1y": 456870.2351775,
    "tradedDays1y": 174,
+   "volume1y": 73572,
+   "turnover1y": 113303818.32402,
    "tradedDaysAvg": 104.898934215362
   },
   {
@@ -3397,6 +3607,8 @@
    "turnoverMedian": 119575.0256,
    "turnoverAvg1y": 198182.73217737902,
    "tradedDays1y": 114,
+   "volume1y": 30965,
+   "turnover1y": 49149317.57999,
    "tradedDaysAvg": 68.4078678790128
   },
   {
@@ -3429,6 +3641,8 @@
    "turnoverMedian": 137902.5681,
    "turnoverAvg1y": 4531.502201794355,
    "tradedDays1y": 9,
+   "volume1y": 1719,
+   "turnover1y": 1123812.546045,
    "tradedDaysAvg": 7.884654575096801
   },
   {
@@ -3461,6 +3675,8 @@
    "turnoverMedian": 116802.77544,
    "turnoverAvg1y": 155329.75981266142,
    "tradedDays1y": 135,
+   "volume1y": 74011,
+   "turnover1y": 38521780.43354003,
    "tradedDaysAvg": 126.07281931464173
   },
   {
@@ -3493,6 +3709,8 @@
    "turnoverMedian": 373463.6512,
    "turnoverAvg1y": 804070.9532625198,
    "tradedDays1y": 169,
+   "volume1y": 411821,
+   "turnover1y": 199409596.4091049,
    "tradedDaysAvg": 106.15471869328495
   },
   {
@@ -3525,6 +3743,8 @@
    "turnoverMedian": 232579.61532,
    "turnoverAvg1y": 322887.4199844155,
    "tradedDays1y": 197,
+   "volume1y": 179006,
+   "turnover1y": 80076080.15613505,
    "tradedDaysAvg": 171.82811577082103
   },
   {
@@ -3557,6 +3777,8 @@
    "turnoverMedian": 371855.77374,
    "turnoverAvg1y": 492323.8383419353,
    "tradedDays1y": 75,
+   "volume1y": 8449248,
+   "turnover1y": 122096311.90879996,
    "tradedDaysAvg": 85.30291903800257
   },
   {
@@ -3589,6 +3811,8 @@
    "turnoverMedian": 346527.26584,
    "turnoverAvg1y": 781175.0243200603,
    "tradedDays1y": 66,
+   "volume1y": 150729,
+   "turnover1y": 193731406.03137496,
    "tradedDaysAvg": 75.250092284976
   },
   {
@@ -3621,6 +3845,8 @@
    "turnoverMedian": 20034.76,
    "turnoverAvg1y": 427000.0958467741,
    "tradedDays1y": 160,
+   "volume1y": 730966,
+   "turnover1y": 105896023.76999998,
    "tradedDaysAvg": 163.68832437713726
   },
   {
@@ -3653,6 +3879,8 @@
    "turnoverMedian": 9332.82,
    "turnoverAvg1y": 109111.27612903228,
    "tradedDays1y": 245,
+   "volume1y": 218606,
+   "turnover1y": 27059596.480000004,
    "tradedDaysAvg": 247.1875
   },
   {
@@ -3685,6 +3913,8 @@
    "turnoverMedian": 6786.45,
    "turnoverAvg1y": 211837.6771370968,
    "tradedDays1y": 244,
+   "volume1y": 437353,
+   "turnover1y": 52535743.93000001,
    "tradedDaysAvg": 245.9782608695652
   },
   {
@@ -3717,6 +3947,8 @@
    "turnoverMedian": 34943.32,
    "turnoverAvg1y": 310701.49137096736,
    "tradedDays1y": 221,
+   "volume1y": 653100,
+   "turnover1y": 77053969.85999991,
    "tradedDaysAvg": 226.14948453608247
   },
   {
@@ -3749,6 +3981,8 @@
    "turnoverMedian": 20844.9,
    "turnoverAvg1y": 111650.57387096778,
    "tradedDays1y": 247,
+   "volume1y": 238821,
+   "turnover1y": 27689342.32000001,
    "tradedDaysAvg": 248.05432372505544
   },
   {
@@ -3781,6 +4015,8 @@
    "turnoverMedian": 38737.16,
    "turnoverAvg1y": 386741.52891129017,
    "tradedDays1y": 225,
+   "volume1y": 844087,
+   "turnover1y": 95911899.16999996,
    "tradedDaysAvg": 223.66541353383457
   },
   {
@@ -3813,6 +4049,8 @@
    "turnoverMedian": 29967.18,
    "turnoverAvg1y": 171643.47036290326,
    "tradedDays1y": 244,
+   "volume1y": 378220,
+   "turnover1y": 42567580.650000006,
    "tradedDaysAvg": 244.86180904522615
   },
   {
@@ -3845,6 +4083,8 @@
    "turnoverMedian": 14913.31,
    "turnoverAvg1y": 68468.58342741939,
    "tradedDays1y": 244,
+   "volume1y": 150700,
+   "turnover1y": 16980208.69000001,
    "tradedDaysAvg": 244.13907284768214
   },
   {
@@ -3877,6 +4117,8 @@
    "turnoverMedian": 128604,
    "turnoverAvg1y": 174130.70810483876,
    "tradedDays1y": 189,
+   "volume1y": 389650,
+   "turnover1y": 43184415.610000014,
    "tradedDaysAvg": 188.64568081991214
   },
   {
@@ -3909,6 +4151,8 @@
    "turnoverMedian": 70085.2,
    "turnoverAvg1y": 154128.217782258,
    "tradedDays1y": 153,
+   "volume1y": 348131,
+   "turnover1y": 38223798.00999998,
    "tradedDaysAvg": 150.4923076923077
   },
   {
@@ -3941,6 +4185,8 @@
    "turnoverMedian": 30120.52,
    "turnoverAvg1y": 296912.9170564515,
    "tradedDays1y": 195,
+   "volume1y": 677395,
+   "turnover1y": 73634403.42999998,
    "tradedDaysAvg": 149.53225806451613
   },
   {
@@ -3973,6 +4219,8 @@
    "turnoverMedian": 119839.8,
    "turnoverAvg1y": 366145.72895161295,
    "tradedDays1y": 230,
+   "volume1y": 874638,
+   "turnover1y": 90804140.78000002,
    "tradedDaysAvg": 227.80742459396754
   },
   {
@@ -4005,6 +4253,8 @@
    "turnoverMedian": 799770,
    "turnoverAvg1y": 577184.3486693548,
    "tradedDays1y": 82,
+   "volume1y": 1397072,
+   "turnover1y": 143141718.47,
    "tradedDaysAvg": 161.78378378378378
   },
   {
@@ -4037,6 +4287,8 @@
    "turnoverMedian": 1150419,
    "turnoverAvg1y": 605009.3934274194,
    "tradedDays1y": 56,
+   "volume1y": 1477695,
+   "turnover1y": 150042329.57,
    "tradedDaysAvg": 139.04761904761904
   },
   {
@@ -4069,6 +4321,8 @@
    "turnoverMedian": 1254096.2,
    "turnoverAvg1y": 591742.8397580644,
    "tradedDays1y": 51,
+   "volume1y": 1453176,
+   "turnover1y": 146752224.25999996,
    "tradedDaysAvg": 152.58196721311475
   },
   {
@@ -4101,6 +4355,8 @@
    "turnoverMedian": 977342.64,
    "turnoverAvg1y": 117942.46887096774,
    "tradedDays1y": 17,
+   "volume1y": 291454,
+   "turnover1y": 29249732.28,
    "tradedDaysAvg": 68
   },
   {
@@ -4133,6 +4389,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 5.090530951798385
   },
   {
@@ -4165,6 +4423,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 4
   },
   {
@@ -4197,6 +4457,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -4229,6 +4491,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -4261,6 +4525,8 @@
    "turnoverMedian": 678902.994,
    "turnoverAvg1y": 2737.512072580645,
    "tradedDays1y": 1,
+   "volume1y": 200,
+   "turnover1y": 678902.994,
    "tradedDaysAvg": 4
   },
   {
@@ -4293,6 +4559,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -4325,6 +4593,8 @@
    "turnoverMedian": 7999.2,
    "turnoverAvg1y": 32.25483870967742,
    "tradedDays1y": 1,
+   "volume1y": 8888,
+   "turnover1y": 7999.2,
    "tradedDaysAvg": 15.931240657698055
   },
   {
@@ -4357,6 +4627,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -4389,6 +4661,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 1.1748927038626609
   },
   {
@@ -4421,6 +4695,8 @@
    "turnoverMedian": 837500,
    "turnoverAvg1y": 3377.016129032258,
    "tradedDays1y": 1,
+   "volume1y": 83750,
+   "turnover1y": 837500,
    "tradedDaysAvg": 4
   },
   {
@@ -4453,6 +4729,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 0.6990424076607388
   },
   {
@@ -4485,6 +4763,8 @@
    "turnoverMedian": 21877,
    "turnoverAvg1y": 229.41056451612903,
    "tradedDays1y": 2,
+   "volume1y": 34862,
+   "turnover1y": 56893.82,
    "tradedDaysAvg": 9.121544869367664
   },
   {
@@ -4517,6 +4797,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -4549,6 +4831,8 @@
    "turnoverMedian": 10621,
    "turnoverAvg1y": 186.71903225806452,
    "tradedDays1y": 4,
+   "volume1y": 19447,
+   "turnover1y": 46306.32,
    "tradedDaysAvg": 49.836003051106026
   },
   {
@@ -4581,6 +4865,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 8.826858759969127
   },
   {
@@ -4613,6 +4899,8 @@
    "turnoverMedian": 20051.5,
    "turnoverAvg1y": 9320.414233870966,
    "tradedDays1y": 73,
+   "volume1y": 242636,
+   "turnover1y": 2311462.7299999995,
    "tradedDaysAvg": 43.32782065417126
   },
   {
@@ -4645,6 +4933,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -4677,6 +4967,8 @@
    "turnoverMedian": 562108,
    "turnoverAvg1y": 5337.899193548387,
    "tradedDays1y": 4,
+   "volume1y": 661397,
+   "turnover1y": 1323799,
    "tradedDaysAvg": 2.0866681911731075
   },
   {
@@ -4709,6 +5001,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -4741,6 +5035,8 @@
    "turnoverMedian": 10725,
    "turnoverAvg1y": 685.7071774193548,
    "tradedDays1y": 18,
+   "volume1y": 19099,
+   "turnover1y": 170055.38,
    "tradedDaysAvg": 7.5200305227012585
   },
   {
@@ -4773,6 +5069,8 @@
    "turnoverMedian": 20936.73,
    "turnoverAvg1y": 10190.464616935482,
    "tradedDays1y": 99,
+   "volume1y": 2079441,
+   "turnover1y": 2527235.2249999996,
    "tradedDaysAvg": 102.25628786487975
   },
   {
@@ -4805,6 +5103,8 @@
    "turnoverMedian": 13023861,
    "turnoverAvg1y": 52897.752822580645,
    "tradedDays1y": 2,
+   "volume1y": 8315859,
+   "turnover1y": 13118642.7,
    "tradedDaysAvg": 6.785714285714286
   },
   {
@@ -4837,6 +5137,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -4869,6 +5171,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 2.0256136606189967
   },
   {
@@ -4901,6 +5205,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -4933,6 +5239,8 @@
    "turnoverMedian": 10250.1,
    "turnoverAvg1y": 31.572580645161292,
    "tradedDays1y": 1,
+   "volume1y": 8700,
+   "turnover1y": 7830,
    "tradedDaysAvg": 0.8346036585365854
   },
   {
@@ -4965,6 +5273,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -4997,6 +5307,8 @@
    "turnoverMedian": 7150,
    "turnoverAvg1y": 133.93548387096774,
    "tradedDays1y": 5,
+   "volume1y": 5600,
+   "turnover1y": 33216,
    "tradedDaysAvg": 4.9324324324324325
   },
   {
@@ -5029,6 +5341,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -5061,6 +5375,8 @@
    "turnoverMedian": 882662.9728,
    "turnoverAvg1y": 6542010.043049737,
    "tradedDays1y": 248,
+   "volume1y": 14855977,
+   "turnover1y": 1622418490.6763349,
    "tradedDaysAvg": 228.29244736333783
   },
   {
@@ -5093,6 +5409,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -5125,6 +5443,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -5157,6 +5477,8 @@
    "turnoverMedian": 19293.24,
    "turnoverAvg1y": 6108.688358870969,
    "tradedDays1y": 67,
+   "volume1y": 784546,
+   "turnover1y": 1514954.7130000002,
    "tradedDaysAvg": 61.82913371344492
   },
   {
@@ -5189,6 +5511,8 @@
    "turnoverMedian": 9558.9,
    "turnoverAvg1y": 1250.8270201612904,
    "tradedDays1y": 25,
+   "volume1y": 2248510,
+   "turnover1y": 310205.101,
    "tradedDaysAvg": 29.842767295597486
   },
   {
@@ -5221,6 +5545,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -5253,6 +5579,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -5285,6 +5613,8 @@
    "turnoverMedian": 24360,
    "turnoverAvg1y": 2500.0980887096775,
    "tradedDays1y": 17,
+   "volume1y": 624664,
+   "turnover1y": 620024.326,
    "tradedDaysAvg": 44.64606638547588
   },
   {
@@ -5317,6 +5647,8 @@
    "turnoverMedian": 5500,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 4
   },
   {
@@ -5349,6 +5681,8 @@
    "turnoverMedian": 19896,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 1.2207357859531773
   },
   {
@@ -5381,6 +5715,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -5413,6 +5749,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 0.525368837711407
   },
   {
@@ -5445,6 +5783,8 @@
    "turnoverMedian": 9492.75,
    "turnoverAvg1y": 110.61312096774193,
    "tradedDays1y": 3,
+   "volume1y": 204337,
+   "turnover1y": 27432.054,
    "tradedDaysAvg": 1.2146422628951747
   },
   {
@@ -5477,6 +5817,8 @@
    "turnoverMedian": 17193.72,
    "turnoverAvg1y": 3530.2830645161275,
    "tradedDays1y": 47,
+   "volume1y": 559923,
+   "turnover1y": 875510.1999999996,
    "tradedDaysAvg": 74.87179487179488
   },
   {
@@ -5509,6 +5851,8 @@
    "turnoverMedian": 86271.318,
    "turnoverAvg1y": 140370.08571774195,
    "tradedDays1y": 235,
+   "volume1y": 241791079,
+   "turnover1y": 34811781.258,
    "tradedDaysAvg": 237.95797413793102
   },
   {
@@ -5541,6 +5885,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 12
   },
   {
@@ -5573,6 +5919,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -5605,6 +5953,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 2.065579227696405
   },
   {
@@ -5637,6 +5987,8 @@
    "turnoverMedian": 23900,
    "turnoverAvg1y": 15822.66439516129,
    "tradedDays1y": 24,
+   "volume1y": 209783,
+   "turnover1y": 3924020.77,
    "tradedDaysAvg": 30.14314553129015
   },
   {
@@ -5669,6 +6021,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -5701,6 +6055,8 @@
    "turnoverMedian": 45098,
    "turnoverAvg1y": 43635.89919354839,
    "tradedDays1y": 96,
+   "volume1y": 35974,
+   "turnover1y": 10821703,
    "tradedDaysAvg": 60.118435549026806
   },
   {
@@ -5733,6 +6089,8 @@
    "turnoverMedian": 22974.1,
    "turnoverAvg1y": 21152.968870967754,
    "tradedDays1y": 136,
+   "volume1y": 402994,
+   "turnover1y": 5245936.280000003,
    "tradedDaysAvg": 203.18690388848128
   },
   {
@@ -5765,6 +6123,8 @@
    "turnoverMedian": 371920.052,
    "turnoverAvg1y": 1536.7013790322583,
    "tradedDays1y": 2,
+   "volume1y": 166248,
+   "turnover1y": 381101.94200000004,
    "tradedDaysAvg": 1.2305675220078667
   },
   {
@@ -5797,6 +6157,8 @@
    "turnoverMedian": 37000,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 1.2284392090870846
   },
   {
@@ -5829,6 +6191,8 @@
    "turnoverMedian": 11599.2,
    "turnoverAvg1y": 2903.265322580645,
    "tradedDays1y": 20,
+   "volume1y": 161570,
+   "turnover1y": 720009.7999999999,
    "tradedDaysAvg": 12.565353460972018
   },
   {
@@ -5861,6 +6225,8 @@
    "turnoverMedian": 10250,
    "turnoverAvg1y": 2236.0262096774195,
    "tradedDays1y": 4,
+   "volume1y": 13574,
+   "turnover1y": 554534.5,
    "tradedDaysAvg": 5.1216089803554725
   },
   {
@@ -5893,6 +6259,8 @@
    "turnoverMedian": 42000,
    "turnoverAvg1y": 56607.30463709678,
    "tradedDays1y": 81,
+   "volume1y": 445433,
+   "turnover1y": 14038611.55,
    "tradedDaysAvg": 106.19279544201433
   },
   {
@@ -5925,6 +6293,8 @@
    "turnoverMedian": 1263912.385,
    "turnoverAvg1y": 3941920.9518669364,
    "tradedDays1y": 248,
+   "volume1y": 151738135,
+   "turnover1y": 977596396.0630002,
    "tradedDaysAvg": 227.38034109664406
   },
   {
@@ -5957,6 +6327,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -5989,6 +6361,8 @@
    "turnoverMedian": 21060.96,
    "turnoverAvg1y": 124.21354838709676,
    "tradedDays1y": 2,
+   "volume1y": 38128,
+   "turnover1y": 30804.96,
    "tradedDaysAvg": 8.189332808502263
   },
   {
@@ -6021,6 +6395,8 @@
    "turnoverMedian": 9625,
    "turnoverAvg1y": 1109.3591693548385,
    "tradedDays1y": 21,
+   "volume1y": 612139,
+   "turnover1y": 275121.07399999996,
    "tradedDaysAvg": 84.98347410943812
   },
   {
@@ -6053,6 +6429,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -6085,6 +6463,8 @@
    "turnoverMedian": 357654.15,
    "turnoverAvg1y": 1038238.8893024193,
    "tradedDays1y": 247,
+   "volume1y": 73060173,
+   "turnover1y": 257483244.547,
    "tradedDaysAvg": 178.4161775495231
   },
   {
@@ -6117,6 +6497,8 @@
    "turnoverMedian": 19402.2,
    "turnoverAvg1y": 8753.65012096774,
    "tradedDays1y": 72,
+   "volume1y": 657209,
+   "turnover1y": 2170905.2299999995,
    "tradedDaysAvg": 49.77577651167065
   },
   {
@@ -6149,6 +6531,8 @@
    "turnoverMedian": 106863.7,
    "turnoverAvg1y": 201041.61743145154,
    "tradedDays1y": 243,
+   "volume1y": 18200202,
+   "turnover1y": 49858321.12299998,
    "tradedDaysAvg": 199.602053915276
   },
   {
@@ -6181,6 +6565,8 @@
    "turnoverMedian": 17280,
    "turnoverAvg1y": 271.4852016129032,
    "tradedDays1y": 3,
+   "volume1y": 1694,
+   "turnover1y": 67328.33,
    "tradedDaysAvg": 1.8704245973645681
   },
   {
@@ -6213,6 +6599,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -6245,6 +6633,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 5.283254304966309
   },
   {
@@ -6277,6 +6667,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -6309,6 +6701,8 @@
    "turnoverMedian": 17510.46,
    "turnoverAvg1y": 1086.9968548387096,
    "tradedDays1y": 9,
+   "volume1y": 14677,
+   "turnover1y": 269575.22,
    "tradedDaysAvg": 10.35313154387969
   },
   {
@@ -6341,6 +6735,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -6373,6 +6769,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 12.724022346368715
   },
   {
@@ -6405,6 +6803,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 3.6599817684594345
   },
   {
@@ -6437,6 +6837,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 1.7622208811104405
   },
   {
@@ -6469,6 +6871,8 @@
    "turnoverMedian": 31569.36,
    "turnoverAvg1y": 27759.290766129012,
    "tradedDays1y": 159,
+   "volume1y": 5164889,
+   "turnover1y": 6884304.109999995,
    "tradedDaysAvg": 166.42660550458714
   },
   {
@@ -6501,6 +6905,8 @@
    "turnoverMedian": 47846.71,
    "turnoverAvg1y": 60683.0258427419,
    "tradedDays1y": 166,
+   "volume1y": 1575447,
+   "turnover1y": 15049390.408999993,
    "tradedDaysAvg": 72.31512141280353
   },
   {
@@ -6533,6 +6939,8 @@
    "turnoverMedian": 30576.249,
    "turnoverAvg1y": 25135.73108467742,
    "tradedDays1y": 120,
+   "volume1y": 22759987,
+   "turnover1y": 6233661.309,
    "tradedDaysAvg": 118.60825688073395
   },
   {
@@ -6565,6 +6973,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -6597,6 +7007,8 @@
    "turnoverMedian": 12000,
    "turnoverAvg1y": 28.608870967741936,
    "tradedDays1y": 1,
+   "volume1y": 13750,
+   "turnover1y": 7095,
    "tradedDaysAvg": 19.914154902708887
   },
   {
@@ -6629,6 +7041,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -6661,6 +7075,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -6693,6 +7109,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 4
   },
   {
@@ -6725,6 +7143,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -6757,6 +7177,8 @@
    "turnoverMedian": 17550,
    "turnoverAvg1y": 60.335887096774194,
    "tradedDays1y": 1,
+   "volume1y": 24530,
+   "turnover1y": 14963.3,
    "tradedDaysAvg": 5.715104067214054
   },
   {
@@ -6789,6 +7211,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -6821,6 +7245,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -6853,6 +7279,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -6885,6 +7313,8 @@
    "turnoverMedian": 60903.7,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 6.298274445357436
   },
   {
@@ -6917,6 +7347,8 @@
    "turnoverMedian": 39000,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 10.60696619950536
   },
   {
@@ -6949,6 +7381,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -6981,6 +7415,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -7013,6 +7449,8 @@
    "turnoverMedian": 7299.6,
    "turnoverAvg1y": 89.91774193548386,
    "tradedDays1y": 3,
+   "volume1y": 32166,
+   "turnover1y": 22299.6,
    "tradedDaysAvg": 4.838098844915735
   },
   {
@@ -7045,6 +7483,8 @@
    "turnoverMedian": 26000,
    "turnoverAvg1y": 67778.94262096773,
    "tradedDays1y": 58,
+   "volume1y": 12050569,
+   "turnover1y": 16809177.77,
    "tradedDaysAvg": 57.34431194397123
   },
   {
@@ -7077,6 +7517,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 4
   },
   {
@@ -7109,6 +7551,8 @@
    "turnoverMedian": 9164.74,
    "turnoverAvg1y": 106.72879032258064,
    "tradedDays1y": 3,
+   "volume1y": 3476,
+   "turnover1y": 26468.739999999998,
    "tradedDaysAvg": 12.193613879660392
   },
   {
@@ -7141,6 +7585,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -7173,6 +7619,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -7205,6 +7653,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -7237,6 +7687,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -7269,6 +7721,8 @@
    "turnoverMedian": 15923.6,
    "turnoverAvg1y": 4851.787338709676,
    "tradedDays1y": 61,
+   "volume1y": 68935,
+   "turnover1y": 1203243.2599999998,
    "tradedDaysAvg": 105.25238619676945
   },
   {
@@ -7301,6 +7755,8 @@
    "turnoverMedian": 18000,
    "turnoverAvg1y": 907.1787096774194,
    "tradedDays1y": 9,
+   "volume1y": 76010,
+   "turnover1y": 224980.32,
    "tradedDaysAvg": 2.493358633776091
   },
   {
@@ -7333,6 +7789,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -7365,6 +7823,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 4
   },
   {
@@ -7397,6 +7857,8 @@
    "turnoverMedian": 15003.7,
    "turnoverAvg1y": 3658.4269354838707,
    "tradedDays1y": 44,
+   "volume1y": 33893,
+   "turnover1y": 907289.8799999999,
    "tradedDaysAvg": 18.71605188488042
   },
   {
@@ -7429,6 +7891,8 @@
    "turnoverMedian": 56447.6,
    "turnoverAvg1y": 73980.43800806448,
    "tradedDays1y": 227,
+   "volume1y": 7274366,
+   "turnover1y": 18347148.62599999,
    "tradedDaysAvg": 204.5044962378418
   },
   {
@@ -7461,6 +7925,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -7493,6 +7959,8 @@
    "turnoverMedian": 13568,
    "turnoverAvg1y": 1617.10314516129,
    "tradedDays1y": 30,
+   "volume1y": 40034,
+   "turnover1y": 401041.57999999996,
    "tradedDaysAvg": 34.441577589384444
   },
   {
@@ -7525,6 +7993,8 @@
    "turnoverMedian": 17408,
    "turnoverAvg1y": 15282.629274193547,
    "tradedDays1y": 21,
+   "volume1y": 63672,
+   "turnover1y": 3790092.0599999996,
    "tradedDaysAvg": 20.58422410615555
   },
   {
@@ -7557,6 +8027,8 @@
    "turnoverMedian": 25464.06,
    "turnoverAvg1y": 13102.87048387097,
    "tradedDays1y": 51,
+   "volume1y": 48701,
+   "turnover1y": 3249511.8800000004,
    "tradedDaysAvg": 42.720601724454234
   },
   {
@@ -7589,6 +8061,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -7621,6 +8095,8 @@
    "turnoverMedian": 39809.75,
    "turnoverAvg1y": 132906.3144354838,
    "tradedDays1y": 135,
+   "volume1y": 141931,
+   "turnover1y": 32960765.979999986,
    "tradedDaysAvg": 50.1875
   },
   {
@@ -7653,6 +8129,8 @@
    "turnoverMedian": 17000,
    "turnoverAvg1y": 445.1008064516129,
    "tradedDays1y": 6,
+   "volume1y": 528,
+   "turnover1y": 110385,
    "tradedDaysAvg": 2.7174764890282135
   },
   {
@@ -7685,6 +8163,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -7717,6 +8197,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -7749,6 +8231,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": null
   },
   {
@@ -7781,6 +8265,8 @@
    "turnoverMedian": 3596,
    "turnoverAvg1y": 34204.832903225804,
    "tradedDays1y": 10,
+   "volume1y": 16304233,
+   "turnover1y": 8482798.559999999,
    "tradedDaysAvg": 1.4910130718954249
   },
   {
@@ -7813,6 +8299,8 @@
    "turnoverMedian": 6975,
    "turnoverAvg1y": 438.7070322580645,
    "tradedDays1y": 11,
+   "volume1y": 168899,
+   "turnover1y": 108799.344,
    "tradedDaysAvg": 33.35298452468681
   },
   {
@@ -7845,6 +8333,8 @@
    "turnoverMedian": 117727.33,
    "turnoverAvg1y": 627671.9184233873,
    "tradedDays1y": 237,
+   "volume1y": 81732526,
+   "turnover1y": 155662635.76900005,
    "tradedDaysAvg": 226.01547573557508
   },
   {
@@ -7877,6 +8367,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 5.015399194503672
   },
   {
@@ -7909,6 +8401,8 @@
    "turnoverMedian": 15168,
    "turnoverAvg1y": 8.46774193548387,
    "tradedDays1y": 1,
+   "volume1y": 14000,
+   "turnover1y": 2100,
    "tradedDaysAvg": 11.022792022792023
   },
   {
@@ -7941,6 +8435,8 @@
    "turnoverMedian": null,
    "turnoverAvg1y": 0,
    "tradedDays1y": 0,
+   "volume1y": null,
+   "turnover1y": null,
    "tradedDaysAvg": 4
   },
   {
@@ -7973,6 +8469,8 @@
    "turnoverMedian": 16443,
    "turnoverAvg1y": 1307.3579032258065,
    "tradedDays1y": 19,
+   "volume1y": 171870,
+   "turnover1y": 324224.76,
    "tradedDaysAvg": 33.31187010078388
   },
   {
@@ -8005,6 +8503,8 @@
    "turnoverMedian": 1286782.643,
    "turnoverAvg1y": 3348595.0687499987,
    "tradedDays1y": 248,
+   "volume1y": 1080640227,
+   "turnover1y": 830451577.0499997,
    "tradedDaysAvg": 249.87071336878782
   }
  ]

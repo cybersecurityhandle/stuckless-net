@@ -44,6 +44,7 @@ type BandId = (typeof BANDS)[number]["id"];
 type SortKey =
   | "liquidity"
   | "days"
+  | "velocity"
   | "pe"
   | "pb"
   | "roe"
@@ -63,6 +64,11 @@ const COLUMNS: { key: SortKey; label: string; hint?: string }[] = [
     key: "days",
     label: "Days a year",
     hint: "Sessions a year its shares trade in, averaged over the whole history. The figure in brackets is the last twelve months.",
+  },
+  {
+    key: "velocity",
+    label: "Float a year",
+    hint: "What share of the listed value changed hands over the last year. Days a year says how often it deals; this says how much.",
   },
   { key: "cap", label: "Market cap", hint: "The classes that trade, each at its own price" },
   {
@@ -147,6 +153,8 @@ export function PeruScreen({
           return r.liquidity;
         case "days":
           return r.tradedDaysAvg;
+        case "velocity":
+          return r.velocity;
         case "cap":
           return r.marketCap;
         case "listed":
@@ -308,6 +316,14 @@ export function PeruScreen({
                       </TableCell>
                       <TableCell
                         className="text-right font-mono"
+                        title={`${fmtMoney(r.turnover1y)} changed hands over the last year`}
+                      >
+                        {r.velocity == null
+                          ? "—"
+                          : `${(r.velocity * 100).toFixed(r.velocity < 0.0995 ? 2 : 1)}%`}
+                      </TableCell>
+                      <TableCell
+                        className="text-right font-mono"
                         title={
                           partial(r)
                             ? `What trades. The whole company comes to ${fmtMoney(r.companyValue, l.currency)} at the same value per unit of capital.`
@@ -376,11 +392,14 @@ export function PeruScreen({
             Listed, traded, and not valued here: {blocked.length}
           </CardTitle>
           <p className="max-w-4xl text-xs text-muted-foreground">
-            Every one of these is now the same problem, and it is no longer the share count: the
-            company reports in dollars and its shares are quoted in soles, or the other way round.
-            Volcan, Minsur, Nexa, Engie, Buenaventura and Southern all file in dollars.
-            Dividing across the two would need an exchange rate, and a multiple that quietly depends
-            on which day&apos;s rate was used is worth less than a blank.
+            Every one of these is now the same problem, and it is no longer the share count. It is
+            not the turnover either: the exchange reports value traded in soles for every line,
+            dollar-quoted ones converted, so the liquidity columns above are comparable throughout.
+            The mismatch is between a price and a filing. Volcan, Minsur, Nexa, Engie, Buenaventura,
+            Southern, Exalmar and Indeco report their accounts in dollars while their shares are
+            quoted in soles; InRetail and the funds do the reverse. A price over a profit in another
+            currency is not a multiple, and converting would put an exchange rate inside every one
+            of these figures.
           </p>
         </CardHeader>
         <CardContent>
@@ -430,7 +449,8 @@ export function PeruScreen({
           every session the market held rather than over the handful a thin line dealt in: the
           median on days that traded is in the tooltip, and the gap between the two is the whole
           story of this board. Days a year is the average across a line&apos;s full history, with
-          the last twelve months beside it.{" "}
+          the last twelve months in brackets, and Float a year is what share of the listed value
+          actually changed hands.{" "}
           <a href="/bvl/statements/eeff.csv" className="underline hover:text-foreground">
             Every account of every filer as CSV
           </a>

@@ -143,6 +143,15 @@ export function PeruWatchlist({
                   hint={`Sessions a year it trades in, over its whole history. ${row?.tradedDays1y ?? 0} of the last ${data.sessions1y} sessions.`}
                 />
                 <Figure
+                  label="Float a year"
+                  value={
+                    row?.velocity == null
+                      ? "—"
+                      : `${(row.velocity * 100).toFixed(row.velocity < 0.0995 ? 2 : 1)}%`
+                  }
+                  hint={`What share of the listed value changed hands in the last year: ${fmtMoney(row?.turnover1y ?? null)} of it.`}
+                />
+                <Figure
                   label="Market cap"
                   value={fmtMoney(row?.marketCap ?? null, cur)}
                   hint={
