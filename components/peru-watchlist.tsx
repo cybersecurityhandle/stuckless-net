@@ -15,6 +15,7 @@ import {
   type BvlQuote,
   type BvlQuotesJson,
   type EeffIndexJson,
+  type FxJson,
   type ScreenRow,
 } from "@/lib/peru";
 
@@ -47,9 +48,11 @@ function Figure({
 export function PeruWatchlist({
   data,
   eeff,
+  fx,
 }: {
   data: BvlQuotesJson | null;
   eeff: EeffIndexJson | null;
+  fx: FxJson | null;
 }) {
   const rows = useMemo(() => {
     if (!data || !eeff) return [];
@@ -61,11 +64,11 @@ export function PeruWatchlist({
       const quote = quotes.get(watch.nemonico) ?? null;
       const issuer = byTicker.get(watch.nemonico) ?? null;
       const row: ScreenRow | null = issuer
-        ? screenRow(issuer, quotes, data.asOf, STALE_DAYS)
+        ? screenRow(issuer, quotes, data.asOf, STALE_DAYS, fx)
         : null;
       return { watch, quote, row };
     });
-  }, [data, eeff]);
+  }, [data, eeff, fx]);
 
   if (!data || !eeff) {
     return (
@@ -87,7 +90,9 @@ export function PeruWatchlist({
 
       {rows.map(({ watch, quote, row }) => {
         const l = row?.issuer.latest ?? null;
-        const cur = l?.currency ?? quote?.currency ?? "PEN";
+        // What the company is worth is in the currency its shares are quoted in,
+        // which for the miners is not the currency they keep their books in
+        const cur = quote?.currency ?? l?.currency ?? "PEN";
         const partial = row?.listedWeight != null && row.listedWeight < 0.98;
         return (
           <Card key={watch.nemonico}>

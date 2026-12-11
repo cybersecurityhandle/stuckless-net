@@ -32,6 +32,7 @@ import {
   fmtPct,
   fmtPrice,
   figures,
+  fxRate,
   growth,
   income,
   latestFull,
@@ -48,6 +49,7 @@ import {
   type EeffIssuer,
   type CapitalStructure,
   type EeffPeriod,
+  type FxJson,
 } from "@/lib/peru";
 
 const TOOLTIP_STYLE = {
@@ -90,6 +92,7 @@ export function PeruCompany({
   years,
   statementYears,
   filer,
+  fx,
 }: {
   quote: BvlQuote;
   /** Every instrument on the board, so the other classes of this company can be priced */
@@ -102,6 +105,8 @@ export function PeruCompany({
   statementYears: number[];
   /** The issuer behind this ticker in public/bvl/eeff/index.json, if any */
   filer: EeffIndexEntry | null;
+  /** Year-end rates off the board's own trades, for a filer reporting in dollars */
+  fx: FxJson | null;
 }) {
   const [series, setSeries] = useState<BvlSeriesJson | null>(null);
   const [missing, setMissing] = useState(false);
@@ -153,6 +158,13 @@ export function PeruCompany({
   // The filings of a company that reports in dollars cannot be divided by a
   // price in soles, and three of the big miners do report in dollars
   const sameCurrency = period != null && period.currency === quote.currency;
+  // Where they differ, the rate the board itself closed the filed year at.
+  // Volcan's 2025 accounts are in dollars against a price in soles, and 3.3645
+  // is what the exchange cleared its last session of that year at.
+  const fxUsed = period && !sameCurrency ? fxRate(fx, period.year) : null;
+  // Soles per dollar, or its reciprocal for the handful quoted the other way
+  const toQuote = !fxUsed ? 1 : cur === "PEN" ? fxUsed.rate : 1 / fxUsed.rate;
+  const priceable = sameCurrency || fxUsed != null;
   // Shares in issue for the filed year, all classes: from the bulletin where
   // it printed a sound count and from capital issued where it did not
   const sharesByYear = useMemo(
@@ -207,9 +219,12 @@ export function PeruCompany({
   // Price times share count would not do here: where a company's classes carry
   // different par values no single price describes them
   const f = figures(latest, quote, cur === "PEN" ? companyValue : null);
-  const fcfYield = sameCurrency && cf.free != null && f.marketCap ? cf.free / f.marketCap : null;
+  const fcfYield =
+    priceable && cf.free != null && f.marketCap ? (cf.free * toQuote) / f.marketCap : null;
   const payoutYield =
-    sameCurrency && cf.returned != null && f.marketCap ? cf.returned / f.marketCap : null;
+    priceable && cf.returned != null && f.marketCap
+      ? (cf.returned * toQuote) / f.marketCap
+      : null;
 
   const chart = useMemo(() => {
     if (!bars?.bars.length) return [];
@@ -388,6 +403,14 @@ export function PeruCompany({
             {period && ` · ${fullYears.length} filed years to ${period.year}`}
             {period && !period.full && ` (Q${period.quarter}, year in progress)`}
             {period && ` · reported in ${period.currency === "USD" ? "US dollars" : "soles"}`}
+            {fxUsed && (
+              <span
+                title={`The last session of ${fxUsed.year} on this exchange cleared at ${fxUsed.rate} soles a dollar, read off the dollar-quoted lines' own turnover. Yields below are struck at that rate; the filed figures themselves are left in the currency the company reports in.`}
+              >
+                {" · "}
+                {fxUsed.rate.toFixed(4)} soles a dollar at the close of {fxUsed.year}
+              </span>
+            )}
           </span>
         </div>
       )}
@@ -750,13 +773,25 @@ export function PeruCompany({
               <Stat
                 label="Payout yield"
                 value={fmtPct(payoutYield)}
-                hint={sameCurrency ? "Against market cap" : "Not shown: filings and quote in different currencies"}
+                hint={
+                  sameCurrency
+                    ? "Against market cap"
+                    : fxUsed
+                      ? `Against market cap, the filings converted at ${fxUsed.rate.toFixed(4)}`
+                      : "Not shown: filings and quote in different currencies"
+                }
                 tone={pctClass(payoutYield)}
               />
               <Stat
                 label="Free cash flow yield"
                 value={fmtPct(fcfYield)}
-                hint={sameCurrency ? "Free cash flow over market cap" : "Not shown: filings and quote in different currencies"}
+                hint={
+                  sameCurrency
+                    ? "Free cash flow over market cap"
+                    : fxUsed
+                      ? `Free cash flow over market cap, converted at ${fxUsed.rate.toFixed(4)}`
+                      : "Not shown: filings and quote in different currencies"
+                }
                 tone={pctClass(fcfYield)}
               />
               <Stat label="Acquisitions" value={fmtMoney(cf.acquisitions, period.currency)} />

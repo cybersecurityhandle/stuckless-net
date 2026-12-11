@@ -43,6 +43,7 @@ const DIR = join(process.cwd(), "public", "bvl");
 const HIST_DIR = join(DIR, "history");
 const SERIES_DIR = join(DIR, "series");
 const OUT = join(DIR, "quotes.json");
+const FX_OUT = join(DIR, "fx.json");
 
 // The history endpoint's own floor; asking earlier just returns less
 const EARLIEST = process.env.SINCE || "2012-01-01";
@@ -198,6 +199,65 @@ async function getJson(url: string, init?: RequestInit, tries = 3): Promise<unkn
       await sleep(i * 1500);
     }
   }
+}
+
+
+// ── The sol against the dollar, from the board itself ──────────
+
+/**
+ * The exchange publishes its own exchange rate, without ever calling it one.
+ *
+ * Twenty instruments here are quoted in dollars, but the turnover column is in
+ * soles for every line on the board. So for any dollar-quoted line that traded,
+ * the amount it reports divided by price times volume is the rate the exchange
+ * itself used that session. Checked against a soles-quoted line the same
+ * division comes to 1.00, and against the BVL's own quarterly bulletin, which
+ * converts dollar filers at about 3.365 for 2025, the 31 December 2025 figure
+ * here comes to 3.3645.
+ *
+ * That matters because eight companies on this board keep their accounts in
+ * dollars while their shares are quoted in soles, so no multiple can be struck
+ * for them without a rate. Taking it from the exchange's own books rather than
+ * a central bank feed keeps the whole page sourced from one place, and means
+ * the figures reconcile with the bulletin anyone would check them against.
+ *
+ * Rates are kept per year end, not per day: a filed year was struck at its own
+ * year end, and a multiple that moved every morning because the sol moved would
+ * be reporting the currency rather than the company.
+ */
+function exchangeRates(closes: Map<string, Series>, dollarLines: Set<string>) {
+  const byDay = new Map<string, number[]>();
+  for (const [nemonico, bars] of closes) {
+    if (!dollarLines.has(nemonico)) continue;
+    for (const [date, b] of bars) {
+      if (!b.volume || !b.turnover || !b.close) continue;
+      const implied = b.turnover / (b.close * b.volume);
+      // A sol has never been worth less than a fifth of a dollar nor more than
+      // half of one; anything outside that is a bad row, not a rate
+      if (implied < 2 || implied > 5) continue;
+      const day = byDay.get(date);
+      if (day) day.push(implied);
+      else byDay.set(date, [implied]);
+    }
+  }
+
+  const daily = new Map<string, number>();
+  for (const [date, xs] of byDay) {
+    xs.sort((a, b) => a - b);
+    daily.set(date, xs[Math.floor(xs.length / 2)]);
+  }
+
+  // The last session of each year, which is the rate its balance sheets closed at
+  const round = (n: number) => Math.round(n * 1e4) / 1e4;
+  const dates = [...daily.keys()].sort();
+  const yearEnd: Record<string, number> = {};
+  for (const date of dates) yearEnd[date.slice(0, 4)] = round(daily.get(date)!);
+  const last = dates[dates.length - 1];
+  return {
+    sessions: daily.size,
+    latest: last ? { date: last, rate: round(daily.get(last)!) } : null,
+    yearEnd,
+  };
 }
 
 // ── Stored history ─────────────────────────────────────────────
@@ -454,6 +514,29 @@ async function main() {
   };
   mkdirSync(DIR, { recursive: true });
   writeFileSync(OUT, JSON.stringify(out, null, 1) + "\n");
+
+  // The rate the exchange itself used, so the eight companies that keep their
+  // accounts in dollars can be valued against a price in soles
+  const fx = exchangeRates(
+    closes,
+    new Set(quotes.filter((q) => q.currency === "USD").map((q) => q.nemonico)),
+  );
+  writeFileSync(
+    FX_OUT,
+    JSON.stringify(
+      {
+        updated: out.updated,
+        source: SOURCE,
+        note: "Soles per dollar, implied by the exchange's own books: for a dollar-quoted line, the turnover it reports in soles over price times volume. Year ends only, since a filed year was struck at its own.",
+        sessions: fx.sessions,
+        latest: fx.latest,
+        yearEnd: fx.yearEnd,
+      },
+      null,
+      1,
+    ) + "\n",
+  );
+
   const files = writeHistory(closes);
 
   // One file per listed instrument, so a company page fetches its own chart

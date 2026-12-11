@@ -31,6 +31,7 @@ import {
   type BvlQuote,
   type BvlQuotesJson,
   type EeffIndexJson,
+  type FxJson,
 } from "@/lib/peru";
 
 // A name that has not printed a trade in a month is a quote, not a market
@@ -105,6 +106,7 @@ export function PeruBoard() {
   const [data, setData] = useState<BvlQuotesJson | null>(null);
   const [fund, setFund] = useState<BvlFundamentalsJson | null>(null);
   const [eeff, setEeff] = useState<EeffIndexJson | null>(null);
+  const [fx, setFx] = useState<FxJson | null>(null);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [sector, setSector] = useState("all");
@@ -136,6 +138,12 @@ export function PeruBoard() {
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
       .then(setEeff)
       .catch(() => setEeff(null));
+    // Soles per dollar, written by the price job off the board's own trades.
+    // Without it the dollar filers go back to being unvalued, nothing worse.
+    fetch("/bvl/fx.json")
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+      .then(setFx)
+      .catch(() => setFx(null));
   }, []);
 
   const asOf = data?.asOf ?? null;
@@ -305,6 +313,7 @@ export function PeruBoard() {
         years={fund?.companies[chosen.nemonico]?.years ?? []}
         statementYears={fund?.years ?? []}
         filer={filerOf(chosen.nemonico)}
+        fx={fx}
       />
     );
   }
@@ -343,8 +352,8 @@ export function PeruBoard() {
         ))}
       </div>
 
-      {view === "screen" && <PeruScreen data={data} eeff={eeff} />}
-      {view === "watchlist" && <PeruWatchlist data={data} eeff={eeff} />}
+      {view === "screen" && <PeruScreen data={data} eeff={eeff} fx={fx} />}
+      {view === "watchlist" && <PeruWatchlist data={data} eeff={eeff} fx={fx} />}
 
       {view === "board" && error && (
         <div className="py-10 text-center text-sm text-muted-foreground space-y-2">

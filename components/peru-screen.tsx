@@ -20,6 +20,7 @@ import {
   type BvlQuote,
   type BvlQuotesJson,
   type EeffIndexJson,
+  type FxJson,
   type ScreenRow,
 } from "@/lib/peru";
 
@@ -97,9 +98,11 @@ function Num({ value, digits = 1, suffix }: { value: number | null; digits?: num
 export function PeruScreen({
   data,
   eeff,
+  fx,
 }: {
   data: BvlQuotesJson | null;
   eeff: EeffIndexJson | null;
+  fx: FxJson | null;
 }) {
   const [band, setBand] = useState<BandId>("1k");
   const [quality, setQuality] = useState(false);
@@ -111,9 +114,9 @@ export function PeruScreen({
     if (!data || !eeff) return [];
     const quotes = new Map<string, BvlQuote>(data.quotes.map((q) => [q.nemonico, q]));
     return eeff.issuers
-      .map((issuer) => screenRow(issuer, quotes, data.asOf))
+      .map((issuer) => screenRow(issuer, quotes, data.asOf, undefined, fx))
       .filter((r): r is ScreenRow => !!r);
-  }, [data, eeff]);
+  }, [data, eeff, fx]);
 
   const valued = useMemo(() => rows.filter((r) => !r.blocked), [rows]);
 
@@ -122,6 +125,25 @@ export function PeruScreen({
       rows
         .filter((r) => r.blocked && r.blocked !== "not traded recently" && r.blocked !== "never traded")
         .sort((a, b) => (b.liquidity ?? 0) - (a.liquidity ?? 0)),
+    [rows],
+  );
+
+  // How many rows needed a rate, and which way round
+  const converted = useMemo(
+    () => ({
+      dollarFilers: valued.filter((r) => r.fx?.from === "USD").length,
+      solFilers: valued.filter((r) => r.fx?.from === "PEN").length,
+    }),
+    [valued],
+  );
+
+  // Counted but not listed with the rest: a line nobody has bought needs no
+  // explanation beyond that, and there are over a hundred of them
+  const noMarket = useMemo(
+    () => ({
+      never: rows.filter((r) => r.blocked === "never traded").length,
+      quiet: rows.filter((r) => r.blocked === "not traded recently").length,
+    }),
     [rows],
   );
 
@@ -298,6 +320,14 @@ export function PeruScreen({
                           {l.basis === "consolidated" ? "group" : "parent"} FY{l.year}
                           {r.staleFilings && " ⚠"}
                         </span>
+                        {r.fx && (
+                          <span
+                            className="ml-2 text-xs text-muted-foreground"
+                            title={`Files in ${r.fx.from === "USD" ? "dollars" : "soles"} and trades in ${r.fx.to === "PEN" ? "soles" : "dollars"}: converted at ${r.fx.rate.toFixed(4)}, the board's own rate at the close of ${r.fx.year}`}
+                          >
+                            fx
+                          </span>
+                        )}
                       </TableCell>
                       <TableCell
                         className="text-right font-mono"
@@ -326,11 +356,11 @@ export function PeruScreen({
                         className="text-right font-mono"
                         title={
                           partial(r)
-                            ? `What trades. The whole company comes to ${fmtMoney(r.companyValue, l.currency)} at the same value per unit of capital.`
+                            ? `What trades. The whole company comes to ${fmtMoney(r.companyValue, r.quote.currency)} at the same value per unit of capital.`
                             : undefined
                         }
                       >
-                        {fmtMoney(r.marketCap, l.currency)}
+                        {fmtMoney(r.marketCap, r.quote.currency)}
                       </TableCell>
                       <TableCell
                         className={`text-right font-mono ${partial(r) || r.parSuspect ? "text-yellow-500" : ""}`}
@@ -392,14 +422,13 @@ export function PeruScreen({
             Listed, traded, and not valued here: {blocked.length}
           </CardTitle>
           <p className="max-w-4xl text-xs text-muted-foreground">
-            Every one of these is now the same problem, and it is no longer the share count. It is
-            not the turnover either: the exchange reports value traded in soles for every line,
-            dollar-quoted ones converted, so the liquidity columns above are comparable throughout.
-            The mismatch is between a price and a filing. Volcan, Minsur, Nexa, Engie, Buenaventura,
-            Southern, Exalmar and Indeco report their accounts in dollars while their shares are
-            quoted in soles; InRetail and the funds do the reverse. A price over a profit in another
-            currency is not a multiple, and converting would put an exchange rate inside every one
-            of these figures.
+            Not one of these is a currency mismatch any more, and not one is a share count. What is
+            left are the companies that list so little of their capital that pricing the rest off it
+            would be extrapolation rather than valuation, and the funds and securitisation trusts,
+            where the accounts filed belong to the manager and not to the thing that trades. A
+            further {noMarket.never + noMarket.quiet} lines are left out of both counts for want of
+            a market: {noMarket.never} have never printed a trade and {noMarket.quiet} have not
+            printed one in six weeks, and a price nobody has paid is not a price.
           </p>
         </CardHeader>
         <CardContent>
@@ -438,11 +467,23 @@ export function PeruScreen({
       <div className="space-y-2 text-xs text-muted-foreground">
         <p>
           Multiples here come from the filings themselves, not the quarterly bulletin the board
-          table uses, so they are group figures where a company files them and in the currency it
-          reports in. Earnings are the last full financial year, never trailing twelve months, and
+          table uses, so they are group figures where a company files them, struck in the currency
+          the shares are quoted in. Earnings are the last full financial year, never trailing twelve months, and
           the year is printed beside each company because some of these have stopped filing.
           Return on equity is the median of the last six filed years with the worst of them beside
           it, since one good year on this board says very little.
+        </p>
+        <p>
+          {converted.dollarFilers} of these companies keep their accounts in dollars while their
+          shares are quoted in soles, and {converted.solFilers === 1 ? "one does" : `${converted.solFilers} do`}{" "}
+          the reverse. Their filings are converted at the rate the exchange itself
+          closed the filed year at, read off the dollar-quoted lines&apos; own books: the API gives
+          their price in dollars and their turnover in soles, so the quotient over volume is the
+          rate the market cleared at. The 2025 year end comes to 3.3645, which is the figure the
+          board&apos;s own bulletin uses. A converted row is marked{" "}
+          <em>fx</em>{" "}
+          beside the filing year, and the rate is the year&apos;s close rather than today&apos;s, so
+          a multiple moves when the company does and not when the sol does.
         </p>
         <p>
           Turnover is in soles for every line, dollar-quoted ones included, and is averaged over
@@ -457,6 +498,10 @@ export function PeruScreen({
           {" · "}
           <a href="/bvl/eeff/index.json" className="underline hover:text-foreground">
             index.json
+          </a>
+          {" · "}
+          <a href="/bvl/fx.json" className="underline hover:text-foreground">
+            every year&apos;s rate
           </a>
         </p>
       </div>

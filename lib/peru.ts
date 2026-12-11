@@ -91,6 +91,49 @@ export interface BvlFundamentalsJson {
   companies: Record<string, { name: string; years: BvlYear[] }>;
 }
 
+/**
+ * Soles per dollar, as the exchange's own books imply them.
+ *
+ * Eight companies here keep their accounts in dollars while their shares are
+ * quoted in soles: Volcan, Minsur, Cerro Verde and the rest of the miners. No
+ * multiple can be struck for them without a rate, and taking the rate from a
+ * central bank feed would mean a second source for one number on a page that
+ * otherwise comes wholly from the exchange. So it is derived from the board:
+ * for a dollar-quoted line, the API reports the price in dollars and the
+ * turnover in soles, and the quotient of the two over the volume is the rate
+ * the market cleared at. See scripts/refresh-bvl.ts.
+ */
+export interface FxJson {
+  updated: string;
+  source: string;
+  note: string;
+  /** Sessions a rate could be read from */
+  sessions: number;
+  latest: { date: string; rate: number } | null;
+  /** Year -> soles per dollar at that year's last session */
+  yearEnd: Record<string, number>;
+}
+
+/**
+ * The rate a filed year was struck at: its own year end, not today's.
+ *
+ * A balance sheet dated 31 December was translated at the rate of that day,
+ * and a multiple that moved every morning because the sol moved would be
+ * reporting the currency rather than the company. Where the board has no
+ * history for the year, the nearest year it does have stands in, and the
+ * caller is told which year that was so it can say so.
+ */
+export function fxRate(fx: FxJson | null, year: number) {
+  if (!fx) return null;
+  const years = Object.keys(fx.yearEnd)
+    .map(Number)
+    .filter((y) => Number.isFinite(y));
+  if (!years.length) return null;
+  const pick = years.reduce((a, b) => (Math.abs(b - year) <= Math.abs(a - year) ? b : a));
+  const rate = fx.yearEnd[String(pick)];
+  return rate ? { rate, year: pick } : null;
+}
+
 /** One company's closes: [date, close, volume]. */
 export type Bar = [string, number, number | null];
 
@@ -816,6 +859,7 @@ export type ScreenBlock =
   | "not traded recently"
   | "classes quoted in different currencies"
   | "quote and filings in different currencies"
+  | "a fund, not a company"
   | "no capital account filed"
   | "no share count for the class that trades"
   | "too little of the capital trades"
@@ -862,6 +906,8 @@ export interface ScreenRow {
    * par is hard to credit. See `CapitalStructure.parSuspect`.
    */
   parSuspect: boolean;
+  /** Set where the filings had to be converted into the currency of the quote */
+  fx: { rate: number; year: number; from: string; to: string } | null;
   pe: number | null;
   pb: number | null;
   fcfYield: number | null;
@@ -892,14 +938,32 @@ export interface ScreenRow {
  * (most companies, where everything is listed) and when it is carrying the
  * whole figure (Gloria, where a tenth of the capital trades).
  *
- * A row is still blocked rather than guessed where the filings and the quote
- * are in different currencies, or where nothing counts the shares.
+ * Where a company files in one currency and trades in another, the filings are
+ * converted at the rate the board itself cleared at on the last session of the
+ * filed year. A row is still blocked rather than guessed where no rate is to
+ * hand, or where nothing counts the shares.
  */
+/**
+ * Collective vehicles, whose filings are not the thing that trades.
+ *
+ * An ETF's price follows a basket of other companies, and a securitised
+ * certificate's follows the trust behind it, while the accounts filed on this
+ * board belong to the *titulizadora* that administers the trust. Grupo Coril's
+ * own equity is no more the value of a certificate it issued than a bank's
+ * equity is the value of a deposit. A multiple on either is a category error
+ * rather than a cheap share, so these are set aside instead of priced: the van
+ * Eck ETF reads at 58 times book if you let it through.
+ */
+const COLLECTIVE = /sociedad tituliz|fondo de inversi|fondo burs|\betf\b/i;
+const COLLECTIVE_SECTORS = new Set(["Etfs", "Fondos De Inversión"]);
+
 export function screenRow(
   issuer: EeffIndexEntry,
   quotes: Map<string, BvlQuote>,
   asOf: string | null,
   staleDays = 45,
+  /** Year-end rates, for the miners that file in dollars and trade in soles */
+  fx: FxJson | null = null,
 ): ScreenRow | null {
   const listed = issuer.tickers.map((t) => quotes.get(t)).filter((q): q is BvlQuote => !!q);
   if (!listed.length) return null;
@@ -927,6 +991,7 @@ export function screenRow(
     companyValue: null,
     listedWeight: null,
     parSuspect: false,
+    fx: null,
     pe: null,
     pb: null,
     fcfYield: null,
@@ -945,10 +1010,22 @@ export function screenRow(
   base.stale = asOf ? daysBetween(asOf, newest) : null;
   if (base.stale != null && base.stale > staleDays) return { ...base, blocked: "not traded recently" };
 
+  if (COLLECTIVE_SECTORS.has(issuer.sector ?? "") || COLLECTIVE.test(issuer.name)) {
+    return { ...base, blocked: "a fund, not a company" };
+  }
+
   const currencies = new Set(traded.map((q) => q.currency));
   if (currencies.size > 1) return { ...base, blocked: "classes quoted in different currencies" };
-  if (!currencies.has(latest.currency)) {
-    return { ...base, blocked: "quote and filings in different currencies" };
+  // A dollar filer quoted in soles is converted at the rate its own year ended
+  // at, which the board itself supplies. Without a rate the row stays blocked
+  // rather than being struck at a guess.
+  const quoted = [...currencies][0];
+  let rate = 1;
+  if (quoted !== latest.currency) {
+    const found = fxRate(fx, latest.year);
+    if (!found) return { ...base, blocked: "quote and filings in different currencies" };
+    rate = quoted === "PEN" ? found.rate : 1 / found.rate;
+    base.fx = { rate, year: found.year, from: latest.currency, to: quoted };
   }
   const structure = latest.capital;
   if (!structure) return { ...base, blocked: "no capital account filed" };
@@ -990,13 +1067,18 @@ export function screenRow(
     latest.dividendsPaid == null && latest.buybacks == null
       ? null
       : -((latest.dividendsPaid ?? 0) + (latest.buybacks ?? 0));
+  // Every filed figure into the currency the shares are quoted in. `rate` is 1
+  // for the two hundred odd companies that report in the currency they trade in.
+  const net = latest.netIncome == null ? null : latest.netIncome * rate;
+  const equity = latest.equity == null ? null : latest.equity * rate;
+  const fcf = latest.freeCashFlow == null ? null : latest.freeCashFlow * rate;
   return {
     ...base,
     marketCap: cap,
     companyValue: value,
-    pe: latest.netIncome && latest.netIncome > 0 ? value / latest.netIncome : null,
-    pb: latest.equity && latest.equity > 0 ? value / latest.equity : null,
-    fcfYield: latest.freeCashFlow != null ? latest.freeCashFlow / value : null,
-    payoutYield: payout != null ? payout / value : null,
+    pe: net && net > 0 ? value / net : null,
+    pb: equity && equity > 0 ? value / equity : null,
+    fcfYield: fcf != null ? fcf / value : null,
+    payoutYield: payout != null ? (payout * rate) / value : null,
   };
 }

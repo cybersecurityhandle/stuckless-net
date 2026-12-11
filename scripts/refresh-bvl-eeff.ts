@@ -58,7 +58,6 @@ import {
   cashflow,
   growth,
   income,
-  latestFull,
   shareCount,
   type Basis,
   type BvlFundamentalsJson,
@@ -528,9 +527,22 @@ async function main() {
     );
 
     // The latest twelve-month filing, group where there is one: what a page
-    // listing the whole board shows without fetching every issuer file
-    const preferred: Basis = bases.consolidated.length ? "consolidated" : "individual";
-    const top = latestFull(bases[preferred]);
+    // listing the whole board shows without fetching every issuer file.
+    //
+    // "Where there is one" has to mean a full year and not merely a file.
+    // Sociedad Minera Corona filed a single consolidated quarter in 2011 and
+    // fifteen full parent years since; preferring the group basis on its
+    // existence alone put that Q3 interim on the screen as the company's last
+    // year, fourteen years stale and only nine months long.
+    const lastFull = (basis: Basis) => {
+      const full = bases[basis].filter((p) => p.full);
+      return full.length ? full[full.length - 1] : null;
+    };
+    const group = lastFull("consolidated");
+    const parent = lastFull("individual");
+    const preferred: Basis =
+      group && (!parent || group.year >= parent.year) ? "consolidated" : "individual";
+    const top = preferred === "consolidated" ? group : parent;
     const topShares = top ? shares.find((s) => s.year === top.year) : undefined;
     const cf = cashflow(top);
     const bs = balance(top);

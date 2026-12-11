@@ -651,15 +651,15 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2018,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "PEN",
-    "shares": 332710000,
-    "sharesSource": "capital, par assumed",
-    "sharesIssued": 332710000,
-    "par": 1,
+    "shares": 33270969,
+    "sharesSource": "bulletin",
+    "sharesIssued": 33270969,
+    "par": 10.000009317432264,
     "capital": {
-     "year": 2018,
+     "year": 2025,
      "currency": "PEN",
      "capital": 332710000,
      "classes": [
@@ -670,34 +670,36 @@
        "tickers": [
         "PARAMOC1"
        ],
-       "counted": {},
-       "shares": 332710000,
+       "counted": {
+        "PARAMOC1": 33270969
+       },
+       "shares": 33270969,
        "estimated": false,
-       "par": 1
+       "par": 10.000009317432264
       }
      ],
-     "sharesIssued": 332710000,
+     "sharesIssued": 33270969,
      "listedWeight": 1,
      "partlyListed": false,
      "parSuspect": false,
      "treasury": -884000
     },
-    "revenue": 233305000,
-    "netIncome": 7113000,
-    "equity": 528331000,
-    "operatingCashFlow": 19078000,
-    "freeCashFlow": -7257000,
-    "dividendsPaid": -18837000,
+    "revenue": 323061000,
+    "netIncome": 28204000,
+    "equity": 1259084000,
+    "operatingCashFlow": 72450000,
+    "freeCashFlow": 59947000,
+    "dividendsPaid": 0,
     "buybacks": 0,
-    "netDebt": 118315000,
-    "roeMedian": 0.021075013402019057,
-    "roeMin": -0.024673434762817772,
+    "netDebt": 337908000,
+    "roeMedian": 0.09714001589150877,
+    "roeMin": 0.02240041172789107,
     "roeYears": 6,
-    "conversion": 2.682131308871081,
-    "gearing": 0.2239410521055929,
-    "revenueCagr": -0.018465281878240702,
-    "cashFlowCagr": -0.1859848605291038,
-    "filedYears": 8
+    "conversion": 2.5687845695646008,
+    "gearing": 0.26837605751482824,
+    "revenueCagr": 0.014028147831157689,
+    "cashFlowCagr": 0.02578339131241214,
+    "filedYears": 15
    }
   },
   {
@@ -807,15 +809,15 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2017,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "PEN",
-    "shares": 102895000,
-    "sharesSource": "capital, par assumed",
-    "sharesIssued": 102895000,
-    "par": 1,
+    "shares": 102895336,
+    "sharesSource": "bulletin",
+    "sharesIssued": 102895336,
+    "par": 0.999996734545869,
     "capital": {
-     "year": 2017,
+     "year": 2025,
      "currency": "PEN",
      "capital": 102895000,
      "classes": [
@@ -826,34 +828,36 @@
        "tickers": [
         "AIBC1"
        ],
-       "counted": {},
-       "shares": 102895000,
+       "counted": {
+        "AIBC1": 102895336
+       },
+       "shares": 102895336,
        "estimated": false,
-       "par": 1
+       "par": 0.999996734545869
       }
      ],
-     "sharesIssued": 102895000,
+     "sharesIssued": 102895336,
      "listedWeight": 1,
      "partlyListed": false,
      "parSuspect": false,
      "treasury": 0
     },
-    "revenue": 175018000,
-    "netIncome": 7020000,
-    "equity": 215943000,
-    "operatingCashFlow": 7249000,
-    "freeCashFlow": -7512000,
-    "dividendsPaid": -4000000,
+    "revenue": 247955000,
+    "netIncome": 3952000,
+    "equity": 240545000,
+    "operatingCashFlow": 31460000,
+    "freeCashFlow": 8826000,
+    "dividendsPaid": 0,
     "buybacks": 0,
-    "netDebt": 104602000,
-    "roeMedian": 0.032508578652700015,
-    "roeMin": -0.020851110381796302,
+    "netDebt": 42707000,
+    "roeMedian": 0.016429358332120808,
+    "roeMin": -0.0598638720829732,
     "roeYears": 6,
-    "conversion": 2.0419718309859154,
-    "gearing": 0.48439634533187,
-    "revenueCagr": 0.038605889719632414,
-    "cashFlowCagr": -0.12912816208466293,
-    "filedYears": 7
+    "conversion": 7.9605263157894735,
+    "gearing": 0.1775426635348895,
+    "revenueCagr": 0.04190758538066075,
+    "cashFlowCagr": 0.03263480529303453,
+    "filedYears": 15
    }
   },
   {
@@ -2214,55 +2218,55 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2023,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "PEN",
-    "shares": 5910626850,
+    "shares": 6734234461,
     "sharesSource": "bulletin",
-    "sharesIssued": 5910626850,
-    "par": 0.17561876706867394,
+    "sharesIssued": 6734234461,
+    "par": 1.0000000800387934,
     "capital": {
-     "year": 2023,
+     "year": 2025,
      "currency": "PEN",
-     "capital": 1038017000,
+     "capital": 6734235000,
      "classes": [
       {
        "kind": "common",
-       "capital": 1038017000,
+       "capital": 6734235000,
        "weight": 1,
        "tickers": [
         "INTERBC1"
        ],
        "counted": {
-        "INTERBC1": 5910626850
+        "INTERBC1": 6734234461
        },
-       "shares": 5910626850,
+       "shares": 6734234461,
        "estimated": false,
-       "par": 0.17561876706867394
+       "par": 1.0000000800387934
       }
      ],
-     "sharesIssued": 5910626850,
+     "sharesIssued": 6734234461,
      "listedWeight": 1,
      "partlyListed": false,
      "parSuspect": false,
-     "treasury": -84309000
+     "treasury": -18556000
     },
     "revenue": null,
-    "netIncome": 1079276000,
-    "equity": 9950217000,
-    "operatingCashFlow": 3117478000,
-    "freeCashFlow": 2691326000,
-    "dividendsPaid": -516030000,
-    "buybacks": -80946000,
-    "netDebt": 4758848000,
-    "roeMedian": 0.23015109201575368,
-    "roeMin": 0.10846758417429489,
+    "netIncome": 1458505000,
+    "equity": 9817060000,
+    "operatingCashFlow": 1900733000,
+    "freeCashFlow": 1513338000,
+    "dividendsPaid": -420152000,
+    "buybacks": null,
+    "netDebt": 2410682000,
+    "roeMedian": 0.14856841050171843,
+    "roeMin": 0.04283772452233033,
     "roeYears": 6,
-    "conversion": 2.8884900618562814,
-    "gearing": 0.47826575038514235,
+    "conversion": 1.3032063654221275,
+    "gearing": 0.24556048348487225,
     "revenueCagr": null,
-    "cashFlowCagr": 0.16769794883578992,
-    "filedYears": 6
+    "cashFlowCagr": 0.05052991683731256,
+    "filedYears": 15
    }
   },
   {
@@ -2294,57 +2298,57 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2021,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "PEN",
-    "shares": 973057683,
+    "shares": 1349130483,
     "sharesSource": "bulletin",
-    "sharesIssued": 973057683,
-    "par": 1.0000003257771923,
+    "sharesIssued": 1349130483,
+    "par": 0.9999996419916338,
     "capital": {
-     "year": 2021,
+     "year": 2025,
      "currency": "PEN",
-     "capital": 973058000,
+     "capital": 1349130000,
      "classes": [
       {
        "kind": "common",
-       "capital": 973058000,
+       "capital": 1349130000,
        "weight": 1,
        "tickers": [
         "BPICHC1",
         "BPICHPC1"
        ],
        "counted": {
-        "BPICHC1": 892508081,
+        "BPICHC1": 1268580881,
         "BPICHPC1": 80549602
        },
-       "shares": 973057683,
+       "shares": 1349130483,
        "estimated": false,
-       "par": 1.0000003257771923
+       "par": 0.9999996419916338
       }
      ],
-     "sharesIssued": 973057683,
+     "sharesIssued": 1349130483,
      "listedWeight": 1,
      "partlyListed": false,
      "parSuspect": false,
      "treasury": 0
     },
     "revenue": null,
-    "netIncome": -104114000,
-    "equity": 880542000,
-    "operatingCashFlow": -170327000,
-    "freeCashFlow": -201739000,
+    "netIncome": 55059000,
+    "equity": 1235352000,
+    "operatingCashFlow": 426017000,
+    "freeCashFlow": 390959000,
     "dividendsPaid": 0,
-    "buybacks": 0,
-    "netDebt": -250007000,
-    "roeMedian": 0.04392158295931979,
-    "roeMin": -0.11823853944502363,
+    "buybacks": null,
+    "netDebt": -540133000,
+    "roeMedian": 0.0005580169615932224,
+    "roeMin": -0.11045948052828398,
     "roeYears": 6,
-    "conversion": null,
-    "gearing": -0.2839239922683983,
+    "conversion": 7.737463448300914,
+    "gearing": -0.437230036459244,
     "revenueCagr": null,
-    "cashFlowCagr": null,
-    "filedYears": 11
+    "cashFlowCagr": 0.07178970970483856,
+    "filedYears": 15
    }
   },
   {
@@ -2672,21 +2676,21 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2023,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "PEN",
     "shares": 13010000,
     "sharesSource": "bulletin",
     "sharesIssued": 13010000,
-    "par": 10.214757878554957,
+    "par": 1,
     "capital": {
-     "year": 2023,
+     "year": 2025,
      "currency": "PEN",
-     "capital": 132894000,
+     "capital": 13010000,
      "classes": [
       {
        "kind": "common",
-       "capital": 132894000,
+       "capital": 13010000,
        "weight": 1,
        "tickers": [
         "BVLC1"
@@ -2696,7 +2700,7 @@
        },
        "shares": 13010000,
        "estimated": false,
-       "par": 10.214757878554957
+       "par": 1
       }
      ],
      "sharesIssued": 13010000,
@@ -2705,22 +2709,22 @@
      "parSuspect": false,
      "treasury": 0
     },
-    "revenue": 81956000,
-    "netIncome": 22789000,
-    "equity": 165268000,
-    "operatingCashFlow": 18749000,
-    "freeCashFlow": 12965000,
-    "dividendsPaid": -21342000,
+    "revenue": 48398000,
+    "netIncome": 13384000,
+    "equity": 23824000,
+    "operatingCashFlow": 14144000,
+    "freeCashFlow": 13670000,
+    "dividendsPaid": -14354000,
     "buybacks": 0,
-    "netDebt": -9019000,
-    "roeMedian": 0.13789118280610888,
-    "roeMin": 0.09987804758111311,
-    "roeYears": 2,
-    "conversion": 0.8123835521469734,
-    "gearing": -0.05457196795507902,
-    "revenueCagr": 0.032191435768262,
-    "cashFlowCagr": -0.3013228991988075,
-    "filedYears": 2
+    "netDebt": -8195000,
+    "roeMedian": 0.5757152826238661,
+    "roeMin": 0.5305551391595463,
+    "roeYears": 4,
+    "conversion": 1.0567842199641362,
+    "gearing": -0.3439808596373405,
+    "revenueCagr": 0.03307263606374078,
+    "cashFlowCagr": 0.058296928519820046,
+    "filedYears": 4
    }
   },
   {
@@ -2966,55 +2970,55 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2022,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "PEN",
-    "shares": 20675896,
+    "shares": 22535067,
     "sharesSource": "bulletin",
-    "sharesIssued": 20675896,
-    "par": 10.00034049310366,
+    "sharesIssued": 22535067,
+    "par": 10.000502771968684,
     "capital": {
-     "year": 2022,
+     "year": 2025,
      "currency": "PEN",
-     "capital": 206766000,
+     "capital": 225362000,
      "classes": [
       {
        "kind": "common",
-       "capital": 206766000,
+       "capital": 225362000,
        "weight": 1,
        "tickers": [
         "CARTAVC1"
        ],
        "counted": {
-        "CARTAVC1": 20675896
+        "CARTAVC1": 22535067
        },
-       "shares": 20675896,
+       "shares": 22535067,
        "estimated": false,
-       "par": 10.00034049310366
+       "par": 10.000502771968684
       }
      ],
-     "sharesIssued": 20675896,
+     "sharesIssued": 22535067,
      "listedWeight": 1,
      "partlyListed": false,
      "parSuspect": false,
      "treasury": 0
     },
-    "revenue": 466062000,
-    "netIncome": 131716000,
-    "equity": 391200000,
-    "operatingCashFlow": 140637000,
-    "freeCashFlow": 114249000,
-    "dividendsPaid": -196983000,
+    "revenue": 388163000,
+    "netIncome": 46053000,
+    "equity": 335053000,
+    "operatingCashFlow": 109876000,
+    "freeCashFlow": 65353000,
+    "dividendsPaid": -10944000,
     "buybacks": 0,
-    "netDebt": 167834000,
-    "roeMedian": 0.12823667526076182,
-    "roeMin": 0.12338291501326777,
-    "roeYears": 3,
-    "conversion": 1.061491433315722,
-    "gearing": 0.42902351738241307,
-    "revenueCagr": 0.1789798043325561,
-    "cashFlowCagr": 0.10358027871568831,
-    "filedYears": 3
+    "netDebt": 323559000,
+    "roeMedian": 0.23951037097691108,
+    "roeMin": 0.12825438951058749,
+    "roeYears": 6,
+    "conversion": 2.385859770264695,
+    "gearing": 0.9656949796002423,
+    "revenueCagr": -0.0024487822164590556,
+    "cashFlowCagr": 0.0018883148759445412,
+    "filedYears": 15
    }
   },
   {
@@ -4132,22 +4136,22 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2021,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "PEN",
     "shares": 128719589,
     "sharesSource": "bulletin",
     "sharesIssued": 128719589,
-    "par": 0.9999952107731751,
+    "par": 0.08999561669502153,
     "capital": {
-     "year": 2021,
+     "year": 2025,
      "currency": "PEN",
-     "capital": 128719000,
+     "capital": 11584000,
      "classes": [
       {
        "kind": "common",
-       "capital": 86026000,
-       "weight": 0.6683240236484125,
+       "capital": 7742000,
+       "weight": 0.668335635359116,
        "tickers": [
         "UNITEXC1"
        ],
@@ -4156,12 +4160,12 @@
        },
        "shares": 86026412,
        "estimated": false,
-       "par": 0.9999952107731751
+       "par": 0.08999561669502153
       },
       {
        "kind": "investment",
-       "capital": 42693000,
-       "weight": 0.3316759763515876,
+       "capital": 3842000,
+       "weight": 0.331664364640884,
        "tickers": [
         "UNITEXI1"
        ],
@@ -4170,7 +4174,7 @@
        },
        "shares": 42693177,
        "estimated": false,
-       "par": 0.9999958541384728
+       "par": 0.08999096038226435
       }
      ],
      "sharesIssued": 128719589,
@@ -4179,22 +4183,22 @@
      "parSuspect": false,
      "treasury": 0
     },
-    "revenue": 4498000,
-    "netIncome": -15819000,
-    "equity": 94603000,
-    "operatingCashFlow": -757000,
-    "freeCashFlow": -757000,
+    "revenue": 0,
+    "netIncome": 553000,
+    "equity": 22493000,
+    "operatingCashFlow": -23328000,
+    "freeCashFlow": -23328000,
     "dividendsPaid": 0,
     "buybacks": 0,
-    "netDebt": 20830000,
-    "roeMedian": -0.09147049403475058,
-    "roeMin": -0.16721457036246207,
-    "roeYears": 3,
-    "conversion": null,
-    "gearing": 0.22018329228459985,
-    "revenueCagr": -0.5483669312321744,
+    "netDebt": -765000,
+    "roeMedian": 0.024585426577157336,
+    "roeMin": -0.1509763079859223,
+    "roeYears": 6,
+    "conversion": -42.184448462929474,
+    "gearing": -0.03401058106966612,
+    "revenueCagr": null,
     "cashFlowCagr": null,
-    "filedYears": 3
+    "filedYears": 15
    }
   },
   {
@@ -5257,21 +5261,21 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2024,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "PEN",
     "shares": 170269928,
     "sharesSource": "bulletin",
     "sharesIssued": 170269928,
-    "par": 0.3964998446466718,
+    "par": 1.0000004228579928,
     "capital": {
-     "year": 2024,
+     "year": 2025,
      "currency": "PEN",
-     "capital": 67512000,
+     "capital": 170270000,
      "classes": [
       {
        "kind": "common",
-       "capital": 67512000,
+       "capital": 170270000,
        "weight": 1,
        "tickers": [
         "EDUNASC1"
@@ -5281,7 +5285,7 @@
        },
        "shares": 170269928,
        "estimated": false,
-       "par": 0.3964998446466718
+       "par": 1.0000004228579928
       }
      ],
      "sharesIssued": 170269928,
@@ -5290,22 +5294,22 @@
      "parSuspect": false,
      "treasury": 0
     },
-    "revenue": 155735000,
-    "netIncome": 22338000,
-    "equity": 191417000,
-    "operatingCashFlow": 18326000,
-    "freeCashFlow": 2590000,
-    "dividendsPaid": 0,
+    "revenue": 581421000,
+    "netIncome": 63359000,
+    "equity": 207859000,
+    "operatingCashFlow": 151733000,
+    "freeCashFlow": 42420000,
+    "dividendsPaid": -64168000,
     "buybacks": 0,
-    "netDebt": 418929000,
-    "roeMedian": null,
-    "roeMin": null,
-    "roeYears": 0,
-    "conversion": 0.8202121469811574,
-    "gearing": 2.1885673686245215,
-    "revenueCagr": null,
-    "cashFlowCagr": null,
-    "filedYears": 0
+    "netDebt": 442137000,
+    "roeMedian": 0.2795925791196799,
+    "roeMin": 0.16926733601927052,
+    "roeYears": 6,
+    "conversion": 2.3948136807714766,
+    "gearing": 2.1271005826064786,
+    "revenueCagr": 0.0781571830883423,
+    "cashFlowCagr": 0.14059464134732957,
+    "filedYears": 15
    }
   },
   {
@@ -6770,63 +6774,65 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2014,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "PEN",
-    "shares": 43530000,
-    "sharesSource": "capital, par assumed",
-    "sharesIssued": 43530000,
-    "par": 1,
+    "shares": 22680290,
+    "sharesSource": "bulletin",
+    "sharesIssued": 69058175.5290087,
+    "par": 0.9780739135169788,
     "capital": {
-     "year": 2014,
+     "year": 2025,
      "currency": "PEN",
-     "capital": 43530000,
+     "capital": 67544000,
      "classes": [
       {
        "kind": "common",
-       "capital": 20898000,
-       "weight": 0.48008270158511374,
+       "capital": 45361000,
+       "weight": 0.6715770460736705,
        "tickers": [],
        "counted": {},
-       "shares": 20898000,
+       "shares": 46377885.5290087,
        "estimated": true,
-       "par": 1
+       "par": 0.9780739135169788
       },
       {
        "kind": "investment",
-       "capital": 22632000,
-       "weight": 0.5199172984148863,
+       "capital": 22183000,
+       "weight": 0.32842295392632953,
        "tickers": [
         "ETNAI1"
        ],
-       "counted": {},
-       "shares": 22632000,
-       "estimated": true,
-       "par": 1
+       "counted": {
+        "ETNAI1": 22680290
+       },
+       "shares": 22680290,
+       "estimated": false,
+       "par": 0.9780739135169788
       }
      ],
-     "sharesIssued": 43530000,
-     "listedWeight": 0.5199172984148863,
+     "sharesIssued": 69058175.5290087,
+     "listedWeight": 0.32842295392632953,
      "partlyListed": true,
      "parSuspect": false,
-     "treasury": 0
+     "treasury": -598000
     },
-    "revenue": 105669000,
-    "netIncome": 12792000,
-    "equity": 107883000,
-    "operatingCashFlow": 19774000,
-    "freeCashFlow": 16811000,
-    "dividendsPaid": -7900000,
-    "buybacks": -24463000,
-    "netDebt": 44924000,
-    "roeMedian": 0.11857289841773032,
-    "roeMin": 0.06069721476325094,
-    "roeYears": 4,
-    "conversion": 1.5458098811757348,
-    "gearing": 0.4164140782143619,
-    "revenueCagr": 0.021023882292712237,
-    "cashFlowCagr": 0.07938695456129152,
-    "filedYears": 4
+    "revenue": 184025000,
+    "netIncome": 7726000,
+    "equity": 142913000,
+    "operatingCashFlow": 5320000,
+    "freeCashFlow": -2003000,
+    "dividendsPaid": 0,
+    "buybacks": 0,
+    "netDebt": 111924000,
+    "roeMedian": 0.04361035600587286,
+    "roeMin": 0.008166879858309554,
+    "roeYears": 6,
+    "conversion": 0.6885840020709293,
+    "gearing": 0.7831617837425566,
+    "revenueCagr": 0.0511488597987122,
+    "cashFlowCagr": -0.07230137707730067,
+    "filedYears": 15
    }
   },
   {
@@ -7114,53 +7120,55 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2012,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "PEN",
-    "shares": 131502000,
-    "sharesSource": "capital, par assumed",
-    "sharesIssued": 131502000,
-    "par": 1,
+    "shares": 5388807,
+    "sharesSource": "bulletin",
+    "sharesIssued": 5388807,
+    "par": 53.74993017935139,
     "capital": {
-     "year": 2012,
+     "year": 2025,
      "currency": "PEN",
-     "capital": 131502000,
+     "capital": 289648000,
      "classes": [
       {
        "kind": "common",
-       "capital": 131502000,
+       "capital": 289648000,
        "weight": 1,
        "tickers": [
         "FCONFIC1"
        ],
-       "counted": {},
-       "shares": 131502000,
+       "counted": {
+        "FCONFIC1": 5388807
+       },
+       "shares": 5388807,
        "estimated": false,
-       "par": 1
+       "par": 53.74993017935139
       }
      ],
-     "sharesIssued": 131502000,
+     "sharesIssued": 5388807,
      "listedWeight": 1,
      "partlyListed": false,
-     "parSuspect": false,
+     "parSuspect": true,
      "treasury": 0
     },
     "revenue": null,
-    "netIncome": 36116000,
-    "equity": 223018000,
-    "operatingCashFlow": 69974000,
-    "freeCashFlow": 59074000,
-    "dividendsPaid": -345000,
+    "netIncome": 52390000,
+    "equity": 464624000,
+    "operatingCashFlow": 115868000,
+    "freeCashFlow": 106441000,
+    "dividendsPaid": -1016000,
     "buybacks": null,
-    "netDebt": 271551000,
-    "roeMedian": 0.1619420853922105,
-    "roeMin": 0.14517851135715434,
-    "roeYears": 2,
-    "conversion": 1.9374792335806845,
-    "gearing": 1.2176192056246582,
+    "netDebt": 169332000,
+    "roeMedian": 0.03820640302327763,
+    "roeMin": 0.008386184458845232,
+    "roeYears": 6,
+    "conversion": 2.21164344340523,
+    "gearing": 0.3644495333861359,
     "revenueCagr": null,
-    "cashFlowCagr": 0.8414695123555882,
-    "filedYears": 2
+    "cashFlowCagr": 0.022586926731088974,
+    "filedYears": 15
    }
   },
   {
@@ -7187,53 +7195,55 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2018,
-    "basis": "consolidated",
+    "year": 2023,
+    "basis": "individual",
     "currency": "PEN",
-    "shares": 181807000,
-    "sharesSource": "capital, par assumed",
-    "sharesIssued": 181807000,
-    "par": 1,
+    "shares": 166119790,
+    "sharesSource": "bulletin",
+    "sharesIssued": 166119790,
+    "par": 1.0000012641479983,
     "capital": {
-     "year": 2018,
+     "year": 2023,
      "currency": "PEN",
-     "capital": 181807000,
+     "capital": 166120000,
      "classes": [
       {
        "kind": "common",
-       "capital": 181807000,
+       "capital": 166120000,
        "weight": 1,
        "tickers": [
         "FCREDIC1"
        ],
-       "counted": {},
-       "shares": 181807000,
+       "counted": {
+        "FCREDIC1": 166119790
+       },
+       "shares": 166119790,
        "estimated": false,
-       "par": 1
+       "par": 1.0000012641479983
       }
      ],
-     "sharesIssued": 181807000,
+     "sharesIssued": 166119790,
      "listedWeight": 1,
      "partlyListed": false,
      "parSuspect": false,
      "treasury": 0
     },
     "revenue": null,
-    "netIncome": -15731000,
-    "equity": 230448000,
-    "operatingCashFlow": -41034000,
-    "freeCashFlow": -30019000,
+    "netIncome": -38711000,
+    "equity": 35333000,
+    "operatingCashFlow": -39500000,
+    "freeCashFlow": -39500000,
     "dividendsPaid": 0,
-    "buybacks": 0,
-    "netDebt": 145178000,
-    "roeMedian": -0.06826268832882039,
-    "roeMin": -0.10048376005822815,
-    "roeYears": 5,
+    "buybacks": null,
+    "netDebt": 97491000,
+    "roeMedian": -0.12468484987393995,
+    "roeMin": -1.0956046755158066,
+    "roeYears": 6,
     "conversion": null,
-    "gearing": 0.6299816010553357,
+    "gearing": 2.759205275521467,
     "revenueCagr": null,
     "cashFlowCagr": null,
-    "filedYears": 5
+    "filedYears": 11
    }
   },
   {
@@ -7417,53 +7427,53 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2013,
-    "basis": "consolidated",
+    "year": 2018,
+    "basis": "individual",
     "currency": "PEN",
-    "shares": 142293000,
-    "sharesSource": "capital, par assumed",
-    "sharesIssued": 142293000,
+    "shares": null,
+    "sharesSource": null,
+    "sharesIssued": 85234000,
     "par": 1,
     "capital": {
-     "year": 2013,
+     "year": 2018,
      "currency": "PEN",
-     "capital": 142293000,
+     "capital": 85234000,
      "classes": [
       {
        "kind": "common",
-       "capital": 142293000,
+       "capital": 85234000,
        "weight": 1,
        "tickers": [
         "FINTFCC1"
        ],
        "counted": {},
-       "shares": 142293000,
-       "estimated": false,
+       "shares": 85234000,
+       "estimated": true,
        "par": 1
       }
      ],
-     "sharesIssued": 142293000,
+     "sharesIssued": 85234000,
      "listedWeight": 1,
      "partlyListed": false,
      "parSuspect": false,
      "treasury": 0
     },
     "revenue": null,
-    "netIncome": 2551000,
-    "equity": 146199000,
-    "operatingCashFlow": -103409000,
-    "freeCashFlow": -103409000,
+    "netIncome": 449000,
+    "equity": 97920000,
+    "operatingCashFlow": 8211000,
+    "freeCashFlow": 8211000,
     "dividendsPaid": 0,
-    "buybacks": 0,
-    "netDebt": 113820000,
-    "roeMedian": 0.01744881975936908,
-    "roeMin": -0.06147441351647016,
-    "roeYears": 3,
-    "conversion": -40.536652293218346,
-    "gearing": 0.7785278969076396,
+    "buybacks": null,
+    "netDebt": 144597000,
+    "roeMedian": 0.004585375816993464,
+    "roeMin": -0.048438229188458505,
+    "roeYears": 6,
+    "conversion": 18.28730512249443,
+    "gearing": 1.476685049019608,
     "revenueCagr": null,
     "cashFlowCagr": null,
-    "filedYears": 3
+    "filedYears": 8
    }
   },
   {
@@ -7562,63 +7572,55 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2018,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "PEN",
-    "shares": 117818000,
-    "sharesSource": "capital, par assumed",
-    "sharesIssued": 117818000,
-    "par": 1,
+    "shares": 2407864,
+    "sharesSource": "bulletin",
+    "sharesIssued": 2407864,
+    "par": 1.0000564815953061,
     "capital": {
-     "year": 2018,
+     "year": 2025,
      "currency": "PEN",
-     "capital": 117818000,
+     "capital": 2408000,
      "classes": [
       {
        "kind": "common",
-       "capital": 107594000,
-       "weight": 0.9132220883056918,
+       "capital": 2408000,
+       "weight": 1,
        "tickers": [
         "FOSPACC1"
        ],
-       "counted": {},
-       "shares": 107594000,
-       "estimated": true,
-       "par": 1
-      },
-      {
-       "kind": "investment",
-       "capital": 10224000,
-       "weight": 0.08677791169430817,
-       "tickers": [],
-       "counted": {},
-       "shares": 10224000,
-       "estimated": true,
-       "par": 1
+       "counted": {
+        "FOSPACC1": 2407864
+       },
+       "shares": 2407864,
+       "estimated": false,
+       "par": 1.0000564815953061
       }
      ],
-     "sharesIssued": 117818000,
-     "listedWeight": 0.9132220883056918,
-     "partlyListed": true,
+     "sharesIssued": 2407864,
+     "listedWeight": 1,
+     "partlyListed": false,
      "parSuspect": false,
      "treasury": 0
     },
     "revenue": 0,
-    "netIncome": -4029000,
-    "equity": 265526000,
-    "operatingCashFlow": -5857000,
-    "freeCashFlow": -13022000,
+    "netIncome": -5212000,
+    "equity": 1825000,
+    "operatingCashFlow": -4586000,
+    "freeCashFlow": -5408000,
     "dividendsPaid": 0,
     "buybacks": 0,
-    "netDebt": -23796000,
-    "roeMedian": 0.08060429657558368,
-    "roeMin": -0.015173655310591054,
+    "netDebt": -2291000,
+    "roeMedian": -2.7736292428198435,
+    "roeMin": -80.57171768277257,
     "roeYears": 6,
     "conversion": null,
-    "gearing": -0.0896183424598721,
+    "gearing": -1.2553424657534247,
     "revenueCagr": null,
     "cashFlowCagr": null,
-    "filedYears": 8
+    "filedYears": 15
    }
   },
   {
@@ -7739,65 +7741,69 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2011,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "PEN",
-    "shares": null,
-    "sharesSource": null,
-    "sharesIssued": 269036000,
-    "par": 1,
+    "shares": 46574350,
+    "sharesSource": "bulletin",
+    "sharesIssued": 46574350,
+    "par": 1.0000055072767067,
     "capital": {
-     "year": 2011,
+     "year": 2025,
      "currency": "PEN",
-     "capital": 269036000,
+     "capital": 46575000,
      "classes": [
       {
        "kind": "common",
-       "capital": 179359000,
-       "weight": 0.6666728616244666,
+       "capital": 31050000,
+       "weight": 0.6666666666666666,
        "tickers": [
         "FUTURAC1"
        ],
-       "counted": {},
-       "shares": 179359000,
-       "estimated": true,
-       "par": 1
+       "counted": {
+        "FUTURAC1": 31049829
+       },
+       "shares": 31049829,
+       "estimated": false,
+       "par": 1.0000055072767067
       },
       {
        "kind": "investment",
-       "capital": 89677000,
-       "weight": 0.3333271383755334,
+       "capital": 15525000,
+       "weight": 0.3333333333333333,
        "tickers": [
         "FUTURAI1"
        ],
-       "counted": {},
-       "shares": 89677000,
-       "estimated": true,
-       "par": 1
+       "counted": {
+        "FUTURAI1": 15524521
+       },
+       "shares": 15524521,
+       "estimated": false,
+       "par": 1.0000308544141232
       }
      ],
-     "sharesIssued": 269036000,
+     "sharesIssued": 46574350,
      "listedWeight": 1,
      "partlyListed": false,
      "parSuspect": false,
-     "treasury": -6870000
+     "treasury": -841000
     },
-    "revenue": 174950000,
-    "netIncome": 15257000,
-    "equity": 357878000,
-    "operatingCashFlow": 29990000,
-    "freeCashFlow": 26573000,
-    "dividendsPaid": -14435000,
+    "revenue": 13232000,
+    "netIncome": -55122000,
+    "equity": 265957000,
+    "operatingCashFlow": 8717000,
+    "freeCashFlow": 8717000,
+    "dividendsPaid": -10122000,
     "buybacks": 0,
-    "netDebt": 97893000,
-    "roeMedian": null,
-    "roeMin": null,
-    "roeYears": 0,
-    "conversion": 1.9656551091302352,
-    "gearing": 0.2735373507172835,
-    "revenueCagr": null,
-    "cashFlowCagr": null,
-    "filedYears": 0
+    "netDebt": -5073000,
+    "roeMedian": 0.050674013279792963,
+    "roeMin": -0.20725906819523457,
+    "roeYears": 6,
+    "conversion": null,
+    "gearing": -0.019074512045180236,
+    "revenueCagr": -0.13342907757080003,
+    "cashFlowCagr": -0.034978929213609566,
+    "filedYears": 15
    }
   },
   {
@@ -8292,53 +8298,55 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2018,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "PEN",
-    "shares": null,
-    "sharesSource": null,
-    "sharesIssued": 25294000,
-    "par": 1,
+    "shares": 26758904,
+    "sharesSource": "bulletin",
+    "sharesIssued": 26758904,
+    "par": 0.33484181564386944,
     "capital": {
-     "year": 2018,
+     "year": 2025,
      "currency": "PEN",
-     "capital": 25294000,
+     "capital": 8960000,
      "classes": [
       {
        "kind": "common",
-       "capital": 25294000,
+       "capital": 8960000,
        "weight": 1,
        "tickers": [
         "INCRAIC1"
        ],
-       "counted": {},
-       "shares": 25294000,
-       "estimated": true,
-       "par": 1
+       "counted": {
+        "INCRAIC1": 26758904
+       },
+       "shares": 26758904,
+       "estimated": false,
+       "par": 0.33484181564386944
       }
      ],
-     "sharesIssued": 25294000,
+     "sharesIssued": 26758904,
      "listedWeight": 1,
      "partlyListed": false,
      "parSuspect": false,
      "treasury": 0
     },
-    "revenue": 82712000,
-    "netIncome": 9795000,
-    "equity": 116322000,
-    "operatingCashFlow": 33079000,
-    "freeCashFlow": 21250000,
-    "dividendsPaid": -52240000,
+    "revenue": 49390000,
+    "netIncome": 6873000,
+    "equity": 23900000,
+    "operatingCashFlow": 17548000,
+    "freeCashFlow": 14394000,
+    "dividendsPaid": 0,
     "buybacks": 0,
-    "netDebt": 105453000,
-    "roeMedian": null,
-    "roeMin": null,
-    "roeYears": 0,
-    "conversion": 3.377131189382338,
-    "gearing": 0.9065610976427503,
-    "revenueCagr": null,
-    "cashFlowCagr": null,
-    "filedYears": 0
+    "netDebt": 23592000,
+    "roeMedian": -0.04483502176654868,
+    "roeMin": -1.8153603568956234,
+    "roeYears": 6,
+    "conversion": 2.553179106649207,
+    "gearing": 0.9871129707112971,
+    "revenueCagr": -0.10669036643880958,
+    "cashFlowCagr": -0.09079856783094342,
+    "filedYears": 8
    }
   },
   {
@@ -8706,22 +8714,22 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2023,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "PEN",
     "shares": 12105393,
     "sharesSource": "bulletin",
     "sharesIssued": 12105393,
-    "par": 86.52058948040347,
+    "par": 1.0000509777759061,
     "capital": {
-     "year": 2023,
+     "year": 2025,
      "currency": "PEN",
-     "capital": 1350237000,
+     "capital": 12105000,
      "classes": [
       {
        "kind": "common",
-       "capital": 780722000,
-       "weight": 0.578211084424438,
+       "capital": 9024000,
+       "weight": 0.7454770755885998,
        "tickers": [
         "IIDEC1"
        ],
@@ -8730,12 +8738,12 @@
        },
        "shares": 9023540,
        "estimated": false,
-       "par": 86.52058948040347
+       "par": 1.0000509777759061
       },
       {
        "kind": "investment",
-       "capital": 569515000,
-       "weight": 0.4217889155755619,
+       "capital": 3081000,
+       "weight": 0.25452292441140023,
        "tickers": [
         "IIDEI1"
        ],
@@ -8744,31 +8752,31 @@
        },
        "shares": 3081853,
        "estimated": false,
-       "par": 184.79628976463187
+       "par": 0.9997232184662929
       }
      ],
      "sharesIssued": 12105393,
      "listedWeight": 1,
      "partlyListed": false,
-     "parSuspect": true,
-     "treasury": -2046000
+     "parSuspect": false,
+     "treasury": 0
     },
-    "revenue": 7394356000,
-    "netIncome": 2073226000,
-    "equity": 6904700000,
-    "operatingCashFlow": 2820603000,
-    "freeCashFlow": 2482583000,
-    "dividendsPaid": -152787000,
+    "revenue": 1785000,
+    "netIncome": 1258000,
+    "equity": 14257000,
+    "operatingCashFlow": 6391000,
+    "freeCashFlow": 6391000,
+    "dividendsPaid": -509000,
     "buybacks": 0,
-    "netDebt": -349905000,
-    "roeMedian": 0.7163039904100295,
-    "roeMin": 0.3002630092545657,
+    "netDebt": -7116000,
+    "roeMedian": 0.08823735708774637,
+    "roeMin": 0.07028476197377001,
     "roeYears": 6,
-    "conversion": 1.3420604121623678,
-    "gearing": -0.050676350891421786,
-    "revenueCagr": 0.07505798565972932,
-    "cashFlowCagr": 0.13977338471165668,
-    "filedYears": 11
+    "conversion": 5.080286168521463,
+    "gearing": -0.49912323770779266,
+    "revenueCagr": 0.1929401686116008,
+    "cashFlowCagr": 0.3083620092436603,
+    "filedYears": 15
    }
   },
   {
@@ -8790,21 +8798,21 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2023,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "PEN",
     "shares": 93291575,
     "sharesSource": "bulletin",
     "sharesIssued": 93291575,
-    "par": 5.526822759718656,
+    "par": 1.000004555609657,
     "capital": {
-     "year": 2023,
+     "year": 2025,
      "currency": "PEN",
-     "capital": 515606000,
+     "capital": 93292000,
      "classes": [
       {
        "kind": "common",
-       "capital": 515606000,
+       "capital": 93292000,
        "weight": 1,
        "tickers": [
         "ISICC1"
@@ -8814,31 +8822,31 @@
        },
        "shares": 93291575,
        "estimated": false,
-       "par": 5.526822759718656
+       "par": 1.000004555609657
       }
      ],
      "sharesIssued": 93291575,
      "listedWeight": 1,
      "partlyListed": false,
      "parSuspect": false,
-     "treasury": -203000
+     "treasury": 0
     },
-    "revenue": 386611000,
-    "netIncome": 189962000,
-    "equity": 2348566000,
-    "operatingCashFlow": 253680000,
-    "freeCashFlow": 210549000,
-    "dividendsPaid": -149479000,
+    "revenue": 14244000,
+    "netIncome": 35983000,
+    "equity": 183179000,
+    "operatingCashFlow": 7831000,
+    "freeCashFlow": 6773000,
+    "dividendsPaid": 0,
     "buybacks": 0,
-    "netDebt": 413688000,
-    "roeMedian": 0.08088425021906985,
-    "roeMin": 0.08088425021906985,
-    "roeYears": 1,
-    "conversion": 1.3148333393802123,
-    "gearing": 0.1761449326950999,
-    "revenueCagr": null,
-    "cashFlowCagr": null,
-    "filedYears": 1
+    "netDebt": -26059000,
+    "roeMedian": 0.1602693007962173,
+    "roeMin": 0.039471138966264314,
+    "roeYears": 6,
+    "conversion": 0.2176305477586638,
+    "gearing": -0.14225975684985726,
+    "revenueCagr": -0.03238913693882095,
+    "cashFlowCagr": 0.10266310926781541,
+    "filedYears": 6
    }
   },
   {
@@ -9786,55 +9794,55 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2023,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "PEN",
-    "shares": 576549718,
+    "shares": 752850119,
     "sharesSource": "bulletin",
-    "sharesIssued": 576549718,
-    "par": 0.9401218716752542,
+    "sharesIssued": 752850119,
+    "par": 0.9999998419340091,
     "capital": {
-     "year": 2023,
+     "year": 2025,
      "currency": "PEN",
-     "capital": 542027000,
+     "capital": 752850000,
      "classes": [
       {
        "kind": "common",
-       "capital": 542027000,
+       "capital": 752850000,
        "weight": 1,
        "tickers": [
         "POSITVC1"
        ],
        "counted": {
-        "POSITVC1": 576549718
+        "POSITVC1": 752850119
        },
-       "shares": 576549718,
+       "shares": 752850119,
        "estimated": false,
-       "par": 0.9401218716752542
+       "par": 0.9999998419340091
       }
      ],
-     "sharesIssued": 576549718,
+     "sharesIssued": 752850119,
      "listedWeight": 1,
      "partlyListed": false,
      "parSuspect": false,
-     "treasury": null
+     "treasury": 0
     },
-    "revenue": 1764693000,
-    "netIncome": 150138000,
-    "equity": 762066000,
-    "operatingCashFlow": 415081000,
-    "freeCashFlow": 384910000,
-    "dividendsPaid": -7200000,
+    "revenue": 962010000,
+    "netIncome": 270457000,
+    "equity": 1185883000,
+    "operatingCashFlow": 407756000,
+    "freeCashFlow": 263839000,
+    "dividendsPaid": -163149000,
     "buybacks": 0,
     "netDebt": null,
-    "roeMedian": 0.13109698803913813,
-    "roeMin": 0.06205182264214787,
+    "roeMedian": 0.2280638140524824,
+    "roeMin": 0.07171653154450801,
     "roeYears": 6,
-    "conversion": 1.5350571928358252,
+    "conversion": 1.507655560773062,
     "gearing": null,
-    "revenueCagr": 0.09812170244588292,
-    "cashFlowCagr": 0.07976466585472419,
-    "filedYears": 13
+    "revenueCagr": 0.11723596088444332,
+    "cashFlowCagr": 0.07081408208686457,
+    "filedYears": 15
    }
   },
   {
@@ -9865,15 +9873,15 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2011,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "PEN",
-    "shares": 72612000,
-    "sharesSource": "capital, par assumed",
-    "sharesIssued": 72612000,
-    "par": 1,
+    "shares": 9425879,
+    "sharesSource": "bulletin",
+    "sharesIssued": 9450085.962886257,
+    "par": 7.683739627890406,
     "capital": {
-     "year": 2011,
+     "year": 2025,
      "currency": "PEN",
      "capital": 72612000,
      "classes": [
@@ -9884,10 +9892,12 @@
        "tickers": [
         "LAIVEBC1"
        ],
-       "counted": {},
-       "shares": 72426000,
-       "estimated": true,
-       "par": 1
+       "counted": {
+        "LAIVEBC1": 9425879
+       },
+       "shares": 9425879,
+       "estimated": false,
+       "par": 7.683739627890406
       },
       {
        "kind": "investment",
@@ -9895,33 +9905,33 @@
        "weight": 0.0025615600727152536,
        "tickers": [],
        "counted": {},
-       "shares": 186000,
+       "shares": 24206.96288625632,
        "estimated": true,
-       "par": 1
+       "par": 7.683739627890406
       }
      ],
-     "sharesIssued": 72612000,
+     "sharesIssued": 9450085.962886257,
      "listedWeight": 0.9974384399272848,
      "partlyListed": false,
      "parSuspect": false,
      "treasury": 0
     },
-    "revenue": 340740000,
-    "netIncome": 7227000,
-    "equity": 122936000,
-    "operatingCashFlow": 10709000,
-    "freeCashFlow": 6776000,
-    "dividendsPaid": -1461000,
+    "revenue": 791608000,
+    "netIncome": 30213000,
+    "equity": 281461000,
+    "operatingCashFlow": 70603000,
+    "freeCashFlow": 33459000,
+    "dividendsPaid": -14288000,
     "buybacks": 0,
-    "netDebt": 48546000,
-    "roeMedian": 0.058786685755189694,
-    "roeMin": 0.058786685755189694,
-    "roeYears": 1,
-    "conversion": 1.4818043448180434,
-    "gearing": 0.39488839721481095,
-    "revenueCagr": null,
-    "cashFlowCagr": null,
-    "filedYears": 1
+    "netDebt": 31257000,
+    "roeMedian": 0.1105187979050162,
+    "roeMin": 0.033104119025323425,
+    "roeYears": 6,
+    "conversion": 2.33684175685963,
+    "gearing": 0.11105268580726993,
+    "revenueCagr": 0.06373455445620269,
+    "cashFlowCagr": 0.13333314407192698,
+    "filedYears": 15
    }
   },
   {
@@ -10857,67 +10867,57 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2023,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "USD",
-    "shares": 944805723,
+    "shares": 3127672078,
     "sharesSource": "bulletin",
-    "sharesIssued": 954962740.4977039,
-    "par": 0.4480646017424685,
+    "sharesIssued": 3127672078,
+    "par": 0.055946082465234706,
     "capital": {
-     "year": 2023,
+     "year": 2025,
      "currency": "USD",
-     "capital": 427885000,
+     "capital": 174981000,
      "classes": [
       {
        "kind": "common",
-       "capital": 423334000,
-       "weight": 0.989363964616661,
+       "capital": 174981000,
+       "weight": 1,
        "tickers": [
         "ATACOAC1",
         "ATACOBC1"
        ],
        "counted": {
-        "ATACOAC1": 520914220,
-        "ATACOBC1": 423891503
+        "ATACOAC1": 1724427384,
+        "ATACOBC1": 1403244694
        },
-       "shares": 944805723,
+       "shares": 3127672078,
        "estimated": false,
-       "par": 0.4480646017424685
-      },
-      {
-       "kind": "investment",
-       "capital": 4551000,
-       "weight": 0.01063603538333898,
-       "tickers": [],
-       "counted": {},
-       "shares": 10157017.497703942,
-       "estimated": true,
-       "par": 0.4480646017424684
+       "par": 0.055946082465234706
       }
      ],
-     "sharesIssued": 954962740.4977039,
-     "listedWeight": 0.989363964616661,
+     "sharesIssued": 3127672078,
+     "listedWeight": 1,
      "partlyListed": false,
      "parSuspect": false,
      "treasury": 0
     },
-    "revenue": 735337000,
-    "netIncome": 48341000,
-    "equity": 718983000,
-    "operatingCashFlow": 206163000,
-    "freeCashFlow": 77165000,
+    "revenue": 134687000,
+    "netIncome": 41727000,
+    "equity": 55502000,
+    "operatingCashFlow": 34218000,
+    "freeCashFlow": 18443000,
     "dividendsPaid": 0,
     "buybacks": 0,
-    "netDebt": -207567000,
-    "roeMedian": 0.14142945973633236,
-    "roeMin": -0.2549048171871428,
+    "netDebt": -68197000,
+    "roeMedian": 0.7518107455587186,
+    "roeMin": -0.04769647696476965,
     "roeYears": 6,
-    "conversion": 4.43905432465603,
-    "gearing": -0.2886952820859464,
-    "revenueCagr": 0.15182657444910586,
-    "cashFlowCagr": 0.13963888559140147,
-    "filedYears": 13
+    "conversion": 0.8200445754547415,
+    "gearing": -1.2287304961983352,
+    "revenueCagr": -0.00008479886173284878,
+    "cashFlowCagr": -0.03475342013388638,
+    "filedYears": 15
    }
   },
   {
@@ -12085,53 +12085,55 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2018,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "PEN",
-    "shares": 729434000,
-    "sharesSource": "capital, par assumed",
-    "sharesIssued": 729434000,
-    "par": 1,
+    "shares": 35838618,
+    "sharesSource": "bulletin",
+    "sharesIssued": 35838618,
+    "par": 1.5384521802710138,
     "capital": {
-     "year": 2018,
+     "year": 2025,
      "currency": "PEN",
-     "capital": 729434000,
+     "capital": 55136000,
      "classes": [
       {
        "kind": "common",
-       "capital": 729434000,
+       "capital": 55136000,
        "weight": 1,
        "tickers": [
         "RVIA5BC1"
        ],
-       "counted": {},
-       "shares": 729434000,
+       "counted": {
+        "RVIA5BC1": 35838618
+       },
+       "shares": 35838618,
        "estimated": false,
-       "par": 1
+       "par": 1.5384521802710138
       }
      ],
-     "sharesIssued": 729434000,
+     "sharesIssued": 35838618,
      "listedWeight": 1,
      "partlyListed": false,
      "parSuspect": false,
      "treasury": 0
     },
-    "revenue": 4200909000,
-    "netIncome": -74222000,
-    "equity": 2102490000,
-    "operatingCashFlow": 275380000,
-    "freeCashFlow": 100821000,
-    "dividendsPaid": -102773000,
+    "revenue": 259218000,
+    "netIncome": 68731000,
+    "equity": 134894000,
+    "operatingCashFlow": 125675000,
+    "freeCashFlow": 115587000,
+    "dividendsPaid": -78500000,
     "buybacks": 0,
-    "netDebt": 1413660000,
-    "roeMedian": 0.033552474233210866,
-    "roeMin": -0.05726394523490628,
+    "netDebt": -696000,
+    "roeMedian": 0.2985086020833767,
+    "roeMin": -0.003553976010661928,
     "roeYears": 6,
-    "conversion": 4.1899458340940905,
-    "gearing": 0.672374184895053,
-    "revenueCagr": -0.0014729018652820391,
-    "cashFlowCagr": null,
-    "filedYears": 8
+    "conversion": 1.8285053323827676,
+    "gearing": -0.005159606802378164,
+    "revenueCagr": 0.08890232734450998,
+    "cashFlowCagr": 0.0736480006676643,
+    "filedYears": 15
    }
   },
   {
@@ -12320,53 +12322,55 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2023,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "PEN",
-    "shares": 8226779000,
-    "sharesSource": "capital, par assumed",
-    "sharesIssued": 8226779000,
-    "par": 1,
+    "shares": 83931586,
+    "sharesSource": "bulletin",
+    "sharesIssued": 83931586,
+    "par": 6.300000097698619,
     "capital": {
-     "year": 2023,
+     "year": 2025,
      "currency": "PEN",
-     "capital": 8226779000,
+     "capital": 528769000,
      "classes": [
       {
        "kind": "common",
-       "capital": 8226779000,
+       "capital": 528769000,
        "weight": 1,
        "tickers": [
         "SANTCOC1"
        ],
-       "counted": {},
-       "shares": 8226779000,
+       "counted": {
+        "SANTCOC1": 83931586
+       },
+       "shares": 83931586,
        "estimated": false,
-       "par": 1
+       "par": 6.300000097698619
       }
      ],
-     "sharesIssued": 8226779000,
+     "sharesIssued": 83931586,
      "listedWeight": 1,
      "partlyListed": false,
      "parSuspect": false,
-     "treasury": -2000
+     "treasury": 0
     },
     "revenue": null,
-    "netIncome": 779512000,
-    "equity": 11561006000,
-    "operatingCashFlow": 1043073000,
-    "freeCashFlow": 907618000,
-    "dividendsPaid": 0,
-    "buybacks": 0,
-    "netDebt": 338987000,
-    "roeMedian": 0.13089008381646794,
-    "roeMin": 0.025398602535574234,
+    "netIncome": 97526000,
+    "equity": 838900000,
+    "operatingCashFlow": 30443000,
+    "freeCashFlow": 12096000,
+    "dividendsPaid": -23468000,
+    "buybacks": null,
+    "netDebt": 410218000,
+    "roeMedian": 0.07885833763034077,
+    "roeMin": -0.29451034696793105,
     "roeYears": 6,
-    "conversion": 1.3381102535945566,
-    "gearing": 0.029321583260141896,
+    "conversion": 0.3121526567274368,
+    "gearing": 0.4889951126475146,
     "revenueCagr": null,
-    "cashFlowCagr": -0.002760468228923507,
-    "filedYears": 12
+    "cashFlowCagr": -0.1721092015589768,
+    "filedYears": 15
    }
   },
   {
@@ -12936,15 +12940,15 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2011,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "USD",
-    "shares": null,
-    "sharesSource": null,
-    "sharesIssued": 11519000,
-    "par": 1,
+    "shares": 35979228,
+    "sharesSource": "bulletin",
+    "sharesIssued": 35979228,
+    "par": 0.3201593961060025,
     "capital": {
-     "year": 2011,
+     "year": 2025,
      "currency": "USD",
      "capital": 11519000,
      "classes": [
@@ -12955,10 +12959,12 @@
        "tickers": [
         "MINCORC1"
        ],
-       "counted": {},
-       "shares": 10210000,
-       "estimated": true,
-       "par": 1
+       "counted": {
+        "MINCORC1": 31890365
+       },
+       "shares": 31890365,
+       "estimated": false,
+       "par": 0.3201593961060025
       },
       {
        "kind": "investment",
@@ -12967,34 +12973,36 @@
        "tickers": [
         "MINCORI1"
        ],
-       "counted": {},
-       "shares": 1309000,
-       "estimated": true,
-       "par": 1
+       "counted": {
+        "MINCORI1": 4088863
+       },
+       "shares": 4088863,
+       "estimated": false,
+       "par": 0.32013789652526875
       }
      ],
-     "sharesIssued": 11519000,
+     "sharesIssued": 35979228,
      "listedWeight": 1,
      "partlyListed": false,
      "parSuspect": false,
      "treasury": 0
     },
-    "revenue": 119469000,
-    "netIncome": 49045000,
-    "equity": 72744000,
-    "operatingCashFlow": 52632000,
-    "freeCashFlow": 51404000,
-    "dividendsPaid": -44569000,
+    "revenue": 228618000,
+    "netIncome": 65692000,
+    "equity": 229894000,
+    "operatingCashFlow": 64080000,
+    "freeCashFlow": 15518000,
+    "dividendsPaid": 0,
     "buybacks": 0,
-    "netDebt": -12364000,
-    "roeMedian": null,
-    "roeMin": null,
-    "roeYears": 0,
-    "conversion": 1.0731369150779897,
-    "gearing": -0.16996590784119653,
-    "revenueCagr": null,
-    "cashFlowCagr": null,
-    "filedYears": 0
+    "netDebt": -17623000,
+    "roeMedian": 0.15433727946732667,
+    "roeMin": -0.00657338773933409,
+    "roeYears": 6,
+    "conversion": 0.9754612433781892,
+    "gearing": -0.07665706804005325,
+    "revenueCagr": 0.03325974140035193,
+    "cashFlowCagr": -0.00451914099909978,
+    "filedYears": 15
    }
   },
   {
@@ -13026,22 +13034,22 @@
    ],
    "hasConsolidated": true,
    "latest": {
-    "year": 2024,
-    "basis": "consolidated",
+    "year": 2025,
+    "basis": "individual",
     "currency": "USD",
     "shares": 162497656,
     "sharesSource": "bulletin",
     "sharesIssued": 162497656,
-    "par": 4.811759559087444,
+    "par": 2.113117821978495,
     "capital": {
-     "year": 2024,
+     "year": 2025,
      "currency": "USD",
-     "capital": 751288000,
+     "capital": 343045000,
      "classes": [
       {
        "kind": "common",
-       "capital": 750497000,
-       "weight": 0.9989471414424296,
+       "capital": 329586000,
+       "weight": 0.960766080251862,
        "tickers": [
         "BROCALC1"
        ],
@@ -13050,12 +13058,12 @@
        },
        "shares": 155971426,
        "estimated": false,
-       "par": 4.811759559087444
+       "par": 2.113117821978495
       },
       {
        "kind": "investment",
-       "capital": 791000,
-       "weight": 0.0010528585575704658,
+       "capital": 13459000,
+       "weight": 0.039233919748138,
        "tickers": [
         "BROCALI1"
        ],
@@ -13064,7 +13072,7 @@
        },
        "shares": 6526230,
        "estimated": false,
-       "par": 0.12120320613891941
+       "par": 2.0622932382095023
       }
      ],
      "sharesIssued": 162497656,
@@ -13073,22 +13081,22 @@
      "parSuspect": false,
      "treasury": 0
     },
-    "revenue": 1154605000,
-    "netIncome": 402689000,
-    "equity": 3390689000,
-    "operatingCashFlow": 486059000,
-    "freeCashFlow": 148316000,
-    "dividendsPaid": -25783000,
+    "revenue": 532908000,
+    "netIncome": 124712000,
+    "equity": 512628000,
+    "operatingCashFlow": 145191000,
+    "freeCashFlow": 92485000,
+    "dividendsPaid": -28096000,
     "buybacks": 0,
-    "netDebt": 176618000,
-    "roeMedian": 0.006604112477797809,
-    "roeMin": -0.11150280831270695,
+    "netDebt": -171828000,
+    "roeMedian": 0.07893277388949813,
+    "roeMin": -0.08923877831062825,
     "roeYears": 6,
-    "conversion": 1.1676728414487956,
-    "gearing": 0.052089118170377764,
-    "revenueCagr": -0.024589388486823682,
-    "cashFlowCagr": -0.012821187368644682,
-    "filedYears": 13
+    "conversion": 1.1642103406247994,
+    "gearing": -0.33519043048760505,
+    "revenueCagr": 0.051332209680622354,
+    "cashFlowCagr": 0.06401569666079565,
+    "filedYears": 15
    }
   },
   {
