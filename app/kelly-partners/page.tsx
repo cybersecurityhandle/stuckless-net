@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CompanyHoldingsView } from "@/components/company-holdings";
 import { KELLY_PARTNERS } from "@/lib/kelly-partners";
 
@@ -15,6 +16,15 @@ export default function Page() {
       <p className="mt-2 max-w-3xl text-muted-foreground">
         Kelly Partners&apos; accounting firms and other businesses from its FY2026 annual report, and every deal it has announced
         on the ASX. Hover a node for details.
+      </p>
+      <p className="mt-4 text-sm">
+        <Link href="/kelly-partners/analysis" className="underline hover:text-foreground">
+          Read the analysis: what reaches a shareholder
+        </Link>
+        <span className="text-muted-foreground">
+          {" "}
+          · A$159.2M of revenue, A$3.5M of statutory profit to the listed parent, and the Nasdaq Class B terms
+        </span>
       </p>
       <CompanyHoldingsView config={KELLY_PARTNERS} />
     </div>

@@ -22,6 +22,7 @@ const PAGES: { path: string; changeFrequency: "daily" | "weekly" | "monthly"; pr
   { path: "/boston-omaha", changeFrequency: "monthly", priority: 0.6 },
   { path: "/biglari", changeFrequency: "monthly", priority: 0.6 },
   { path: "/kelly-partners", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/kelly-partners/analysis", changeFrequency: "monthly", priority: 0.7 },
   { path: "/teqnion", changeFrequency: "monthly", priority: 0.6 },
   { path: "/lumine", changeFrequency: "monthly", priority: 0.6 },
   { path: "/asseco", changeFrequency: "monthly", priority: 0.6 },
