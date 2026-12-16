@@ -68,15 +68,15 @@ const LADDER = [
 
 const VALUATION = [
   ["A$10.77 (Dec 2025)", "488", "2.1%", "48.8x", "45.2x", "138x"],
-  ["A$4.29 (late Oct 2026)", "194", "5.2%", "19.4x", "18.0x", "54.9x"],
+  ["A$4.29 (late Oct 2026)", "194", "5.1%", "19.4x", "18.0x", "55.0x"],
   ["A$4.11 (7 Dec 2026)", "186", "5.4%", "18.6x", "17.2x", "52.7x"],
-  ["A$3.79 (FY26 close)", "172", "5.8%", "17.1x", "15.9x", "48.5x"],
-  ["A$3.35 (52-week low)", "152", "6.6%", "15.1x", "14.1x", "42.9x"],
+  ["A$3.79 (FY26 close)", "172", "5.8%", "17.2x", "15.9x", "48.6x"],
+  ["A$3.35 (52-week low)", "152", "6.6%", "15.2x", "14.0x", "42.9x"],
 ];
 
 const LEVERAGE = [
   ["Borrowings only, net of matched receivables", "47.8", "45.2", "1.06x"],
-  ["Borrowings only (the company's basis)", "70.8", "45.2", "1.52x"],
+  ["Borrowings only, no netting", "70.8", "45.2", "1.57x"],
   ["Including leases, net of matched receivables", "85.3", "51.7", "1.65x"],
   ["Including leases, gross", "108.2", "51.7", "2.09x"],
 ];
@@ -164,8 +164,9 @@ export default function Page() {
         />
         <p>
           Two numbers from that table carry the whole valuation. Free cash flow attributable to shareholders is A$10.0M
-          and statutory attributable profit is A$3.5M. The A$6.5M between them is substantially amortisation of acquired
-          customer relationships, which was A$9,579K in FY26 against A$7,432K in FY25. If bought client books hold their
+          and statutory attributable profit is A$3.5M. The A$6.5M between them is principally the parent&apos;s share of amortisation of acquired
+          customer relationships, which was A$9,431K in FY26 against A$7,132K in FY25, with one-off acquisition items
+          alongside it. Total amortisation of intangible assets, including software, was A$9,579K against A$7,432K. If bought client books hold their
           revenue indefinitely, that amortisation is not an economic cost and A$10.0M is the right number. If they decay
           and have to be replaced by buying more firms, it is a real cost and A$3.5M is closer to the truth. With organic
           growth at 2.9 points of the 18.2, FY2026 does not settle it, and leans toward the second reading.
@@ -202,11 +203,11 @@ export default function Page() {
         <Table
           head={["Basis", "Net debt A$M", "EBITDA A$M", "Leverage"]}
           rows={LEVERAGE}
-          foot="Underlying EBITDA A$45.2M; A$51.7M adds back lease payments where leases are capitalised. The netting and the ratios are mine, from Notes 12 and 27."
+          foot="Underlying EBITDA A$45.2M; A$51.7M adds back lease payments where leases are capitalised. The netting and the ratios are mine, from Notes 12 and 27. The company reports gearing of 1.52x; that implies a denominator nearer A$46.6M than the A$45.2M used here, and the annual report does not give its definition, so these rows are on one consistent basis rather than on the company&apos;s."
         />
         <p>
-          The company&apos;s 1.52x sits in the middle of a defensible range rather than at the flattering end. On the
-          most conservative sensible basis it is 1.65x. Interest cover is 3.2x on total finance costs and 5.1x on
+          The company&apos;s reported 1.52x sits at the low end of a defensible range rather than outside it, and on the
+          most conservative sensible basis the figure is 1.65x. Interest cover is 3.2x on total finance costs and 5.1x on
           borrowings interest alone. Operating cash flow is A$38.9M after interest and tax at 104.9% conversion, which
           is the cash profile of a firm that bills ahead and collects fast. Westpac kept lending through a year in which
           the share price fell about 65%. This is not a stretched balance sheet.
@@ -225,13 +226,13 @@ export default function Page() {
         <p>
           Finance costs were A$8,977K against A$3,533K of statutory attributable profit, so lenders receive 2.54x what
           shareholders earn, and interest consumes about 90% of the A$10.0M of attributable free cash flow. Amortisation
-          of intangibles, at A$9,579K, is a claim of similar size. Each of the two largest items ahead of a shareholder
+          of intangible assets, at A$9,579K, is a claim of similar size. Each of the two largest items ahead of a shareholder
           is nearly three times what reaches one.
         </p>
         <p className="font-medium text-foreground">The CEO is paid on revenue, not on profit or return</p>
         <p>
-          From the FY26 directors&apos; report and repeated verbatim in Form 20-F Item 6.B: total fixed annual
-          remuneration &ldquo;to be based upon 1% of the actual audited revenues of the Kelly Partners Group.&rdquo; Cash
+          Form 20-F Item 6.B, on the chairman and chief executive&apos;s service agreement: &ldquo;Total fixed annual
+          remuneration based on 1% of the actual audited revenues of the Kelly Partners Group.&rdquo; Cash
           salary and fees were A$1,564,204, up 17.8% as revenue rose 18.2%. One percent of A$159.17M is A$1.592M, so the
           formula checks out. At-risk remuneration is 0% in both years, there is no short or long-term incentive, and
           the 20-F states he has never been granted or gifted equity. The filing says the quiet part itself: for fiscal
@@ -258,7 +259,7 @@ export default function Page() {
           Exchange Act will prohibit the facility once the shares are registered, which is why it has to go.
         </p>
         <p>
-          The context is that, as reported by the Australian Financial Review and others, roughly 34% of his stake was
+          The context, from secondary reporting rather than from filings I have read, is that roughly 34% of his stake was
           pledged to an outside lender for personal borrowings taken when the stock traded between A$7.79 and A$13.60,
           margin calls began in March 2026, and over seven million shares were taken by lenders. His holding fell from
           21,086,704 at 1 July 2025 to 16,836,118 at 30 June 2026 and then by a further 2,658,000, at A$3.66 a share. So
@@ -306,16 +307,36 @@ export default function Page() {
           <li>Ten votes per Class B share on a poll, issued as a pro rata bonus of one per seven post-consolidation ordinary shares: about 2,155,950 Class B against 15,091,652 ordinary.</li>
           <li>At completion that is 12.5% of shares and <span className="font-medium text-foreground">58.8% of total voting power</span>.</li>
           <li>Class B is unlisted and cannot be transferred without company consent; any other purported transfer is void. To sell, a holder must first reclassify one-for-one into ordinary, which destroys the ten votes.</li>
-          <li>No sunset. They do not convert on the passage of time, on any change in the shareholding of the founder entities, or on the death or incapacity of any person.</li>
-          <li>The chairman must be a Class B director while any Class B director is willing to serve, and holds a casting vote. Class B directors are elected by Class B holders voting as a separate class.</li>
+          <li>No sunset, in the filing&apos;s own words: they do not convert on the passage of time, on any change in the shareholding of the founder entities, or on the death or incapacity of any person.</li>
+          <li>The chairman must be a Class B director while any Class B director is willing to serve, and the chairman has a casting vote at board and general meetings. Class B directors are elected by Class B holders voting as a separate class, cannot be removed by shareholders generally unless a replacement has been appointed, and only they may increase the maximum number of directors. A board quorum requires one.</li>
+          <li>Further Class B shares may be issued with the approval of Class B holders voting as a separate class, without a vote of ordinary holders.</li>
         </ul>
         <p>
           The bonus issue looks egalitarian and is not, because the only way an ordinary holder realises value from Class
-          B is to convert it and surrender the votes. The filing states the result: founder voting power is about 28.5%
-          at completion, rising to about 49.2% if all Class B were reclassified, or about 45.3% after the trust
-          purchase. Set that against economics moving the other way, from 31.32% of the company at 30 October 2026 to
-          about 28.01% after the trust purchase. Forced selling cut the founder&apos;s ownership; the restructure
-          restores the control, permanently.
+          B is to reclassify it into ordinary and surrender the ten votes. That asymmetry is the mechanism, and the
+          filing describes it plainly: because Class B carries ten votes each, the voting power of the founder entities
+          &ldquo;will increase as other holders reclassify their Class B Shares into Ordinary Shares in order to sell
+          them, even if the Founder Entities acquire no further shares.&rdquo;
+        </p>
+        <p>
+          The numbers need care, and I had them pitched too high on a first pass. At the capital restructure completion
+          date the founder entities&apos; voting power is expected to be about{" "}
+          <span className="font-medium text-foreground">28.5%</span>, because the employee share trust reclassifies the
+          Class B it receives. That is roughly in line with their economic holding, which falls from 14,178,118 ordinary
+          shares (31.32%) at 30 October 2026 to about 12,680,422 (about 28.01%) after the trust purchase. The higher
+          figures are a ceiling under a stated and extreme assumption: if the founder entities retained all of their
+          ordinary and Class B shares and <span className="italic">every other holder</span> reclassified all of theirs,
+          their voting power would reach about 49.2%, or about 45.3% after the trust purchase. So the honest reading is
+          not that control jumps to 45% at listing. It is that the ceiling is 45% and the path there is other people
+          selling.
+        </p>
+        <p>
+          Two qualifications belong next to that, both from the same filing and both cutting against the strongest
+          version of the case. Class B holders keep a majority of total voting power only while Class B represents more
+          than about 9.1% of shares on issue, which means they lose it if more than roughly 27% of the Class B
+          originally issued is reclassified. And a majority of voting power alone does not carry a special resolution,
+          which needs at least 75% of votes cast, or any resolution that also requires separate class approval. Ordinary
+          holders are not left with nothing.
         </p>
         <p>
           One more line from the same document: 20-F Item 16J, insider trading policies, reads{" "}
@@ -382,11 +403,13 @@ export default function Page() {
         <p>
           The last of those is the one that does not get refinanced. A 1%-of-revenue pay formula with nothing at risk, a
           12.09% company loan to the CEO at its cap with a two-year extension and a trust buying his shares to retire
-          it, partner buy-ins funded at a negative spread, and a permanent ten-vote class that ratchets founder control
-          toward 45% as other holders sell, are the same fact appearing in different places. A low multiple compensates
-          for a cheap asset. It does not compensate for having no mechanism to ever change anything. On the numbers this
-          is a controlled company at roughly 19x attributable free cash flow, not a compounder with a governance
-          blemish.
+          it, partner buy-ins funded at a negative spread, and a permanent ten-vote class whose ceiling is about 45% of
+          the votes and whose path there is other holders selling, are the same fact appearing in different places. A
+          low multiple compensates for a cheap asset. It compensates less well for a structure in which the founder, on
+          the filing&apos;s own wording, &ldquo;could in time control the outcome of substantially all matters submitted
+          to shareholders.&rdquo; Ordinary holders keep a blocking position on special resolutions, so this is not a
+          company without recourse. It is a controlled company at roughly 19x attributable free cash flow, which is a
+          different thing from a compounder with a governance blemish, and should be priced as one.
         </p>
       </Section>
 
@@ -401,8 +424,13 @@ export default function Page() {
           ))}
         </ul>
         <p className="text-xs">
-          Margin call and share disposal details are from reporting by the Australian Financial Review and Wilson Asset
-          Management and from Appendix 3Y notices as reported by aggregators, not read directly off the originals. The
+          Checked against the primary filings on 15 December 2026: the 1% remuneration formula, the 12.09% loan and its
+          balances, the Class B voting and transfer terms, the founder voting percentages, Item 16J, statutory
+          attributable profit, the borrowings and lease balances, finance costs and rates, interest income, partner
+          loans, the A$18.2M unrefinanced term debt, the A$2.4M of unused term facility and the Cunningham resignation
+          date all tie to the Form 20-F or the FY2026 annual report. Margin call and share disposal details do not: they
+          are from secondary reporting and from Appendix 3Y notices as summarised by aggregators, not read off the
+          originals. The
           claim that the 1% revenue base includes booked work in progress is an inference from AASB 15 revenue
           recognition, not a disclosure, and is unverified. Implied rates on partner loans, the leverage netting and the
           cash flow ladder are my arithmetic, not the company&apos;s.
