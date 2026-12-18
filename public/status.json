@@ -6,10 +6,10 @@
   "seconds": 11
  },
  "refresh-13f": {
-  "ranAt": "2026-12-18T13:41:15.284Z",
+  "ranAt": "2026-12-18T13:47:19.478Z",
   "ok": true,
   "summary": "85 managers",
-  "seconds": 71
+  "seconds": 70
  },
  "refresh-fivefactor": {
   "ranAt": "2026-12-17T22:46:36.365Z",
