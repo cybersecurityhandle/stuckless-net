@@ -158,6 +158,16 @@ export default function Page() {
           equivalent Class A share, which is $475 to $495 a B share. The stock is $585.42. Whatever else is true of the
           new arrangement, the first repurchases under it were made well.
         </p>
+        <p>
+          The spending did not stop at the quarter end. On 29 October Berkshire closed a $330M purchase of 10 million
+          newly issued ordinary shares of{" "}
+          <Link href="/bsp/analysis" className="underline hover:text-foreground">
+            Bending Spoons
+          </Link>
+          , the Milan software acquirer that listed on Nasdaq in July, at $33.00 against a market price of $40.36
+          today. It is a rounding error against $730bn of assets and it is the sort of position that would not have
+          appeared at all in the nine months before this one.
+        </p>
       </Section>
 
       <Section id="twocolumn" title="The two columns">
