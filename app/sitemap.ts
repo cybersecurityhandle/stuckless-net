@@ -33,6 +33,7 @@ const PAGES: { path: string; changeFrequency: "daily" | "weekly" | "monthly"; pr
   { path: "/pinetree", changeFrequency: "monthly", priority: 0.6 },
   { path: "/ibkr/analysis", changeFrequency: "monthly", priority: 0.7 },
   { path: "/vrsn/analysis", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/ko/analysis", changeFrequency: "monthly", priority: 0.7 },
   { path: "/insiders", changeFrequency: "daily", priority: 0.7 },
   { path: "/digest", changeFrequency: "weekly", priority: 0.7 },
   { path: "/screener", changeFrequency: "daily", priority: 0.7 },
