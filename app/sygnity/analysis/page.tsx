@@ -243,8 +243,8 @@ export default function Page() {
           Gross margin went from 19.6% in FY2013 to 30.0% in FY2019, 40.3% in FY2024, 46.5% in FY2025 and 47.8% in the
           nine months to September 2026. Operating margin went from 12.5% in FY2019 to 25.5% in FY2025. Revenue is
           barely above where it stood in FY2016 while profit has gone from a PLN 123.3M loss in FY2017 to a PLN 77.3M
-          profit in FY2025: this is not a growth story bolted onto a growth story, it is a company that threw away
-          PLN 150M of hardware resale and low-margin integration work and kept the products. FY2025 revenue of PLN
+          profit in FY2025. The company threw away about PLN 150M of hardware resale and low-margin integration work
+          and kept the products. FY2025 revenue of PLN
           350.3M came from 875 separate projects, against 582 in FY2024, split 37% public sector, 28% banking and
           finance, 21% utilities, 7% retail and 7% other. There is no single contract holding the number up.
         </p>
@@ -343,15 +343,59 @@ export default function Page() {
           the company&apos;s 12.2% rate, 8.6% at 11%, and 5.6% at 10%. On statutory earnings rather than owner earnings
           those become 14.5%, 11.1% and 8.0%. Against a business that just grew pre-tax profit 53% in nine months, on
           margins its own impairment model expects to keep rising, those are not heroic assumptions. They are also not
-          a margin of safety. The honest summary is that at PLN 87.20 you are paying a fair price for continued
-          execution, and the discount only appears lower down: the 52-week low of PLN 65.60 put the operating business
-          at 10.2x EBIT.
+          a margin of safety. At PLN 87.20 you are paying a fair price for continued execution. The discount only
+          appears lower down: the 52-week low of PLN 65.60 put the operating business at 10.2x EBIT.
+        </p>
+      </Section>
+
+      <Section id="family" title="Against the rest of the family">
+        <p>
+          Topicus trades at about 113x trailing earnings and Constellation at about 87x, on the same screener and the
+          same day that Sygnity shows 19x. That comparison gets quoted a lot and most of it is an accounting artefact.
+          Both parents are serial acquirers whose reported profit is struck after amortising the intangibles they keep
+          buying, so statutory earnings sit well below the cash those businesses produce. Sygnity&apos;s do not: PLN
+          1.5M of capex, no capitalised development, PLN 10.3M of PPA. Put all three on a cash basis and the parents
+          come down a long way.
         </p>
         <p>
-          The one place a genuine discount does show up is inside the family. On the same screener and the same day,
-          Topicus trades at about 113x trailing earnings and Constellation at about 87x, against Sygnity at 19x on the
-          trailing figures here. Some of that gap is deserved, because Sygnity is one country, one currency, three
-          sectors and a 27% float. It is not obvious that all of it is.
+          I am not going to say how far, because the add-back that does it is the one refused on the{" "}
+          <Link href="/kelly-partners/analysis" className="underline hover:text-foreground">
+            Kelly Partners page
+          </Link>
+          , and granting it here while refusing it there would be convenient rather than consistent. So take the
+          multiples at face value. The gap still has to be explained, and three things explain it.
+        </p>
+        <p className="font-medium text-foreground">Somewhere to put the money</p>
+        <p>
+          Constellation&apos;s multiple is paid for its ability to place a billion dollars a year into vertical
+          software at its own hurdle rates, and to do it again the next year. That is what a reinvestment multiple is:
+          a claim that a retained dollar comes back as more than a dollar. Sygnity&apos;s retained zloty earns 1.9% in
+          a deposit account. Its chief executive has now written twice that he could not find enough to buy, and by his
+          own account the company placed just under half of 2025&apos;s free cash. Deal spend has run at roughly PLN
+          35M a year against free cash above PLN 100M, in tickets between €2.7M and €7.2M. Until that changes this is
+          an operating business that happens to generate cash, and those get priced on what they earn.
+        </p>
+        <p className="font-medium text-foreground">The discount rate</p>
+        <p>
+          Management discounts its own cash flows at 12.2%. A Canadian acquirer discounts at something nearer 9%.
+          Capitalised in perpetuity on the same growth those two rates are worth 9.8x and 14.3x, so about four and a
+          half turns of the gap is the zloty and nothing else. That calculation is mine; the 12.2% is the
+          company&apos;s own, from its impairment test.
+        </p>
+        <p className="font-medium text-foreground">What the revenue does when nobody is selling</p>
+        <p>
+          Constellation&apos;s maintenance base renews. Seventy percent of Sygnity&apos;s revenue is recognised at a
+          point in time, much of it implementation work won in public tenders that have to be won again, and a good
+          part of the last two years came from regulatory programmes that land once: the EBA reporting packages, DPM
+          2.0, TARGET, Elixir in XML, the goAML changes, the CSIRE energy market integration. That revenue is worth
+          having. It is not worth the multiple of revenue that renews itself.
+        </p>
+        <p>
+          The useful comparison is next door rather than in Toronto. Asseco Poland trades at about 17.4x, on earnings
+          already attributable to its own shareholders rather than consolidated. Sygnity at 19x is a small premium to
+          that, and it earns the premium on margin, on net cash and on growth. Measured against the company it actually
+          resembles, Sygnity is priced about where it should be, and the 87x up the ownership chain is not a reason to
+          pay more.
         </p>
       </Section>
 
@@ -419,10 +463,10 @@ export default function Page() {
           decision therefore rests entirely on the thing a minority holder does not control: PLN 281M of cash, earning
           1.9%, held by a company whose chief executive has twice written that he could not find enough to buy with
           it, inside a group that takes a growing service fee from the subsidiary and sells the subsidiary assets it
-          bought itself. That is a structure, not a scandal, and Constellation&apos;s subsidiaries have been a good
-          place to be a minority. But it means the quality here is real and the ownership of that quality is shared on
-          terms the float does not set. A fair price for a very good business whose capital allocation belongs to
-          someone else is a hold at PLN 87, and a buy nearer PLN 65.
+          bought itself. Minorities in Constellation subsidiaries have generally done well out of that arrangement,
+          so this is a question of terms rather than of trust. The quality is real and the float does not set the terms
+          on which it gets shared. A fair price for a very good business whose capital allocation belongs to someone
+          else is a hold at PLN 87, and a buy nearer PLN 65.
         </p>
       </Section>
 
