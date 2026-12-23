@@ -17,7 +17,7 @@ const GROUPS: { title: string; pages: { href: string; name: string; about: strin
       { href: "/csu", name: "Constellation Software", about: "Every company in its nine operating groups, its PEMS minority stakes, and yearly acquisition spend" },
       { href: "/topicus", name: "Topicus", about: "The Dutch Topicus business, every TSS deal since 2016, and its listed stakes" },
       { href: "/lumine", name: "Lumine Group", about: "36 communications and media software companies, with the year each was bought" },
-      { href: "/sygnity", name: "Sygnity", about: "Topicus's Polish subsidiary and the software companies it has bought since 2024" },
+      { href: "/sygnity", name: "Sygnity", about: "Topicus's Polish subsidiary, the companies it has bought since 2024, and a valuation" },
       { href: "/asseco", name: "Asseco Poland", about: "Its group structure across Poland, Asseco International and Formula Systems" },
       { href: "/pinetree", name: "Pinetree Capital", about: "Minority stakes in listed software companies, and every position since 2020" },
     ],
