@@ -177,6 +177,18 @@ function num(v: unknown): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
+/**
+ * A price, or nothing. The board and the history endpoint both report a zero
+ * open, high and low on a session a line did not deal in, rather than leaving
+ * the field out, and a zero taken at face value becomes a 52-week low of
+ * nothing at all and a range the price sits at the top of forever. A traded
+ * price on this exchange is never zero, so a non-positive one is missing.
+ */
+function price(v: unknown): number | null {
+  const n = num(v);
+  return n != null && n > 0 ? n : null;
+}
+
 /** "S/" → PEN, "US$" → USD */
 function currencyOf(v: string | undefined): string {
   return v && v.includes("$") ? "USD" : "PEN";
@@ -294,9 +306,9 @@ function readHistory(): Closes {
       let series = out.get(nemonico);
       if (!series) out.set(nemonico, (series = new Map()));
       series.set(date, {
-        open: num(open),
-        high: num(high),
-        low: num(low),
+        open: price(open),
+        high: price(high),
+        low: price(low),
         close: c,
         volume: num(volume),
         turnover: num(turnover),
@@ -391,9 +403,9 @@ async function main() {
       if (!date || close == null || close <= 0) continue;
       if (!series.has(date)) addedBars++;
       series.set(date, {
-        open: num(row.open),
-        high: num(row.high),
-        low: num(row.low),
+        open: price(row.open),
+        high: price(row.high),
+        low: price(row.low),
         close,
         volume: num(row.quantityNegotiated),
         turnover: num(row.solAmountNegotiated),
@@ -448,7 +460,7 @@ async function main() {
 
     // The board carries the live price; the history's last close stands in for
     // a name that is quoted but has not traded today
-    const live = num(r.last);
+    const live = price(r.last);
     const last = live ?? newest?.[1].close ?? null;
     const lastDate = live != null ? day(r.lastDate) : (newest?.[0] ?? null);
 
@@ -465,11 +477,11 @@ async function main() {
       previous: num(r.previous),
       previousDate: day(r.previousDate),
       changePct: num(r.percentageChange),
-      bid: num(r.buy),
-      ask: num(r.sell),
-      open: num(r.opening),
-      low: num(r.minimun),
-      high: num(r.maximun),
+      bid: price(r.buy),
+      ask: price(r.sell),
+      open: price(r.opening),
+      low: price(r.minimun),
+      high: price(r.maximun),
       volume: num(r.negotiatedQuantity),
       turnover: num(r.negotiatedAmount),
       trades: num(r.operationsNumber),
