@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { TopicusWeb } from "@/components/topicus-web";
 
 export const metadata: Metadata = {
@@ -14,6 +15,16 @@ export default function TopicusPage() {
       <p className="mt-2 max-w-3xl text-muted-foreground">
         Topicus.com, Constellation Software&apos;s European arm: the Dutch Topicus business, every company its TSS group has
         announced buying since 2016, and its listed stakes. Hover a node for details; click a company for its announcement.
+      </p>
+      <p className="mt-4 text-sm">
+        <Link href="/topicus/analysis" className="underline hover:text-foreground">
+          Read the analysis: the share count, the stake and the hurdle rate
+        </Link>
+        <span className="text-muted-foreground">
+          {" "}
+          · 129.8M fully diluted shares against 84.0M listed, an Asseco stake carried €671M below market, and 5%
+          organic growth
+        </span>
       </p>
       <TopicusWeb />
     </div>

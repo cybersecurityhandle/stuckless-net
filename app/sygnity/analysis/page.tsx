@@ -350,20 +350,25 @@ export default function Page() {
 
       <Section id="family" title="Against the rest of the family">
         <p>
-          Topicus trades at about 113x trailing earnings and Constellation at about 87x, on the same screener and the
-          same day that Sygnity shows 19x. That comparison gets quoted a lot and most of it is an accounting artefact.
-          Both parents are serial acquirers whose reported profit is struck after amortising the intangibles they keep
-          buying, so statutory earnings sit well below the cash those businesses produce. Sygnity&apos;s do not: PLN
-          1.5M of capex, no capitalised development, PLN 10.3M of PPA. Put all three on a cash basis and the parents
-          come down a long way.
+          The screener shows Topicus at about 113x trailing earnings and Constellation at about 87x against
+          Sygnity&apos;s 26x, and that comparison gets quoted a lot. Very little of it is real. Both of those figures
+          use a reported EPS that is distorted twice over: the parents amortise the intangibles they keep buying, and
+          Topicus&apos;s 2025 earnings also absorbed a €221.7M non-cash charge for reclassifying its Asseco stake. On
+          the actual twelve months to September the trailing ratios are 32x for Topicus and 42x for Constellation,
+          against 19x here.
         </p>
         <p>
-          I am not going to say how far, because the add-back that does it is the one refused on the{" "}
-          <Link href="/kelly-partners/analysis" className="underline hover:text-foreground">
-            Kelly Partners page
+          Both Canadian companies publish their own cash measure, free cash flow available to shareholders, which is
+          operating cash flow after leases and equipment and net of minorities, so no earnings add-back is needed to
+          compare them. On the twelve months to September, Constellation is at about 20.8x that measure and Topicus at
+          about 19.9x on enterprise value. Sygnity, on the owner earnings in the ladder above, is at 14.8x. That is the
+          real ladder: fifteen, twenty, twenty-one, against trailing price-earnings ratios of 19x, 32x and 42x. The
+          figures are worked through on the{" "}
+          <Link href="/topicus/analysis" className="underline hover:text-foreground">
+            Topicus page
           </Link>
-          , and granting it here while refusing it there would be convenient rather than consistent. So take the
-          multiples at face value. The gap still has to be explained, and three things explain it.
+          . Sygnity is genuinely the cheapest of the three, by about a quarter rather than by a factor of four, and
+          three things explain that quarter.
         </p>
         <p className="font-medium text-foreground">Somewhere to put the money</p>
         <p>
@@ -394,8 +399,8 @@ export default function Page() {
           The useful comparison is next door rather than in Toronto. Asseco Poland trades at about 17.4x, on earnings
           already attributable to its own shareholders rather than consolidated. Sygnity at 19x is a small premium to
           that, and it earns the premium on margin, on net cash and on growth. Measured against the company it actually
-          resembles, Sygnity is priced about where it should be, and the 87x up the ownership chain is not a reason to
-          pay more.
+          resembles, Sygnity is priced about where it should be, and nothing in the parents&apos; multiples argues for
+          paying more.
         </p>
       </Section>
 
