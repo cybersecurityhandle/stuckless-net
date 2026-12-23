@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Section, Table } from "@/components/analysis";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/topicus/analysis" },
@@ -18,46 +19,8 @@ export const metadata: Metadata = {
 
 const AS_AT = "Trailing twelve months to 30 September 2026; prices as at 23 December 2026";
 
-type Cell = string | number;
 
-function Table({ head, rows, foot }: { head: Cell[]; rows: Cell[][]; foot?: string }) {
-  return (
-    <div className="mt-4 overflow-x-auto">
-      <table className="w-full min-w-[32rem] border-collapse text-sm">
-        <thead>
-          <tr className="border-b border-border text-left">
-            {head.map((h, i) => (
-              <th key={i} className={`py-2 pr-4 font-medium ${i === 0 ? "" : "text-right"}`}>
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-b border-border/50">
-              {r.map((c, j) => (
-                <td key={j} className={`py-2 pr-4 ${j === 0 ? "" : "text-right tabular-nums"}`}>
-                  {c}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      {foot ? <p className="mt-2 text-xs text-muted-foreground">{foot}</p> : null}
-    </div>
-  );
-}
 
-function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
-  return (
-    <section id={id} className="mt-12 scroll-mt-20">
-      <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
-      <div className="mt-3 space-y-4 text-sm leading-relaxed text-muted-foreground">{children}</div>
-    </section>
-  );
-}
 
 const UNITS = [
   ["Topicus.com Inc. (the listed company)", "83,998,873", "64.69%"],
