@@ -166,7 +166,12 @@ export default function Page() {
           </Link>
           , the Milan software acquirer that listed on Nasdaq in July, at $33.00 against a market price of $40.36
           today. It is a rounding error against $730bn of assets and it is the sort of position that would not have
-          appeared at all in the nine months before this one.
+          appeared at all in the nine months before this one. The selling side of the same ledger includes{" "}
+          <Link href="/dpz/analysis" className="underline hover:text-foreground">
+            Domino&apos;s Pizza
+          </Link>
+          , a position built to 3,350,000 shares, 10.0% of that company, by December 2025 and absent from every 13F
+          filed since.
         </p>
       </Section>
 
