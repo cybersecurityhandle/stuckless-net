@@ -93,9 +93,9 @@ const DEALS = [
 
 const PRICE = [
   ["$2,060.00 (52-week high)", "41,091", "1.53x", "1.28x", "9.7x"],
-  ["$2,055.00 (23 Dec 2026)", "40,991", "1.52x", "1.28x", "9.6x"],
-  ["$1,630.87 (Fairfax's own 2026 buyback price)", "32,531", "1.21x", "1.02x", "7.6x"],
-  ["$1,529.40 (2026 low, 1 June)", "30,507", "1.13x", "0.95x", "7.2x"],
+  ["$2,055.00 (23 Dec 2026), C$2,950.00", "40,991", "1.52x", "1.28x", "9.6x"],
+  ["$1,630.87 (Fairfax's own 2026 buyback price), about C$2,260", "32,531", "1.21x", "1.02x", "7.6x"],
+  ["$1,529.40 (2026 low, 1 June), C$2,111.76", "30,507", "1.13x", "0.95x", "7.2x"],
   ["$1,500.00 (52-week low)", "29,921", "1.11x", "0.93x", "7.0x"],
 ];
 
@@ -153,7 +153,8 @@ export default function Page() {
         is excellent: $40.8bn of float that has cost nothing, an undiscounted combined ratio of 93.0%, operating income
         up 33% in the nine months while reported pretax earnings fell 5%, and $5.1bn of fair value above carrying value
         that book value ignores. The company bought back 1,086,435 shares at $1,630.87 during the 2026 weakness. The
-        stock is $2,055.
+        stock is $2,055. Every dollar figure on this page is in US dollars, the currency Fairfax reports in, with
+        Canadian dollar prices marked C$ where they appear.
       </p>
       <p className="mt-2 text-xs text-muted-foreground">{AS_AT}</p>
 
@@ -275,10 +276,36 @@ export default function Page() {
       <Section id="capital" title="Buying its own stock at $1,630.87">
         <p>
           In the first nine months of 2026 Fairfax purchased 1,086,435 subordinate voting shares for cancellation at an
-          aggregate cost of $1.8bn, an average of $1,630.87 a share. That is 5.2% of the company in nine months, and it
+          aggregate cost of $1.8bn, an average of $1,630.87 a share, or about C$2,260 at the average exchange rate
+          over those nine months, since the buying was done on the TSX in Canadian dollars. That is 5.2% of the
+          company in nine months, and it
           took the effectively outstanding count from 20,856,086 to 19,947,166, down 4.4%. The purchases were made
           while the stock traded between $1,529 in June and $1,908 in January, against a book value per share that
           ended the period at $1,349.15. So the company bought at about 1.21x book and the stock is now at 1.52x.
+        </p>
+        <p>
+          Almost all of it was bought early. Of the $1,771.8M spent on cancellations in the nine months, only $51.2M
+          came in the third quarter, so 97% of the buyback was done in the first half while the stock was falling
+          towards its 1 June low. Three things paid for it. Sales of investments in associates brought in $2,020.8M
+          against $607.5M a year earlier, almost all of that the Poseidon disposal, which closed on 29 May, three days
+          before the share price bottomed. The holding company issued $1,424.9M of notes net of costs against $429.0M
+          of repayments, taking its own borrowings from $8,848.1M to $9,754.5M. And holding company cash and
+          investments fell from $2,724.9M to $1,935.3M. My arithmetic, not theirs: the $906.4M of additional debt and
+          the $789.6M of drawn-down cash come to $1.70bn between them, within 5% of the $1,771.8M spent, so the
+          Poseidon proceeds and the balance sheet funded this buyback rather than the year&apos;s earnings.
+        </p>
+        <p>
+          One line in the same cash flow statement looks far worse than it is. Cash provided by operating activities
+          was $215.9M for the nine months against $3,718.0M a year earlier. IFRS puts net purchases of investments
+          carried at fair value through profit or loss inside operating activities for an insurer, and that line was
+          $4,122.0M. Add it back and operating cash flow was $4,337.9M. The premium was going into bonds, not out of
+          the door.
+        </p>
+        <p>
+          The sequencing is worth holding onto. Having spent $1.9bn on its own shares and run holding company cash
+          down to $1,935.3M, Fairfax then committed roughly $7.9bn to IDBI Bank and Boots in October. Part of the IDBI
+          consideration is settled by contributing Digit and IIFL Capital shares rather than cash, and the Eurolife
+          sale brought in about $906M on 27 October, but the balance implies more debt or more disposals in 2027.
         </p>
         <p>
           It also holds long total return swaps on 1,341,560 of its own shares at an original notional of $396.59, and
@@ -345,9 +372,15 @@ export default function Page() {
 
       <Section id="price" title="What you are paying">
         <Table
-          head={["Price", "Market cap $m", "Price to stated book", "Price to adjusted book", "P/E on trailing earnings"]}
+          head={[
+            "Price (US$)",
+            "Market cap $m",
+            "Price to stated book",
+            "Price to adjusted book",
+            "P/E on trailing earnings",
+          ]}
           rows={PRICE}
-          foot="On 19,947,166 common shares effectively outstanding at 30 September 2026, book value per basic share of $1,349.15, adjusted book of about $1,605 (book plus the company's disclosed $5.1bn excess of fair value over carrying value, divided by the same share count), and trailing earnings attributable to shareholders of $4,256.3M. All mine. Prices are in US dollars, the currency Fairfax reports in; the TSX listing closed at C$2,950.00, within 0.4% of its 52-week high."
+          foot="On 19,947,166 common shares effectively outstanding at 30 September 2026, book value per basic share of $1,349.15, adjusted book of about $1,605 (book plus the company's disclosed $5.1bn excess of fair value over carrying value, divided by the same share count), and trailing earnings attributable to shareholders of $4,256.3M. All mine. Prices are in US dollars, the currency Fairfax reports in. The Canadian dollar figures beside them are TSX closes on the same date: C$2,950.00 on 23 December, which is also the highest close of the past year, and C$2,111.76 on 1 June, the lowest. The C$2,260 against the buyback price is not a traded price but my conversion at 1.3855, the average rate over the nine months, because Fairfax discloses the buyback in US dollars while the shares themselves were bought on the TSX in Canadian dollars."
         />
         <p>
           The 2026 round trip is worth seeing. The stock opened the year at $1,908, fell to $1,529 by 1 June, was
