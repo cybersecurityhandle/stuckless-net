@@ -27,8 +27,6 @@ import {
   capitalStructure,
   cashflow,
   classValue,
-  fmtCount,
-  fmtMoney,
   fmtPct,
   fmtPrice,
   figures,
@@ -51,6 +49,7 @@ import {
   type EeffPeriod,
   type FxJson,
 } from "@/lib/peru";
+import { copy, type Lang } from "@/lib/peru-es";
 
 const TOOLTIP_STYLE = {
   background: "var(--color-zinc-900)",
@@ -93,6 +92,7 @@ export function PeruCompany({
   statementYears,
   filer,
   fx,
+  lang,
 }: {
   quote: BvlQuote;
   /** Every instrument on the board, so the other classes of this company can be priced */
@@ -107,7 +107,9 @@ export function PeruCompany({
   filer: EeffIndexEntry | null;
   /** Year-end rates off the board's own trades, for a filer reporting in dollars */
   fx: FxJson | null;
+  lang: Lang;
 }) {
+  const { t, money, count } = copy(lang);
   const [series, setSeries] = useState<BvlSeriesJson | null>(null);
   const [missing, setMissing] = useState(false);
   const [range, setRange] = useState<RangeId>("5y");
@@ -284,13 +286,13 @@ export function PeruCompany({
     <div className="space-y-6">
       <div>
         <a href="/peru" className="text-xs text-muted-foreground underline hover:text-foreground">
-          ← All Lima listings
+          {t("← All Lima listings")}
         </a>
         <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <h1 className="text-3xl font-bold">{quote.shortName}</h1>
           <span className="font-mono text-lg text-muted-foreground">{quote.nemonico}</span>
           {quote.sector && <Badge variant="outline">{quote.sector}</Badge>}
-          {cur === "USD" && <Badge variant="outline">Quoted in dollars</Badge>}
+          {cur === "USD" && <Badge variant="outline">{t("Quoted in dollars")}</Badge>}
         </div>
         <p className="mt-1 text-sm text-muted-foreground">{quote.name}</p>
         <div className="mt-3 flex items-baseline gap-3">
@@ -301,7 +303,9 @@ export function PeruCompany({
               : `${quote.changePct > 0 ? "+" : ""}${quote.changePct.toFixed(2)}%`}
           </span>
           <span className="text-xs text-muted-foreground">
-            {quote.lastDate ? `last trade ${quote.lastDate}` : "no trades on record"}
+            {quote.lastDate
+              ? t("last trade {date}", { date: quote.lastDate })
+              : t("no trades on record")}
           </span>
         </div>
       </div>
@@ -309,7 +313,7 @@ export function PeruCompany({
       {/* ── Price history ── */}
       <Card>
         <CardHeader className="flex-row items-center justify-between gap-4 space-y-0">
-          <CardTitle className="text-base">Price history</CardTitle>
+          <CardTitle className="text-base">{t("Price history")}</CardTitle>
           <div className="flex gap-1">
             {RANGES.map((r) => (
               <Button
@@ -318,14 +322,20 @@ export function PeruCompany({
                 variant={range === r.id ? "default" : "outline"}
                 onClick={() => setRange(r.id)}
               >
-                {r.label}
+                {t(r.label)}
               </Button>
             ))}
           </div>
         </CardHeader>
         <CardContent>
-          {missing && <p className="py-10 text-center text-sm text-muted-foreground">No price history on file.</p>}
-          {!missing && !bars && <p className="py-10 text-center text-sm text-muted-foreground">Loading…</p>}
+          {missing && (
+            <p className="py-10 text-center text-sm text-muted-foreground">
+              {t("No price history on file.")}
+            </p>
+          )}
+          {!missing && !bars && (
+            <p className="py-10 text-center text-sm text-muted-foreground">{t("Loading…")}</p>
+          )}
           {bars && chart.length > 1 && (
             <ResponsiveContainer width="100%" height={300}>
               <LineChart data={chart} margin={{ top: 8, right: 16, bottom: 0, left: 8 }}>
@@ -372,7 +382,10 @@ export function PeruCompany({
           )}
           {bars && chart.length <= 1 && (
             <p className="py-10 text-center text-sm text-muted-foreground">
-              Too few sessions in this window. {bars.bars.length} on record since {bars.bars[0]?.[0]}.
+              {t("Too few sessions in this window. {count} on record since {since}.", {
+                count: bars.bars.length,
+                since: bars.bars[0]?.[0] ?? "—",
+              })}
             </p>
           )}
         </CardContent>
@@ -390,25 +403,42 @@ export function PeruCompany({
                   size="sm"
                   variant={basis === b.id ? "default" : "outline"}
                   disabled={!has}
-                  title={has ? b.hint : "Not filed on this basis"}
+                  title={t(has ? b.hint : "Not filed on this basis")}
                   onClick={() => setChosenBasis(b.id)}
                 >
-                  {b.label}
+                  {t(b.label)}
                 </Button>
               );
             })}
           </div>
           <span className="text-xs text-muted-foreground">
-            {TEMPLATE_NAMES[filed.template] ?? "Filer"} template
-            {period && ` · ${fullYears.length} filed years to ${period.year}`}
-            {period && !period.full && ` (Q${period.quarter}, year in progress)`}
-            {period && ` · reported in ${period.currency === "USD" ? "US dollars" : "soles"}`}
+            {t("{template} template", {
+              template: t(TEMPLATE_NAMES[filed.template] ?? "Filer"),
+            })}
+            {period &&
+              t(" · {count} filed years to {year}", {
+                count: fullYears.length,
+                year: period.year,
+              })}
+            {period &&
+              !period.full &&
+              t(" (Q{quarter}, year in progress)", { quarter: period.quarter })}
+            {period &&
+              t(" · reported in {currency}", {
+                currency: t(period.currency === "USD" ? "US dollars" : "soles"),
+              })}
             {fxUsed && (
               <span
-                title={`The last session of ${fxUsed.year} on this exchange cleared at ${fxUsed.rate} soles a dollar, read off the dollar-quoted lines' own turnover. Yields below are struck at that rate; the filed figures themselves are left in the currency the company reports in.`}
+                title={t(
+                  "The last session of {year} on this exchange cleared at {rate} soles a dollar, read off the dollar-quoted lines' own turnover. Yields below are struck at that rate; the filed figures themselves are left in the currency the company reports in.",
+                  { year: fxUsed.year, rate: fxUsed.rate },
+                )}
               >
                 {" · "}
-                {fxUsed.rate.toFixed(4)} soles a dollar at the close of {fxUsed.year}
+                {t("{rate} soles a dollar at the close of {year}", {
+                  rate: fxUsed.rate.toFixed(4),
+                  year: fxUsed.year,
+                })}
               </span>
             )}
           </span>
@@ -419,120 +449,157 @@ export function PeruCompany({
       <div className="grid gap-6 md:grid-cols-3">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Session</CardTitle>
+            <CardTitle className="text-base">{t("Session")}</CardTitle>
           </CardHeader>
           <CardContent className="pt-0">
-            <Stat label="Previous close" value={fmtPrice(quote.previous, cur)} hint={quote.previousDate ?? undefined} />
-            <Stat label="Open" value={fmtPrice(quote.open, cur)} />
-            <Stat label="Bid" value={fmtPrice(quote.bid, cur)} />
-            <Stat label="Ask" value={fmtPrice(quote.ask, cur)} />
+            <Stat label={t("Previous close")} value={fmtPrice(quote.previous, cur)} hint={quote.previousDate ?? undefined} />
+            <Stat label={t("Open")} value={fmtPrice(quote.open, cur)} />
+            <Stat label={t("Bid")} value={fmtPrice(quote.bid, cur)} />
+            <Stat label={t("Ask")} value={fmtPrice(quote.ask, cur)} />
             <Stat
-              label="Day range"
+              label={t("Day range")}
               value={quote.low == null || quote.high == null ? "—" : `${fmtPrice(quote.low, cur)} – ${fmtPrice(quote.high, cur)}`}
             />
             <Stat
-              label="52-week range"
+              label={t("52-week range")}
               value={quote.low52 == null || quote.high52 == null ? "—" : `${fmtPrice(quote.low52, cur)} – ${fmtPrice(quote.high52, cur)}`}
-              hint={pos == null ? undefined : `${(pos * 100).toFixed(0)}% of the way up the range`}
+              hint={
+                pos == null
+                  ? undefined
+                  : t("{pct}% of the way up the range", { pct: (pos * 100).toFixed(0) })
+              }
             />
-            <Stat label="Volume" value={fmtCount(quote.volume)} />
-            <Stat label="Traded value" value={fmtMoney(quote.turnover)} hint="In soles, as the exchange reports it" />
-            <Stat label="Trades" value={fmtCount(quote.trades)} />
+            <Stat label={t("Volume")} value={count(quote.volume)} />
+            <Stat
+              label={t("Traded value")}
+              value={money(quote.turnover)}
+              hint={t("In soles, as the exchange reports it")}
+            />
+            <Stat label={t("Trades")} value={count(quote.trades)} />
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Valuation</CardTitle>
+            <CardTitle className="text-base">{t("Valuation")}</CardTitle>
             <p className="text-xs text-muted-foreground">
-              Profit and equity from the bulletin&apos;s parent-company accounts, in soles, over
-              every share the company has issued rather than only the class that trades. The cards
-              below use the filings themselves, on the basis chosen above and in the currency the
-              company reports in, so the two sets of figures need not agree.
+              {t(
+                "Profit and equity from the bulletin's parent-company accounts, in soles, over every share the company has issued rather than only the class that trades. The cards below use the filings themselves, on the basis chosen above and in the currency the company reports in, so the two sets of figures need not agree.",
+              )}
             </p>
           </CardHeader>
           <CardContent className="pt-0">
             <Stat
-              label={structure?.partlyListed ? "Company value" : "Market cap"}
-              value={fmtMoney(f.marketCap)}
+              label={t(structure?.partlyListed ? "Company value" : "Market cap")}
+              value={money(f.marketCap)}
               hint={
                 cur === "USD"
-                  ? "Not shown: dollar quote against filings in soles"
+                  ? t("Not shown: dollar quote against filings in soles")
                   : structure?.partlyListed
-                    ? `Each class that trades at its own price (${fmtMoney(listedValue)}), and the unlisted classes at the same value per unit of capital`
-                    : "Each class the company has issued, at its own price"
+                    ? t(
+                        "Each class that trades at its own price ({listed}), and the unlisted classes at the same value per unit of capital",
+                        { listed: money(listedValue) },
+                      )
+                    : t("Each class the company has issued, at its own price")
               }
             />
             {structure?.partlyListed && (
               <Stat
-                label="Of that, on the board"
-                value={fmtMoney(listedValue)}
-                hint={`${(structure.listedWeight * 100).toFixed(1)}% of subscribed capital`}
+                label={t("Of that, on the board")}
+                value={money(listedValue)}
+                hint={t("{pct}% of subscribed capital", {
+                  pct: (structure.listedWeight * 100).toFixed(1),
+                })}
                 tone="text-yellow-500"
               />
             )}
             <Stat
-              label="Shares (all classes)"
-              value={fmtCount(f.shares)}
+              label={t("Shares (all classes)")}
+              value={count(f.shares)}
               hint={
                 structure?.partlyListed
-                  ? "Every class, the unlisted one included. The bulletin counts only what trades."
+                  ? t("Every class, the unlisted one included. The bulletin counts only what trades.")
                   : undefined
               }
             />
-            <Stat label={`EPS (FY${latest?.year ?? "—"})`} value={fmtPrice(f.eps, "PEN")} />
-            <Stat label="P/E" value={f.pe == null ? "—" : f.pe.toFixed(1)} />
-            <Stat label="Book value a share" value={fmtPrice(f.bvps, "PEN")} />
-            <Stat label="P/B" value={f.pb == null ? "—" : f.pb.toFixed(2)} />
-            <Stat label="ROE" value={fmtPct(f.roe, 1)} tone={pctClass(f.roe)} />
             <Stat
-              label={`EPS growth p.a.`}
+              label={t("EPS (FY{year})", { year: latest?.year ?? "—" })}
+              value={fmtPrice(f.eps, "PEN")}
+            />
+            <Stat label={t("P/E")} value={f.pe == null ? "—" : f.pe.toFixed(1)} />
+            <Stat label={t("Book value a share")} value={fmtPrice(f.bvps, "PEN")} />
+            <Stat label={t("P/B")} value={f.pb == null ? "—" : f.pb.toFixed(2)} />
+            <Stat label={t("ROE")} value={fmtPct(f.roe, 1)} tone={pctClass(f.roe)} />
+            <Stat
+              label={t("EPS growth p.a.")}
               value={fmtPct(epsCagr)}
               tone={pctClass(epsCagr)}
-              hint={epsYears > 0 ? `Over ${epsYears} filed years` : undefined}
+              hint={epsYears > 0 ? t("Over {years} filed years", { years: epsYears }) : undefined}
             />
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Returns</CardTitle>
+            <CardTitle className="text-base">{t("Returns")}</CardTitle>
           </CardHeader>
           <CardContent className="pt-0">
-            <Stat label="1 year" value={fmtPct(ret(quote.last, quote.close1y))} tone={pctClass(ret(quote.last, quote.close1y))} />
             <Stat
-              label="5 years p.a."
+              label={t("1 year")}
+              value={fmtPct(ret(quote.last, quote.close1y))}
+              tone={pctClass(ret(quote.last, quote.close1y))}
+            />
+            <Stat
+              label={t("5 years p.a.")}
               value={fmtPct(cagr5(quote.last, quote.close5y))}
               tone={pctClass(cagr5(quote.last, quote.close5y))}
             />
             <Stat
-              label="Traded a day"
-              value={fmtMoney(quote.turnoverAvg1y)}
-              hint="Turnover averaged over every session the market held in the last year, the ones this line did not trade in included"
+              label={t("Traded a day")}
+              value={money(quote.turnoverAvg1y)}
+              hint={t(
+                "Turnover averaged over every session the market held in the last year, the ones this line did not trade in included",
+              )}
             />
             <Stat
-              label="Depth when it deals"
-              value={fmtMoney(quote.turnoverMedian)}
-              hint="Median turnover on the sessions this line actually traded, over two years"
+              label={t("Depth when it deals")}
+              value={money(quote.turnoverMedian)}
+              hint={t("Median turnover on the sessions this line actually traded, over two years")}
             />
             <Stat
-              label="Days a year"
+              label={t("Days a year")}
               value={quote.tradedDaysAvg == null ? "—" : quote.tradedDaysAvg.toFixed(0)}
-              hint="Sessions a year this line trades in, averaged over its whole history"
+              hint={t("Sessions a year this line trades in, averaged over its whole history")}
             />
             <Stat
-              label="Days traded, last year"
-              value={sessions1y ? `${quote.tradedDays1y} of ${sessions1y}` : fmtCount(quote.tradedDays1y)}
+              label={t("Days traded, last year")}
+              value={
+                sessions1y
+                  ? t("{traded} of {total}", { traded: quote.tradedDays1y, total: sessions1y })
+                  : count(quote.tradedDays1y)
+              }
             />
             <Stat
-              label="Shares traded, last year"
-              value={fmtCount(quote.volume1y)}
-              hint={`Against ${fmtMoney(quote.turnover1y)} of value, in soles`}
+              label={t("Shares traded, last year")}
+              value={count(quote.volume1y)}
+              hint={t("Against {amount} of value, in soles", { amount: money(quote.turnover1y) })}
             />
-            <Stat label="Sessions on file" value={fmtCount(quote.sessions)} />
-            <Stat label="History since" value={quote.firstDate ?? "—"} />
-            <Stat label="Board" value={quote.segment === "RV1" ? "Main (RV1)" : quote.segment === "RV2" ? "Thin (RV2)" : quote.segment} />
-            <Stat label="Filed years" value={years.length ? `${years[0].year}–${years[years.length - 1].year}` : "—"} />
+            <Stat label={t("Sessions on file")} value={count(quote.sessions)} />
+            <Stat label={t("History since")} value={quote.firstDate ?? "—"} />
+            <Stat
+              label={t("Board")}
+              value={
+                quote.segment === "RV1"
+                  ? t("Main (RV1)")
+                  : quote.segment === "RV2"
+                    ? t("Thin (RV2)")
+                    : quote.segment
+              }
+            />
+            <Stat
+              label={t("Filed years")}
+              value={years.length ? `${years[0].year}–${years[years.length - 1].year}` : "—"}
+            />
           </CardContent>
         </Card>
       </div>
@@ -541,17 +608,18 @@ export function PeruCompany({
       {structure && (
         <Card>
           <CardHeader className="gap-1">
-            <CardTitle className="text-base">Capital structure · FY{structure.year}</CardTitle>
+            <CardTitle className="text-base">
+              {t("Capital structure · FY{year}", { year: structure.year })}
+            </CardTitle>
             <p className="max-w-4xl text-xs text-muted-foreground">
-              Every class of share the company has subscribed, from its capital accounts, whether or
-              not it trades. Peruvian companies carry two kinds: acciones comunes, which vote, and
-              acciones de inversion, which do not and which began as a compulsory profit share for
-              employees. Dozens of companies on this board list only the second kind and leave the
-              voting shares unlisted, so the share count the bulletin prints is a fraction of the
-              company.{" "}
+              {t(
+                "Every class of share the company has subscribed, from its capital accounts, whether or not it trades. Peruvian companies carry two kinds: acciones comunes, which vote, and acciones de inversion, which do not and which began as a compulsory profit share for employees. Dozens of companies on this board list only the second kind and leave the voting shares unlisted, so the share count the bulletin prints is a fraction of the company.",
+              )}{" "}
               {structure.partlyListed
-                ? `Here ${(structure.listedWeight * 100).toFixed(1)}% of the capital is on the board.`
-                : "Here every class is on the board."}
+                ? t("Here {pct}% of the capital is on the board.", {
+                    pct: (structure.listedWeight * 100).toFixed(1),
+                  })
+                : t("Here every class is on the board.")}
             </p>
           </CardHeader>
           <CardContent>
@@ -559,19 +627,21 @@ export function PeruCompany({
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Class</TableHead>
-                    <TableHead>On the board</TableHead>
-                    <TableHead className="text-right">Capital</TableHead>
-                    <TableHead className="text-right">Of capital</TableHead>
-                    <TableHead className="text-right">Shares</TableHead>
-                    <TableHead className="text-right">Par</TableHead>
-                    <TableHead className="text-right">Price</TableHead>
-                    <TableHead className="text-right">Value</TableHead>
+                    <TableHead>{t("Class")}</TableHead>
+                    <TableHead>{t("On the board")}</TableHead>
+                    <TableHead className="text-right">{t("Capital")}</TableHead>
+                    <TableHead className="text-right">{t("Of capital")}</TableHead>
+                    <TableHead className="text-right">{t("Shares")}</TableHead>
+                    <TableHead className="text-right">{t("Par")}</TableHead>
+                    <TableHead className="text-right">{t("Price")}</TableHead>
+                    <TableHead className="text-right">{t("Value")}</TableHead>
                     <TableHead
                       className="text-right"
-                      title="Shares of this class that changed hands over the last year, and what share of the class that is"
+                      title={t(
+                        "Shares of this class that changed hands over the last year, and what share of the class that is",
+                      )}
                     >
-                      Traded, 1y
+                      {t("Traded, 1y")}
                     </TableHead>
                   </TableRow>
                 </TableHeader>
@@ -579,20 +649,20 @@ export function PeruCompany({
                   {classRows.map(({ cls, price, prices, value, volume1y, turnedOver }) => (
                     <TableRow key={cls.kind}>
                       <TableCell className="whitespace-nowrap">
-                        {cls.kind === "common" ? "Common" : "Investment"}
+                        {t(cls.kind === "common" ? "Common" : "Investment")}
                         <span className="ml-2 text-xs text-muted-foreground">
-                          {cls.kind === "common" ? "votes" : "no vote"}
+                          {t(cls.kind === "common" ? "votes" : "no vote")}
                         </span>
                       </TableCell>
                       <TableCell className="whitespace-nowrap font-mono text-xs">
                         {cls.tickers.length ? (
                           cls.tickers.join(" · ")
                         ) : (
-                          <span className="font-sans text-yellow-500">not listed</span>
+                          <span className="font-sans text-yellow-500">{t("not listed")}</span>
                         )}
                       </TableCell>
                       <TableCell className="text-right font-mono">
-                        {fmtMoney(cls.capital, structure.currency)}
+                        {money(cls.capital, structure.currency)}
                       </TableCell>
                       <TableCell className="text-right font-mono">
                         {(cls.weight * 100).toFixed(1)}%
@@ -601,12 +671,16 @@ export function PeruCompany({
                         className="text-right font-mono"
                         title={
                           cls.estimated
-                            ? "Read off this class's capital at the other class's par, because only a listed class is counted anywhere. The two pars need not agree."
+                            ? t(
+                                "Read off this class's capital at the other class's par, because only a listed class is counted anywhere. The two pars need not agree.",
+                              )
                             : undefined
                         }
                       >
-                        {fmtCount(cls.shares)}
-                        {cls.estimated && <span className="ml-1 text-xs text-yellow-500">est</span>}
+                        {count(cls.shares)}
+                        {cls.estimated && (
+                          <span className="ml-1 text-xs text-yellow-500">{t("est")}</span>
+                        )}
                       </TableCell>
                       <TableCell className="text-right font-mono">
                         {fmtPrice(cls.par, structure.currency)}
@@ -629,10 +703,10 @@ export function PeruCompany({
                         )}
                       </TableCell>
                       <TableCell className="text-right font-mono">
-                        {fmtMoney(value, quote.currency)}
+                        {money(value, quote.currency)}
                       </TableCell>
                       <TableCell className="text-right font-mono">
-                        {fmtCount(volume1y)}
+                        {count(volume1y)}
                         {turnedOver != null && (
                           <span className="ml-1.5 text-xs text-muted-foreground">
                             {(turnedOver * 100).toFixed(turnedOver < 0.0995 ? 2 : 1)}%
@@ -642,22 +716,22 @@ export function PeruCompany({
                     </TableRow>
                   ))}
                   <TableRow className="border-t-2 font-bold">
-                    <TableCell>All classes</TableCell>
+                    <TableCell>{t("All classes")}</TableCell>
                     <TableCell />
                     <TableCell className="text-right font-mono">
-                      {fmtMoney(structure.capital, structure.currency)}
+                      {money(structure.capital, structure.currency)}
                     </TableCell>
                     <TableCell className="text-right font-mono">100.0%</TableCell>
                     <TableCell className="text-right font-mono">
-                      {fmtCount(structure.sharesIssued)}
+                      {count(structure.sharesIssued)}
                     </TableCell>
                     <TableCell />
                     <TableCell />
                     <TableCell className="text-right font-mono">
-                      {fmtMoney(listedValue, quote.currency)}
+                      {money(listedValue, quote.currency)}
                     </TableCell>
                     <TableCell className="text-right font-mono">
-                      {fmtCount(
+                      {count(
                         classRows.reduce<number | null>(
                           (n, r) => (r.volume1y == null ? n : (n ?? 0) + r.volume1y),
                           null,
@@ -671,48 +745,43 @@ export function PeruCompany({
             <div className="mt-3 space-y-1 text-xs text-muted-foreground">
               {structure.partlyListed && (
                 <p className="text-yellow-500">
-                  The value above is only the part of the company that trades. Carried at the same
-                  value per unit of capital, the whole company comes to{" "}
-                  <span className="font-mono">
-                    {fmtMoney(
-                      listedValue == null ? null : listedValue / (structure.listedWeight || 1),
-                      quote.currency,
-                    )}
-                  </span>
-                  . That is an assumption. Backus is the one company on this board with both
-                  kinds listed, and there it holds to within about an eighth: against S/29.10 a sol
-                  of par for the non-voting class, its B series prices at S/29.00 and its A series,
-                  which is most of the voting class, at S/25.50. Voting shares being the cheaper per
-                  unit of capital, a company whose only listed line is the non-voting class tends to
-                  read dearer this way than it is.
+                  {t(
+                    "The value above is only the part of the company that trades. Carried at the same value per unit of capital, the whole company comes to {whole}. That is an assumption. Backus is the one company on this board with both kinds listed, and there it holds to within about an eighth: against S/29.10 a sol of par for the non-voting class, its B series prices at S/29.00 and its A series, which is most of the voting class, at S/25.50. Voting shares being the cheaper per unit of capital, a company whose only listed line is the non-voting class tends to read dearer this way than it is.",
+                    {
+                      whole: money(
+                        listedValue == null ? null : listedValue / (structure.listedWeight || 1),
+                        quote.currency,
+                      ),
+                    },
+                  )}
                 </p>
               )}
               {structure.parSuspect && (
                 <p className="text-yellow-500">
-                  Capital over this count comes to{" "}
-                  {fmtPrice(
-                    [...structure.classes].sort((a, b) => b.capital - a.capital)[0]?.par ?? null,
-                    structure.currency,
-                  )}{" "}
-                  of par a share. That is ordinary in a company that is closely held and barely
-                  trades, and several here are: Prima AFP&apos;s shares are S/1,000 each. In one
-                  that trades regularly it is instead the signature of a count covering only the
-                  free float, with a parent or the state holding unlisted shares of the same class.
-                  If that is the case here, the count is too small and every per-share figure on
-                  this page too large. The capital accounts cannot separate one holder of a class
-                  from another, so it is flagged rather than corrected.
+                  {t(
+                    "Capital over this count comes to {par} of par a share. That is ordinary in a company that is closely held and barely trades, and several here are: Prima AFP's shares are S/1,000 each. In one that trades regularly it is instead the signature of a count covering only the free float, with a parent or the state holding unlisted shares of the same class. If that is the case here, the count is too small and every per-share figure on this page too large. The capital accounts cannot separate one holder of a class from another, so it is flagged rather than corrected.",
+                    {
+                      par: fmtPrice(
+                        [...structure.classes].sort((a, b) => b.capital - a.capital)[0]?.par ??
+                          null,
+                        structure.currency,
+                      ),
+                    },
+                  )}
                 </p>
               )}
               {!!structure.treasury && (
                 <p>
-                  Shares held in treasury: {fmtMoney(structure.treasury, structure.currency)} of
-                  capital, which the figures above do not net off.
+                  {t(
+                    "Shares held in treasury: {amount} of capital, which the figures above do not net off.",
+                    { amount: money(structure.treasury, structure.currency) },
+                  )}
                 </p>
               )}
               <p>
-                Par is capital over shares, and it is not the same for both kinds. Peruvian capital
-                accounts were restated for inflation, so a par of S/0.68 or S/1.25 is ordinary here
-                and says nothing is wrong.
+                {t(
+                  "Par is capital over shares, and it is not the same for both kinds. Peruvian capital accounts were restated for inflation, so a par of S/0.68 or S/1.25 is ordinary here and says nothing is wrong.",
+                )}
               </p>
             </div>
           </CardContent>
@@ -724,128 +793,164 @@ export function PeruCompany({
         <div className="grid gap-6 md:grid-cols-3">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Cash, FY{period.year}</CardTitle>
+              <CardTitle className="text-base">
+                {t("Cash, FY{year}", { year: period.year })}
+              </CardTitle>
             </CardHeader>
             <CardContent className="pt-0">
-              <Stat label="Operating cash flow" value={fmtMoney(cf.operating, period.currency)} />
+              <Stat label={t("Operating cash flow")} value={money(cf.operating, period.currency)} />
               <Stat
-                label="Capital spending"
-                value={fmtMoney(cf.capex, period.currency)}
-                hint="Property, plant and equipment plus intangibles"
+                label={t("Capital spending")}
+                value={money(cf.capex, period.currency)}
+                hint={t("Property, plant and equipment plus intangibles")}
               />
               <Stat
-                label="Free cash flow"
-                value={fmtMoney(cf.free, period.currency)}
+                label={t("Free cash flow")}
+                value={money(cf.free, period.currency)}
                 tone={cf.free == null ? undefined : cf.free >= 0 ? "text-emerald-500" : "text-red-500"}
               />
               <Stat
-                label="Cash conversion"
+                label={t("Cash conversion")}
                 value={cf.conversion == null ? "—" : `${cf.conversion.toFixed(2)}×`}
-                hint="Operating cash flow over net profit. Near or above 1 means the profit arrived."
+                hint={t("Operating cash flow over net profit. Near or above 1 means the profit arrived.")}
                 tone={cf.conversion == null ? undefined : cf.conversion >= 0.8 ? "text-emerald-500" : "text-yellow-500"}
               />
-              <Stat label="Investing" value={fmtMoney(cf.investing, period.currency)} />
-              <Stat label="Financing" value={fmtMoney(cf.financing, period.currency)} />
-              <Stat label="Cash at year end" value={fmtMoney(cf.cashEnd, period.currency)} />
+              <Stat label={t("Investing")} value={money(cf.investing, period.currency)} />
+              <Stat label={t("Financing")} value={money(cf.financing, period.currency)} />
+              <Stat label={t("Cash at year end")} value={money(cf.cashEnd, period.currency)} />
               <Stat
-                label="Free cash flow a share"
+                label={t("Free cash flow a share")}
                 value={fmtPrice(perShare(cf.free), period.currency)}
-                hint={issued ? `Over ${fmtCount(issued)} shares (${issuedFrom})` : undefined}
+                hint={
+                  issued
+                    ? t("Over {shares} shares ({source})", {
+                        shares: count(issued),
+                        source: t(issuedFrom ?? ""),
+                      })
+                    : undefined
+                }
               />
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">To shareholders</CardTitle>
+              <CardTitle className="text-base">{t("To shareholders")}</CardTitle>
             </CardHeader>
             <CardContent className="pt-0">
-              <Stat label="Dividends paid" value={fmtMoney(cf.dividends, period.currency)} />
-              <Stat label="Buybacks" value={fmtMoney(cf.buybacks, period.currency)} />
-              <Stat label="Returned in all" value={fmtMoney(cf.returned, period.currency)} />
+              <Stat label={t("Dividends paid")} value={money(cf.dividends, period.currency)} />
+              <Stat label={t("Buybacks")} value={money(cf.buybacks, period.currency)} />
+              <Stat label={t("Returned in all")} value={money(cf.returned, period.currency)} />
               <Stat
-                label="Payout of profit"
+                label={t("Payout of profit")}
                 value={
                   cf.returned == null || !pl.net || pl.net <= 0 ? "—" : fmtPct(cf.returned / pl.net, 0)
                 }
-                hint="What went out to holders, against the year's net profit"
+                hint={t("What went out to holders, against the year's net profit")}
               />
               <Stat
-                label="Payout yield"
+                label={t("Payout yield")}
                 value={fmtPct(payoutYield)}
                 hint={
                   sameCurrency
-                    ? "Against market cap"
+                    ? t("Against market cap")
                     : fxUsed
-                      ? `Against market cap, the filings converted at ${fxUsed.rate.toFixed(4)}`
-                      : "Not shown: filings and quote in different currencies"
+                      ? t("Against market cap, the filings converted at {rate}", {
+                          rate: fxUsed.rate.toFixed(4),
+                        })
+                      : t("Not shown: filings and quote in different currencies")
                 }
                 tone={pctClass(payoutYield)}
               />
               <Stat
-                label="Free cash flow yield"
+                label={t("Free cash flow yield")}
                 value={fmtPct(fcfYield)}
                 hint={
                   sameCurrency
-                    ? "Free cash flow over market cap"
+                    ? t("Free cash flow over market cap")
                     : fxUsed
-                      ? `Free cash flow over market cap, converted at ${fxUsed.rate.toFixed(4)}`
-                      : "Not shown: filings and quote in different currencies"
+                      ? t("Free cash flow over market cap, converted at {rate}", {
+                          rate: fxUsed.rate.toFixed(4),
+                        })
+                      : t("Not shown: filings and quote in different currencies")
                 }
                 tone={pctClass(fcfYield)}
               />
-              <Stat label="Acquisitions" value={fmtMoney(cf.acquisitions, period.currency)} />
+              <Stat label={t("Acquisitions")} value={money(cf.acquisitions, period.currency)} />
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Balance and margins</CardTitle>
+              <CardTitle className="text-base">{t("Balance and margins")}</CardTitle>
             </CardHeader>
             <CardContent className="pt-0">
-              <Stat label="Total assets" value={fmtMoney(bs.assets, period.currency)} />
+              <Stat label={t("Total assets")} value={money(bs.assets, period.currency)} />
               <Stat
-                label="Net profit"
-                value={fmtMoney(pl.net, period.currency)}
+                label={t("Net profit")}
+                value={money(pl.net, period.currency)}
                 hint={
                   pl.netMinorities
-                    ? `Attributable to this company's shareholders; the group earned ${fmtMoney(pl.netGroup, period.currency)}`
+                    ? t("Attributable to this company's shareholders; the group earned {amount}", {
+                        amount: money(pl.netGroup, period.currency),
+                      })
                     : undefined
                 }
               />
               <Stat
-                label="Equity"
-                value={fmtMoney(bs.equityOwners, period.currency)}
+                label={t("Equity")}
+                value={money(bs.equityOwners, period.currency)}
                 hint={
                   bs.minorityInterest
-                    ? `Attributable to this company's shareholders; a further ${fmtMoney(bs.minorityInterest, period.currency)} belongs to minorities in subsidiaries`
+                    ? t(
+                        "Attributable to this company's shareholders; a further {amount} belongs to minorities in subsidiaries",
+                        { amount: money(bs.minorityInterest, period.currency) },
+                      )
                     : undefined
                 }
               />
-              <Stat label="Borrowings" value={fmtMoney(bs.debt, period.currency)} />
+              <Stat label={t("Borrowings")} value={money(bs.debt, period.currency)} />
               <Stat
-                label="Net debt"
-                value={fmtMoney(bs.netDebt, period.currency)}
-                hint="Borrowings less cash"
+                label={t("Net debt")}
+                value={money(bs.netDebt, period.currency)}
+                hint={t("Borrowings less cash")}
                 tone={bs.netDebt == null ? undefined : bs.netDebt <= 0 ? "text-emerald-500" : undefined}
               />
               <Stat
-                label="Net debt to equity"
+                label={t("Net debt to equity")}
                 value={bs.gearing == null ? "—" : `${bs.gearing.toFixed(2)}×`}
                 tone={bs.gearing == null ? undefined : bs.gearing > 2 ? "text-red-500" : undefined}
               />
-              <Stat label={filed?.template === "F" ? "Net interest income" : "Revenue"}
-                value={fmtMoney(filed?.template === "F" ? pl.netInterestIncome : pl.revenue, period.currency)} />
-              <Stat label="Operating margin" value={fmtPct(pl.operatingMargin)} tone={pctClass(pl.operatingMargin)} />
-              <Stat label="Net margin" value={fmtPct(pl.netMargin)} tone={pctClass(pl.netMargin)} />
-              <Stat label="Return on assets" value={fmtPct(bs.roa)} tone={pctClass(bs.roa)} />
-              <Stat label="Return on equity" value={fmtPct(bs.roe)} tone={pctClass(bs.roe)} />
               <Stat
-                label="Earnings a share"
-                value={fmtPrice(perShare(pl.net), period.currency)}
-                hint={issued ? `On ${basis === "consolidated" ? "group" : "parent"} profit` : undefined}
+                label={t(filed?.template === "F" ? "Net interest income" : "Revenue")}
+                value={money(
+                  filed?.template === "F" ? pl.netInterestIncome : pl.revenue,
+                  period.currency,
+                )}
               />
-              <Stat label="Book value a share" value={fmtPrice(perShare(bs.equityOwners), period.currency)} />
+              <Stat
+                label={t("Operating margin")}
+                value={fmtPct(pl.operatingMargin)}
+                tone={pctClass(pl.operatingMargin)}
+              />
+              <Stat label={t("Net margin")} value={fmtPct(pl.netMargin)} tone={pctClass(pl.netMargin)} />
+              <Stat label={t("Return on assets")} value={fmtPct(bs.roa)} tone={pctClass(bs.roa)} />
+              <Stat label={t("Return on equity")} value={fmtPct(bs.roe)} tone={pctClass(bs.roe)} />
+              <Stat
+                label={t("Earnings a share")}
+                value={fmtPrice(perShare(pl.net), period.currency)}
+                hint={
+                  issued
+                    ? t("On {basis} profit", {
+                        basis: t(basis === "consolidated" ? "group" : "parent"),
+                      })
+                    : undefined
+                }
+              />
+              <Stat
+                label={t("Book value a share")}
+                value={fmtPrice(perShare(bs.equityOwners), period.currency)}
+              />
             </CardContent>
           </Card>
         </div>
@@ -856,12 +961,15 @@ export function PeruCompany({
         <Card>
           <CardHeader>
             <CardTitle className="text-base">
-              Cash flow as filed · {basis === "consolidated" ? "group" : "parent company"}
+              {t("Cash flow as filed · {basis}", {
+                basis: t(basis === "consolidated" ? "group" : "parent company"),
+              })}
             </CardTitle>
             <p className="text-xs text-muted-foreground">
-              From the cash flow statement itself, not reconstructed. Payments are negative, so free
-              cash flow is operating cash flow plus capital spending. Figures in{" "}
-              {fullYears[0].currency === "USD" ? "US dollars" : "soles"}.
+              {t(
+                "From the cash flow statement itself, not reconstructed. Payments are negative, so free cash flow is operating cash flow plus capital spending. Figures in {currency}.",
+                { currency: t(fullYears[0].currency === "USD" ? "US dollars" : "soles") },
+              )}
             </p>
           </CardHeader>
           <CardContent>
@@ -869,18 +977,18 @@ export function PeruCompany({
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Year</TableHead>
+                    <TableHead>{t("Year")}</TableHead>
                     <TableHead className="text-right">
-                      {filed?.template === "F" ? "Net interest income" : "Revenue"}
+                      {t(filed?.template === "F" ? "Net interest income" : "Revenue")}
                     </TableHead>
-                    <TableHead className="text-right">Net profit</TableHead>
-                    <TableHead className="text-right">Operating cash</TableHead>
-                    <TableHead className="text-right">Capex</TableHead>
-                    <TableHead className="text-right">Free cash flow</TableHead>
-                    <TableHead className="text-right">Conversion</TableHead>
-                    <TableHead className="text-right">Dividends</TableHead>
-                    <TableHead className="text-right">Buybacks</TableHead>
-                    <TableHead className="text-right">Net debt</TableHead>
+                    <TableHead className="text-right">{t("Net profit")}</TableHead>
+                    <TableHead className="text-right">{t("Operating cash")}</TableHead>
+                    <TableHead className="text-right">{t("Capex")}</TableHead>
+                    <TableHead className="text-right">{t("Free cash flow")}</TableHead>
+                    <TableHead className="text-right">{t("Conversion")}</TableHead>
+                    <TableHead className="text-right">{t("Dividends")}</TableHead>
+                    <TableHead className="text-right">{t("Buybacks")}</TableHead>
+                    <TableHead className="text-right">{t("Net debt")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -892,23 +1000,23 @@ export function PeruCompany({
                       <TableRow key={p.year}>
                         <TableCell className="font-mono">{p.year}</TableCell>
                         <TableCell className="text-right font-mono">
-                          {fmtMoney(filed?.template === "F" ? i.netInterestIncome : i.revenue, p.currency)}
+                          {money(filed?.template === "F" ? i.netInterestIncome : i.revenue, p.currency)}
                         </TableCell>
-                        <TableCell className="text-right font-mono">{fmtMoney(i.net, p.currency)}</TableCell>
-                        <TableCell className="text-right font-mono">{fmtMoney(c.operating, p.currency)}</TableCell>
-                        <TableCell className="text-right font-mono">{fmtMoney(c.capex, p.currency)}</TableCell>
+                        <TableCell className="text-right font-mono">{money(i.net, p.currency)}</TableCell>
+                        <TableCell className="text-right font-mono">{money(c.operating, p.currency)}</TableCell>
+                        <TableCell className="text-right font-mono">{money(c.capex, p.currency)}</TableCell>
                         <TableCell
                           className={`text-right font-mono ${c.free == null ? "" : c.free >= 0 ? "text-emerald-500" : "text-red-500"}`}
                         >
-                          {fmtMoney(c.free, p.currency)}
+                          {money(c.free, p.currency)}
                         </TableCell>
                         <TableCell className="text-right font-mono text-xs text-muted-foreground">
                           {c.conversion == null ? "—" : `${c.conversion.toFixed(2)}×`}
                         </TableCell>
-                        <TableCell className="text-right font-mono">{fmtMoney(c.dividends, p.currency)}</TableCell>
-                        <TableCell className="text-right font-mono">{fmtMoney(c.buybacks, p.currency)}</TableCell>
+                        <TableCell className="text-right font-mono">{money(c.dividends, p.currency)}</TableCell>
+                        <TableCell className="text-right font-mono">{money(c.buybacks, p.currency)}</TableCell>
                         <TableCell className="text-right font-mono text-xs text-muted-foreground">
-                          {fmtMoney(b.netDebt, p.currency)}
+                          {money(b.netDebt, p.currency)}
                         </TableCell>
                       </TableRow>
                     );
@@ -917,24 +1025,32 @@ export function PeruCompany({
               </Table>
             </div>
             <p className="mt-4 text-xs text-muted-foreground">
-              Over {fullYears.length} filed years: operating cash flow{" "}
-              <span className="font-mono">{fmtPct(growth(fullYears, "operatingCashFlow"))}</span> a year,
-              revenue <span className="font-mono">{fmtPct(growth(fullYears, "revenue"))}</span>, equity{" "}
-              <span className="font-mono">{fmtPct(growth(fullYears, "equity"))}</span>.{" "}
+              {t(
+                "Over {years} filed years: operating cash flow {ocf} a year, revenue {revenue}, equity {equity}.",
+                {
+                  years: fullYears.length,
+                  ocf: fmtPct(growth(fullYears, "operatingCashFlow")),
+                  revenue: fmtPct(growth(fullYears, "revenue")),
+                  equity: fmtPct(growth(fullYears, "equity")),
+                },
+              )}{" "}
               {issued && issuedFrom !== "bulletin" && (
                 <>
-                  Per-share figures use <span className="font-mono">{fmtCount(issued)}</span>{" "}
-                  shares, from the {issuedFrom}
-                  {structure?.partlyListed
-                    ? ", because the bulletin counts only the class that trades and that is a fraction of this company"
-                    : ", because the bulletin's count for this company is unusable"}
-                  .{" "}
+                  {t("Per-share figures use {shares} shares, from the {source}{why}.", {
+                    shares: count(issued),
+                    source: t(issuedFrom ?? ""),
+                    why: t(
+                      structure?.partlyListed
+                        ? ", because the bulletin counts only the class that trades and that is a fraction of this company"
+                        : ", because the bulletin's count for this company is unusable",
+                    ),
+                  })}{" "}
                 </>
               )}
               <a href="/bvl/statements/eeff.csv" className="underline hover:text-foreground">
-                Every account, every filer, as CSV
+                {t("Every account, every filer, as CSV")}
               </a>{" "}
-              (filter on <code className="font-mono">{filed?.rpjCode}</code>).
+              {t("(filter on {code}).", { code: filed?.rpjCode ?? "—" })}
             </p>
           </CardContent>
         </Card>
@@ -943,46 +1059,48 @@ export function PeruCompany({
       {/* ── Filed figures ── */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Filed figures</CardTitle>
+          <CardTitle className="text-base">{t("Filed figures")}</CardTitle>
           <p className="text-xs text-muted-foreground">
-            Profit, equity and revenue from the exchange&apos;s quarterly bulletin, over every share
-            in issue. Parent-company accounts, so revenue is the parent&apos;s own and means little for
-            a holding company; the group figures are in the tables above. The share count is the
-            bulletin&apos;s where it counts the whole company, and the capital accounts&apos; where it
-            counts only the class that trades.
+            {t(
+              "Profit, equity and revenue from the exchange's quarterly bulletin, over every share in issue. Parent-company accounts, so revenue is the parent's own and means little for a holding company; the group figures are in the tables above. The share count is the bulletin's where it counts the whole company, and the capital accounts' where it counts only the class that trades.",
+            )}
           </p>
         </CardHeader>
         <CardContent>
-          {!rows.length && <p className="py-6 text-center text-sm text-muted-foreground">Nothing filed for this line.</p>}
+          {!rows.length && (
+            <p className="py-6 text-center text-sm text-muted-foreground">
+              {t("Nothing filed for this line.")}
+            </p>
+          )}
           {rows.length > 0 && (
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Year</TableHead>
-                    <TableHead className="text-right">Net profit</TableHead>
-                    <TableHead className="text-right">Equity</TableHead>
-                    <TableHead className="text-right">EPS</TableHead>
-                    <TableHead className="text-right">Book value a share</TableHead>
-                    <TableHead className="text-right">ROE</TableHead>
-                    <TableHead className="text-right">Shares</TableHead>
-                    <TableHead className="text-right">Revenue (parent)</TableHead>
+                    <TableHead>{t("Year")}</TableHead>
+                    <TableHead className="text-right">{t("Net profit")}</TableHead>
+                    <TableHead className="text-right">{t("Equity")}</TableHead>
+                    <TableHead className="text-right">{t("EPS")}</TableHead>
+                    <TableHead className="text-right">{t("Book value a share")}</TableHead>
+                    <TableHead className="text-right">{t("ROE")}</TableHead>
+                    <TableHead className="text-right">{t("Shares")}</TableHead>
+                    <TableHead className="text-right">{t("Revenue (parent)")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {[...rows].reverse().map(({ y, eps, bvps, roe }) => (
                     <TableRow key={y.year}>
                       <TableCell className="font-mono">{y.year}</TableCell>
-                      <TableCell className="text-right font-mono">{fmtMoney(y.netIncome)}</TableCell>
-                      <TableCell className="text-right font-mono">{fmtMoney(y.equity)}</TableCell>
+                      <TableCell className="text-right font-mono">{money(y.netIncome)}</TableCell>
+                      <TableCell className="text-right font-mono">{money(y.equity)}</TableCell>
                       <TableCell className="text-right font-mono">{fmtPrice(eps, "PEN")}</TableCell>
                       <TableCell className="text-right font-mono">{fmtPrice(bvps, "PEN")}</TableCell>
                       <TableCell className={`text-right font-mono ${pctClass(roe)}`}>{fmtPct(roe, 1)}</TableCell>
                       <TableCell className="text-right font-mono text-xs text-muted-foreground">
-                        {fmtCount(y.sharesAllClasses)}
+                        {count(y.sharesAllClasses)}
                       </TableCell>
                       <TableCell className="text-right font-mono text-xs text-muted-foreground">
-                        {fmtMoney(y.revenue)}
+                        {money(y.revenue)}
                       </TableCell>
                     </TableRow>
                   ))}
@@ -992,7 +1110,7 @@ export function PeruCompany({
           )}
           {statementYears.length > 0 && (
             <p className="mt-4 text-xs text-muted-foreground">
-              Every line item this company filed, about 85 accounts a year:{" "}
+              {t("Every line item this company filed, about 85 accounts a year:")}{" "}
               {statementYears.map((y, i) => (
                 <span key={y}>
                   {i > 0 && " "}
@@ -1001,7 +1119,7 @@ export function PeruCompany({
                   </a>
                 </span>
               ))}{" "}
-              (whole-market CSV, filter on <code className="font-mono">{quote.nemonico}</code>).
+              {t("(whole-market CSV, filter on {ticker}).", { ticker: quote.nemonico })}
             </p>
           )}
         </CardContent>

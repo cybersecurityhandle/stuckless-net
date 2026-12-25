@@ -13,7 +13,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import {
-  fmtMoney,
   fmtPct,
   pctClass,
   screenRow,
@@ -23,6 +22,7 @@ import {
   type FxJson,
   type ScreenRow,
 } from "@/lib/peru";
+import { copy, type Lang } from "@/lib/peru-es";
 
 /**
  * Liquidity bands, in soles of turnover a day.
@@ -99,11 +99,14 @@ export function PeruScreen({
   data,
   eeff,
   fx,
+  lang,
 }: {
   data: BvlQuotesJson | null;
   eeff: EeffIndexJson | null;
   fx: FxJson | null;
+  lang: Lang;
 }) {
+  const { t, money } = copy(lang);
   const [band, setBand] = useState<BandId>("1k");
   const [quality, setQuality] = useState(false);
   const [sortKey, setSortKey] = useState<SortKey>("liquidity");
@@ -225,7 +228,7 @@ export function PeruScreen({
   if (!data || !eeff) {
     return (
       <p className="py-10 text-center text-sm text-muted-foreground">
-        {data ? "No filings index. Run npm run refresh-bvl-eeff." : "Loading…"}
+        {t(data ? "No filings index. Run npm run refresh-bvl-eeff." : "Loading…")}
       </p>
     );
   }
@@ -235,16 +238,16 @@ export function PeruScreen({
       <Card>
         <CardHeader className="gap-3">
           <CardTitle className="text-base">
-            {sorted.length} of {valued.length} companies that can be valued
+            {t("{shown} of {valued} companies that can be valued", {
+              shown: sorted.length,
+              valued: valued.length,
+            })}
           </CardTitle>
           <p className="max-w-4xl text-xs text-muted-foreground">
-            Filed figures on the group basis where the company reports one, profit and equity as
-            attributable to its own shareholders, and market capitalisation summed across every class
-            that trades at each class&apos;s own price. Where a company keeps a class unlisted, the{" "}
-            <strong className="font-normal text-yellow-500">Listed</strong> column says how much of
-            its capital is on the board and the multiples carry the rest at the same value per unit of
-            capital. A company is left out rather than guessed at: {blocked.length} are listed below
-            the table with the reason.
+            {t(
+              "Filed figures on the group basis where the company reports one, profit and equity as attributable to its own shareholders, and market capitalisation summed across every class that trades at each class's own price. Where a company keeps a class unlisted, the {listed} column says how much of its capital is on the board and the multiples carry the rest at the same value per unit of capital. A company is left out rather than guessed at: {blocked} are listed below the table with the reason.",
+              { listed: t("Listed"), blocked: blocked.length },
+            )}
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex gap-1">
@@ -255,7 +258,7 @@ export function PeruScreen({
                   variant={band === b.id ? "default" : "outline"}
                   onClick={() => setBand(b.id)}
                 >
-                  {b.label}
+                  {t(b.label)}
                 </Button>
               ))}
             </div>
@@ -263,9 +266,11 @@ export function PeruScreen({
               size="sm"
               variant={quality ? "default" : "outline"}
               onClick={() => setQuality(!quality)}
-              title="ROE at or above 12% on median, never negative, cash conversion 0.8 or better, net debt under twice equity, five filed years or more"
+              title={t(
+                "ROE at or above 12% on median, never negative, cash conversion 0.8 or better, net debt under twice equity, five filed years or more",
+              )}
             >
-              Compounders only
+              {t("Compounders only")}
             </Button>
           </div>
         </CardHeader>
@@ -274,16 +279,16 @@ export function PeruScreen({
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Ticker</TableHead>
-                  <TableHead>Company</TableHead>
+                  <TableHead>{t("Ticker")}</TableHead>
+                  <TableHead>{t("Company")}</TableHead>
                   {COLUMNS.map((c) => (
                     <TableHead
                       key={c.key}
-                      title={c.hint}
+                      title={c.hint && t(c.hint)}
                       className="cursor-pointer select-none whitespace-nowrap text-right hover:text-foreground"
                       onClick={() => handleSort(c.key)}
                     >
-                      {c.label}
+                      {t(c.label)}
                       {sortKey === c.key && <span className="ml-1 opacity-60">{sortAsc ? "▲" : "▼"}</span>}
                     </TableHead>
                   ))}
@@ -313,17 +318,27 @@ export function PeruScreen({
                           className={`ml-2 text-xs ${r.staleFilings ? "text-yellow-500" : "text-muted-foreground"}`}
                           title={
                             r.staleFilings
-                              ? "This company has not filed since then: the multiples divide today's price by an old year"
+                              ? t(
+                                  "This company has not filed since then: the multiples divide today's price by an old year",
+                                )
                               : undefined
                           }
                         >
-                          {l.basis === "consolidated" ? "group" : "parent"} FY{l.year}
+                          {t(l.basis === "consolidated" ? "group" : "parent")} FY{l.year}
                           {r.staleFilings && " ⚠"}
                         </span>
                         {r.fx && (
                           <span
                             className="ml-2 text-xs text-muted-foreground"
-                            title={`Files in ${r.fx.from === "USD" ? "dollars" : "soles"} and trades in ${r.fx.to === "PEN" ? "soles" : "dollars"}: converted at ${r.fx.rate.toFixed(4)}, the board's own rate at the close of ${r.fx.year}`}
+                            title={t(
+                              "Files in {from} and trades in {to}: converted at {rate}, the board's own rate at the close of {year}",
+                              {
+                                from: t(r.fx.from === "USD" ? "dollars" : "soles"),
+                                to: t(r.fx.to === "PEN" ? "soles" : "dollars"),
+                                rate: r.fx.rate.toFixed(4),
+                                year: r.fx.year,
+                              },
+                            )}
                           >
                             fx
                           </span>
@@ -331,13 +346,18 @@ export function PeruScreen({
                       </TableCell>
                       <TableCell
                         className="text-right font-mono"
-                        title={`Median ${fmtMoney(r.depth)} on the sessions it did trade`}
+                        title={t("Median {depth} on the sessions it did trade", {
+                          depth: money(r.depth),
+                        })}
                       >
-                        {fmtMoney(r.liquidity)}
+                        {money(r.liquidity)}
                       </TableCell>
                       <TableCell
                         className="text-right font-mono"
-                        title={`${r.tradedDays1y} of the last ${data.sessions1y} sessions`}
+                        title={t("{traded} of the last {total} sessions", {
+                          traded: r.tradedDays1y,
+                          total: data.sessions1y,
+                        })}
                       >
                         {r.tradedDaysAvg == null ? "—" : r.tradedDaysAvg.toFixed(0)}
                         <span className="ml-1.5 text-xs text-muted-foreground">
@@ -346,7 +366,9 @@ export function PeruScreen({
                       </TableCell>
                       <TableCell
                         className="text-right font-mono"
-                        title={`${fmtMoney(r.turnover1y)} changed hands over the last year`}
+                        title={t("{amount} changed hands over the last year", {
+                          amount: money(r.turnover1y),
+                        })}
                       >
                         {r.velocity == null
                           ? "—"
@@ -356,17 +378,22 @@ export function PeruScreen({
                         className="text-right font-mono"
                         title={
                           partial(r)
-                            ? `What trades. The whole company comes to ${fmtMoney(r.companyValue, r.quote.currency)} at the same value per unit of capital.`
+                            ? t(
+                                "What trades. The whole company comes to {value} at the same value per unit of capital.",
+                                { value: money(r.companyValue, r.quote.currency) },
+                              )
                             : undefined
                         }
                       >
-                        {fmtMoney(r.marketCap, r.quote.currency)}
+                        {money(r.marketCap, r.quote.currency)}
                       </TableCell>
                       <TableCell
                         className={`text-right font-mono ${partial(r) || r.parSuspect ? "text-yellow-500" : ""}`}
                         title={
                           partial(r)
-                            ? "Only this much of the subscribed capital is on the board; the rest is an unlisted class, usually the voting one"
+                            ? t(
+                                "Only this much of the subscribed capital is on the board; the rest is an unlisted class, usually the voting one",
+                              )
                             : undefined
                         }
                       >
@@ -374,7 +401,9 @@ export function PeruScreen({
                         {r.parSuspect && (
                           <span
                             className="ml-1 text-xs text-yellow-500"
-                            title="The share count works out to a par value above S/10 a share in a company that trades regularly, which is what a count covering only the free float looks like. A parent or the state may hold unlisted shares of the same class, and the capital accounts cannot separate one holder of a class from another."
+                            title={t(
+                              "The share count works out to a par value above S/10 a share in a company that trades regularly, which is what a count covering only the free float looks like. A parent or the state may hold unlisted shares of the same class, and the capital accounts cannot separate one holder of a class from another.",
+                            )}
                           >
                             ?
                           </span>
@@ -389,7 +418,7 @@ export function PeruScreen({
                       <TableCell className={`text-right font-mono ${pctClass(l.roeMedian)}`}>
                         {fmtPct(l.roeMedian, 0)}
                         <span className="ml-1 text-xs text-muted-foreground">
-                          {l.roeMin == null ? "" : `min ${fmtPct(l.roeMin, 0)}`}
+                          {l.roeMin == null ? "" : t("min {roe}", { roe: fmtPct(l.roeMin, 0) })}
                         </span>
                       </TableCell>
                       <TableCell className={`text-right font-mono ${pctClass(r.fcfYield)}`}>
@@ -409,7 +438,7 @@ export function PeruScreen({
           </div>
           {!sorted.length && (
             <p className="py-8 text-center text-sm text-muted-foreground">
-              Nothing clears that filter.
+              {t("Nothing clears that filter.")}
             </p>
           )}
         </CardContent>
@@ -419,21 +448,22 @@ export function PeruScreen({
       <Card>
         <CardHeader className="gap-1">
           <CardTitle className="text-base">
-            Listed, traded, and not valued here: {blocked.length}
+            {t("Listed, traded, and not valued here: {count}", { count: blocked.length })}
           </CardTitle>
           <p className="max-w-4xl text-xs text-muted-foreground">
-            Not one of these is a currency mismatch any more, and not one is a share count. What is
-            left are the companies that list so little of their capital that pricing the rest off it
-            would be extrapolation rather than valuation, and the funds and securitisation trusts,
-            where the accounts filed belong to the manager and not to the thing that trades. A
-            further {noMarket.never + noMarket.quiet} lines are left out of both counts for want of
-            a market: {noMarket.never} have never printed a trade and {noMarket.quiet} have not
-            printed one in six weeks, and a price nobody has paid is not a price.
+            {t(
+              "Not one of these is a currency mismatch any more, and not one is a share count. What is left are the companies that list so little of their capital that pricing the rest off it would be extrapolation rather than valuation, and the funds and securitisation trusts, where the accounts filed belong to the manager and not to the thing that trades. A further {noMarket} lines are left out of both counts for want of a market: {never} have never printed a trade and {quiet} have not printed one in six weeks, and a price nobody has paid is not a price.",
+              {
+                noMarket: noMarket.never + noMarket.quiet,
+                never: noMarket.never,
+                quiet: noMarket.quiet,
+              },
+            )}
           </p>
         </CardHeader>
         <CardContent>
           <Button size="sm" variant="outline" onClick={() => setShowBlocked(!showBlocked)}>
-            {showBlocked ? "Hide" : `Show all ${blocked.length}`}
+            {showBlocked ? t("Hide") : t("Show all {count}", { count: blocked.length })}
           </Button>
           {showBlocked && (
             <div className="mt-4 space-y-1">
@@ -452,9 +482,11 @@ export function PeruScreen({
                     <span className="ml-3 text-muted-foreground">{r.issuer.name}</span>
                   </span>
                   <span className="flex items-center gap-3 text-xs text-muted-foreground">
-                    {r.liquidity ? `${fmtMoney(r.liquidity)} a day` : "barely trades"}
+                    {r.liquidity
+                      ? t("{amount} a day", { amount: money(r.liquidity) })
+                      : t("barely trades")}
                     <Badge variant="outline" className="font-normal">
-                      {r.blocked}
+                      {t(r.blocked ?? "")}
                     </Badge>
                   </span>
                 </div>
@@ -466,34 +498,29 @@ export function PeruScreen({
 
       <div className="space-y-2 text-xs text-muted-foreground">
         <p>
-          Multiples here come from the filings themselves, not the quarterly bulletin the board
-          table uses, so they are group figures where a company files them, struck in the currency
-          the shares are quoted in. Earnings are the last full financial year, never trailing twelve months, and
-          the year is printed beside each company because some of these have stopped filing.
-          Return on equity is the median of the last six filed years with the worst of them beside
-          it, since one good year on this board says very little.
+          {t(
+            "Multiples here come from the filings themselves, not the quarterly bulletin the board table uses, so they are group figures where a company files them, struck in the currency the shares are quoted in. Earnings are the last full financial year, never trailing twelve months, and the year is printed beside each company because some of these have stopped filing. Return on equity is the median of the last six filed years with the worst of them beside it, since one good year on this board says very little.",
+          )}
         </p>
         <p>
-          {converted.dollarFilers} of these companies keep their accounts in dollars while their
-          shares are quoted in soles, and {converted.solFilers === 1 ? "one does" : `${converted.solFilers} do`}{" "}
-          the reverse. Their filings are converted at the rate the exchange itself
-          closed the filed year at, read off the dollar-quoted lines&apos; own books: the API gives
-          their price in dollars and their turnover in soles, so the quotient over volume is the
-          rate the market cleared at. The 2025 year end comes to 3.3645, which is the figure the
-          board&apos;s own bulletin uses. A converted row is marked{" "}
-          <em>fx</em>{" "}
-          beside the filing year, and the rate is the year&apos;s close rather than today&apos;s, so
-          a multiple moves when the company does and not when the sol does.
+          {t(
+            "{dollarFilers} of these companies keep their accounts in dollars while their shares are quoted in soles, and {solFilers} the reverse. Their filings are converted at the rate the exchange itself closed the filed year at, read off the dollar-quoted lines' own books: the API gives their price in dollars and their turnover in soles, so the quotient over volume is the rate the market cleared at. The 2025 year end comes to 3.3645, which is the figure the board's own bulletin uses. A converted row is marked {fx} beside the filing year, and the rate is the year's close rather than today's, so a multiple moves when the company does and not when the sol does.",
+            {
+              dollarFilers: converted.dollarFilers,
+              solFilers:
+                converted.solFilers === 1
+                  ? t("one does")
+                  : t("{n} do", { n: converted.solFilers }),
+              fx: "fx",
+            },
+          )}
         </p>
         <p>
-          Turnover is in soles for every line, dollar-quoted ones included, and is averaged over
-          every session the market held rather than over the handful a thin line dealt in: the
-          median on days that traded is in the tooltip, and the gap between the two is the whole
-          story of this board. Days a year is the average across a line&apos;s full history, with
-          the last twelve months in brackets, and Float a year is what share of the listed value
-          actually changed hands.{" "}
+          {t(
+            "Turnover is in soles for every line, dollar-quoted ones included, and is averaged over every session the market held rather than over the handful a thin line dealt in: the median on days that traded is in the tooltip, and the gap between the two is the whole story of this board. Days a year is the average across a line's full history, with the last twelve months in brackets, and Float a year is what share of the listed value actually changed hands.",
+          )}{" "}
           <a href="/bvl/statements/eeff.csv" className="underline hover:text-foreground">
-            Every account of every filer as CSV
+            {t("Every account of every filer as CSV")}
           </a>
           {" · "}
           <a href="/bvl/eeff/index.json" className="underline hover:text-foreground">
@@ -501,7 +528,7 @@ export function PeruScreen({
           </a>
           {" · "}
           <a href="/bvl/fx.json" className="underline hover:text-foreground">
-            every year&apos;s rate
+            {t("every year's rate")}
           </a>
         </p>
       </div>

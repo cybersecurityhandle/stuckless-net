@@ -20,8 +20,6 @@ import {
   cagr5,
   daysBetween,
   figures,
-  fmtCount,
-  fmtMoney,
   fmtPct,
   fmtPrice,
   pctClass,
@@ -33,6 +31,7 @@ import {
   type EeffIndexJson,
   type FxJson,
 } from "@/lib/peru";
+import { copy, LANGS, type Lang } from "@/lib/peru-es";
 
 // A name that has not printed a trade in a month is a quote, not a market
 const STALE_DAYS = 30;
@@ -43,6 +42,35 @@ const FEATURED = "GBVLAC1";
 
 // Years refresh-bvl has written a history file for
 const HISTORY_YEARS = Array.from({ length: new Date().getUTCFullYear() - 2011 }, (_, i) => 2012 + i);
+
+// The page is unlisted on purpose, so the language does not go in the URL any
+// more than the view does: there should be no /peru?lang=es to share. It is
+// remembered in localStorage and read through useSyncExternalStore, the same
+// way the selected ticker is read out of the query string: the server has no
+// localStorage, so it renders English, and React swaps in the stored choice on
+// hydration without a state update inside an effect. `storage` only fires in
+// other tabs, so the toggle dispatches its own event for this one, which also
+// keeps two open tabs in step.
+const LANG_KEY = "peru:lang";
+const LANG_EVENT = "peru:lang-change";
+
+function subscribeToLang(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(LANG_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(LANG_EVENT, onChange);
+  };
+}
+
+function readLang(): Lang {
+  return window.localStorage.getItem(LANG_KEY) === "es" ? "es" : "en";
+}
+
+function chooseLang(next: Lang) {
+  window.localStorage.setItem(LANG_KEY, next);
+  window.dispatchEvent(new Event(LANG_EVENT));
+}
 
 function subscribeToUrl(onChange: () => void) {
   window.addEventListener("popstate", onChange);
@@ -121,6 +149,7 @@ export function PeruBoard() {
   // browser's back button returns to the board, and so the prerendered HTML
   // (no window, no ticker) still matches the first client render.
   const ticker = useSyncExternalStore(subscribeToUrl, readTicker, () => null);
+  const lang = useSyncExternalStore(subscribeToLang, readLang, (): Lang => "en");
   const selected = ticker ? ticker.toUpperCase().replace(/\.LM$/, "") : null;
 
   useEffect(() => {
@@ -145,6 +174,8 @@ export function PeruBoard() {
       .then(setFx)
       .catch(() => setFx(null));
   }, []);
+
+  const { t, money, count } = copy(lang);
 
   const asOf = data?.asOf ?? null;
 
@@ -296,10 +327,10 @@ export function PeruBoard() {
       return (
         <div className="space-y-3">
           <a href="/peru" className="text-xs text-muted-foreground underline hover:text-foreground">
-            ← All Lima listings
+            {t("← All Lima listings")}
           </a>
           <p className="text-sm text-muted-foreground">
-            No instrument called <span className="font-mono">{selected}</span> on the Lima boards.
+            {t("No instrument called {ticker} on the Lima boards.", { ticker: selected })}
           </p>
         </div>
       );
@@ -314,6 +345,7 @@ export function PeruBoard() {
         statementYears={fund?.years ?? []}
         filer={filerOf(chosen.nemonico)}
         fx={fx}
+        lang={lang}
       />
     );
   }
@@ -321,39 +353,59 @@ export function PeruBoard() {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold">Lima Stock Exchange</h1>
+        <h1 className="text-3xl font-bold">{t("Lima Stock Exchange")}</h1>
         <p className="max-w-3xl text-sm text-muted-foreground">
-          Every share listed on the BVL&apos;s own boards, priced from the exchange&apos;s public feed.
-          Yahoo serves no data for Lima tickers, so nothing here comes through the usual stock page.
-          The multiples in this table come from the exchange&apos;s quarterly bulletin, which prints
-          parent-company accounts: subsidiaries are equity-accounted, so profit and equity are the
-          shareholders&apos; share. Open a ticker for the filings themselves, where the balance sheet,
-          income statement, cash flow statement and capital structure are available on both the
-          parent and the group basis, back to 2011.
+          {t(
+            "Every share listed on the BVL's own boards, priced from the exchange's public feed. Yahoo serves no data for Lima tickers, so nothing here comes through the usual stock page. The multiples in this table come from the exchange's quarterly bulletin, which prints parent-company accounts: subsidiaries are equity-accounted, so profit and equity are the shareholders' share. Open a ticker for the filings themselves, where the balance sheet, income statement, cash flow statement and capital structure are available on both the parent and the group basis, back to 2011.",
+          )}
         </p>
         {asOf && (
           <p className="text-xs text-muted-foreground">
-            Session {asOf}. {data?.count} instruments, {data?.traded} traded.{" "}
-            History from {rows.reduce((min, r) => (r.q.firstDate && (!min || r.q.firstDate < min) ? r.q.firstDate : min), "" as string) || "2012"}.
+            {t("Session {date}. {count} instruments, {traded} traded. History from {since}.", {
+              date: asOf,
+              count: data?.count ?? 0,
+              traded: data?.traded ?? 0,
+              since:
+                rows.reduce(
+                  (min, r) => (r.q.firstDate && (!min || r.q.firstDate < min) ? r.q.firstDate : min),
+                  "" as string,
+                ) || "2012",
+            })}
           </p>
         )}
       </div>
 
-      <div className="flex gap-1">
-        {(["board", "screen", "watchlist"] as const).map((v) => (
-          <Button
-            key={v}
-            size="sm"
-            variant={view === v ? "default" : "outline"}
-            onClick={() => setView(v)}
-          >
-            {v === "board" ? "Board" : v === "screen" ? "Screen" : "Watchlist"}
-          </Button>
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex gap-1">
+          {(["board", "screen", "watchlist"] as const).map((v) => (
+            <Button
+              key={v}
+              size="sm"
+              variant={view === v ? "default" : "outline"}
+              onClick={() => setView(v)}
+            >
+              {t(v === "board" ? "Board" : v === "screen" ? "Screen" : "Watchlist")}
+            </Button>
+          ))}
+        </div>
+        <div className="flex gap-1">
+          {LANGS.map((l) => (
+            <Button
+              key={l.id}
+              size="sm"
+              variant={lang === l.id ? "secondary" : "ghost"}
+              title={l.title}
+              className="font-mono text-xs"
+              onClick={() => chooseLang(l.id)}
+            >
+              {l.label}
+            </Button>
+          ))}
+        </div>
       </div>
 
-      {view === "screen" && <PeruScreen data={data} eeff={eeff} fx={fx} />}
-      {view === "watchlist" && <PeruWatchlist data={data} eeff={eeff} fx={fx} />}
+      {view === "screen" && <PeruScreen data={data} eeff={eeff} fx={fx} lang={lang} />}
+      {view === "watchlist" && <PeruWatchlist data={data} eeff={eeff} fx={fx} lang={lang} />}
 
       {view === "board" && error && (
         <div className="py-10 text-center text-sm text-muted-foreground space-y-2">
@@ -363,7 +415,7 @@ export function PeruBoard() {
       )}
 
       {view === "board" && !data && !error && (
-        <p className="py-10 text-center text-sm text-muted-foreground">Loading…</p>
+        <p className="py-10 text-center text-sm text-muted-foreground">{t("Loading…")}</p>
       )}
 
       {view === "board" && featured && (
@@ -379,14 +431,19 @@ export function PeruBoard() {
                 </span>
               </CardTitle>
               <Badge variant="outline" className="border-emerald-500/40 text-emerald-500">
-                The exchange itself
+                {t("The exchange itself")}
               </Badge>
             </div>
             <p className="text-xs text-muted-foreground">
-              {featured.q.name}. The holding company that runs this market, listed on it. It trades a
-              handful of times a year, so the liquidity filter would otherwise hide it.
+              {t(
+                "{name}. The holding company that runs this market, listed on it. It trades a handful of times a year, so the liquidity filter would otherwise hide it.",
+                { name: featured.q.name },
+              )}
               {featuredStats &&
-                ` Figures below are the ${featuredStats.basis === "consolidated" ? "group" : "parent"} accounts for ${featuredStats.year}.`}
+                t(" Figures below are the {basis} accounts for {year}.", {
+                  basis: t(featuredStats.basis === "consolidated" ? "group" : "parent"),
+                  year: featuredStats.year,
+                })}
             </p>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -397,18 +454,18 @@ export function PeruBoard() {
                 { label: "5y p.a.", value: fmtPct(featured.cagr5y), tone: pctClass(featured.cagr5y) },
                 {
                   label: "Market cap",
-                  value: fmtMoney(featuredStats?.cap ?? null, featured.q.currency),
+                  value: money(featuredStats?.cap ?? null, featured.q.currency),
                 },
                 { label: "P/E", value: featuredStats?.pe == null ? "—" : featuredStats.pe.toFixed(1) },
                 { label: "P/B", value: featuredStats?.pb == null ? "—" : featuredStats.pb.toFixed(2) },
-                { label: "Revenue", value: fmtMoney(featuredStats?.revenue ?? null) },
-                { label: "Net profit", value: fmtMoney(featuredStats?.netIncome ?? null) },
+                { label: "Revenue", value: money(featuredStats?.revenue ?? null) },
+                { label: "Net profit", value: money(featuredStats?.netIncome ?? null) },
                 {
                   label: "ROE",
                   value: fmtPct(featuredStats?.roe ?? null),
                   tone: pctClass(featuredStats?.roe ?? null),
                 },
-                { label: "Free cash flow", value: fmtMoney(featuredStats?.freeCashFlow ?? null) },
+                { label: "Free cash flow", value: money(featuredStats?.freeCashFlow ?? null) },
                 {
                   label: "FCF yield",
                   value: fmtPct(featuredStats?.fcfYield ?? null),
@@ -421,17 +478,17 @@ export function PeruBoard() {
                 },
               ].map((stat) => (
                 <div key={stat.label}>
-                  <div className="text-xs text-muted-foreground">{stat.label}</div>
+                  <div className="text-xs text-muted-foreground">{t(stat.label)}</div>
                   <div className={`font-mono text-lg ${stat.tone ?? ""}`}>{stat.value}</div>
                 </div>
               ))}
             </div>
             {featuredStats?.sharesSource && featuredStats.sharesSource !== "bulletin" && (
               <p className="text-xs text-muted-foreground">
-                Per-share figures use{" "}
-                <span className="font-mono">{fmtCount(featuredStats.shares)}</span> shares, read
-                off capital issued ({featuredStats.sharesSource}): the bulletin&apos;s own count for
-                this company is unusable.
+                {t(
+                  "Per-share figures use {shares} shares, read off capital issued ({source}): the bulletin's own count for this company is unusable.",
+                  { shares: count(featuredStats.shares), source: featuredStats.sharesSource },
+                )}
               </p>
             )}
           </CardContent>
@@ -442,11 +499,11 @@ export function PeruBoard() {
         <Card>
           <CardHeader className="gap-4">
             <CardTitle className="text-base">
-              {listed.length} of {data.count} instruments
+              {t("{shown} of {total} instruments", { shown: listed.length, total: data.count })}
             </CardTitle>
             <div className="flex flex-wrap items-center gap-3">
               <Input
-                placeholder="Search ticker or company"
+                placeholder={t("Search ticker or company")}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="max-w-xs"
@@ -456,7 +513,7 @@ export function PeruBoard() {
                 onChange={(e) => setSector(e.target.value)}
                 className="h-9 rounded-md border border-input bg-background px-3 text-sm"
               >
-                <option value="all">All sectors</option>
+                <option value="all">{t("All sectors")}</option>
                 {sectors.map((s) => (
                   <option key={s} value={s}>
                     {s}
@@ -467,9 +524,9 @@ export function PeruBoard() {
                 variant={liquidOnly ? "default" : "outline"}
                 size="sm"
                 onClick={() => setLiquidOnly(!liquidOnly)}
-                title={`Hide names with no trade in ${STALE_DAYS} days`}
+                title={t("Hide names with no trade in {days} days", { days: STALE_DAYS })}
               >
-                {liquidOnly ? "Traded recently" : "All listings"}
+                {t(liquidOnly ? "Traded recently" : "All listings")}
               </Button>
             </div>
           </CardHeader>
@@ -484,7 +541,7 @@ export function PeruBoard() {
                         className={`cursor-pointer select-none whitespace-nowrap hover:text-foreground ${col.numeric ? "text-right" : ""}`}
                         onClick={() => handleSort(col.key)}
                       >
-                        {col.label}
+                        {t(col.label)}
                         {sortKey === col.key && <span className="ml-1 opacity-60">{sortAsc ? "▲" : "▼"}</span>}
                       </TableHead>
                     ))}
@@ -509,7 +566,7 @@ export function PeruBoard() {
                           {q.nemonico}
                         </a>
                         {q.currency === "USD" && (
-                          <sup className="ml-1 font-sans text-[9px] font-normal text-yellow-500/80" title="Quoted in US dollars">
+                          <sup className="ml-1 font-sans text-[9px] font-normal text-yellow-500/80" title={t("Quoted in US dollars")}>
                             $
                           </sup>
                         )}
@@ -517,8 +574,12 @@ export function PeruBoard() {
                       <TableCell className="max-w-[200px] truncate text-sm">
                         {q.shortName}
                         {stale && (
-                          <Badge variant="outline" className="ml-2 text-[10px]" title={`Last trade ${q.lastDate}`}>
-                            {q.lastDate ?? "no trades"}
+                          <Badge
+                            variant="outline"
+                            className="ml-2 text-[10px]"
+                            title={t("Last trade {date}", { date: q.lastDate ?? "—" })}
+                          >
+                            {q.lastDate ?? t("no trades")}
                           </Badge>
                         )}
                       </TableCell>
@@ -530,7 +591,13 @@ export function PeruBoard() {
                       <TableCell className={`text-right font-mono ${pctClass(ret1y)}`}>{fmtPct(ret1y)}</TableCell>
                       <TableCell className={`text-right font-mono ${pctClass(cagr5y)}`}>{fmtPct(cagr5y)}</TableCell>
                       <TableCell className="text-right">
-                        <div className="flex justify-end" title={`${fmtPrice(q.low52, q.currency)} to ${fmtPrice(q.high52, q.currency)}`}>
+                        <div
+                          className="flex justify-end"
+                          title={t("{low} to {high}", {
+                            low: fmtPrice(q.low52, q.currency),
+                            high: fmtPrice(q.high52, q.currency),
+                          })}
+                        >
                           <RangeBar q={q} />
                         </div>
                       </TableCell>
@@ -538,10 +605,15 @@ export function PeruBoard() {
                         className="text-right font-mono"
                         title={
                           pe == null
-                            ? q.currency === "PEN"
-                              ? "No filed earnings for this line"
-                              : "Quoted in dollars, earnings filed in soles"
-                            : `FY${fiscalYear} earnings of ${fmtPrice(eps, "PEN")} a share`
+                            ? t(
+                                q.currency === "PEN"
+                                  ? "No filed earnings for this line"
+                                  : "Quoted in dollars, earnings filed in soles",
+                              )
+                            : t("FY{year} earnings of {eps} a share", {
+                                year: fiscalYear ?? "—",
+                                eps: fmtPrice(eps, "PEN"),
+                              })
                         }
                       >
                         {pe == null ? "—" : pe.toFixed(1)}
@@ -549,10 +621,12 @@ export function PeruBoard() {
                       <TableCell className="text-right font-mono">{pb == null ? "—" : pb.toFixed(2)}</TableCell>
                       <TableCell className={`text-right font-mono ${pctClass(roe)}`}>{fmtPct(roe, 0)}</TableCell>
                       <TableCell className="text-right font-mono text-xs text-muted-foreground">
-                        {fmtMoney(q.turnover)}
+                        {money(q.turnover)}
                       </TableCell>
                       <TableCell className="text-right text-xs text-muted-foreground">
-                        {q.sessions ? `${q.sessions.toLocaleString("en-US")} days` : "—"}
+                        {q.sessions
+                          ? t("{days} days", { days: q.sessions.toLocaleString("en-US") })
+                          : "—"}
                       </TableCell>
                     </TableRow>
                   ))}
@@ -560,7 +634,9 @@ export function PeruBoard() {
               </Table>
             </div>
             {!sorted.length && (
-              <p className="py-8 text-center text-sm text-muted-foreground">Nothing matches that filter.</p>
+              <p className="py-8 text-center text-sm text-muted-foreground">
+                {t("Nothing matches that filter.")}
+              </p>
             )}
           </CardContent>
         </Card>
@@ -569,12 +645,12 @@ export function PeruBoard() {
       {view === "board" && data && (
         <div className="space-y-2 text-xs text-muted-foreground">
           <p>
-            <span className="font-medium text-foreground">Files:</span>{" "}
+            <span className="font-medium text-foreground">{t("Files:")}</span>{" "}
             <a href="/bvl/quotes.json" className="underline hover:text-foreground">quotes.json</a>
             {" · "}
             <a href="/bvl/fundamentals.json" className="underline hover:text-foreground">fundamentals.json</a>
             {" · "}
-            daily OHLCV{" "}
+            {t("daily OHLCV")}{" "}
             {HISTORY_YEARS.map((y, i) => (
               <span key={y}>
                 {i > 0 && " "}
@@ -584,7 +660,7 @@ export function PeruBoard() {
             {fund && (
               <>
                 {" · "}
-                full statements{" "}
+                {t("full statements")}{" "}
                 {fund.years.map((y, i) => (
                   <span key={y}>
                     {i > 0 && " "}
@@ -595,20 +671,22 @@ export function PeruBoard() {
             )}
           </p>
         <p>
-          Prices from the Lima exchange&apos;s own public feed ({data.api}), refreshed by{" "}
-          <code className="font-mono">npm run refresh-bvl</code>. Turnover is in soles for every instrument,
-          including the ones quoted in dollars, and returns use the last traded close, which for a thin name
-          can be months old.
+          {t(
+            "Prices from the Lima exchange's own public feed ({api}), refreshed by {command}. Turnover is in soles for every instrument, including the ones quoted in dollars, and returns use the last traded close, which for a thin name can be months old.",
+            { api: data.api, command: "npm run refresh-bvl" },
+          )}
           {fund && (
             <>
               {" "}
-              P/E, P/B and ROE come from the exchange&apos;s &quot;Estados Financieros Comparados&quot; bulletin
-              ({fund.years[0]} to {fund.years[fund.years.length - 1]}, {fund.count} companies), read by{" "}
-              <code className="font-mono">npm run refresh-bvl-fundamentals</code> each quarter. Earnings are the
-              last full financial year, not trailing twelve months, and per-share figures divide by every class
-              of share a company lists. A line quoted in dollars shows no multiples, since the filings are in
-              soles. The statement files carry every line item the bulletin prints, about 85 accounts a
-              company, for whatever a later question needs.
+              {t(
+                'P/E, P/B and ROE come from the exchange\'s "Estados Financieros Comparados" bulletin ({from} to {to}, {count} companies), read by {command} each quarter. Earnings are the last full financial year, not trailing twelve months, and per-share figures divide by every class of share a company lists. A line quoted in dollars shows no multiples, since the filings are in soles. The statement files carry every line item the bulletin prints, about 85 accounts a company, for whatever a later question needs.',
+                {
+                  from: fund.years[0],
+                  to: fund.years[fund.years.length - 1],
+                  count: fund.count,
+                  command: "npm run refresh-bvl-fundamentals",
+                },
+              )}
             </>
           )}
         </p>

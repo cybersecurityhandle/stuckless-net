@@ -22,6 +22,7 @@
     "refresh-tss": "tsx scripts/refresh-tss.ts",
     "refresh-csu": "tsx scripts/refresh-csu.ts",
     "refresh-wagn": "tsx scripts/refresh-wagn.ts",
+    "check-peru-es": "tsx scripts/check-peru-es.ts",
     "refresh-bvl": "tsx scripts/refresh-bvl.ts",
     "refresh-bvl-fundamentals": "tsx scripts/refresh-bvl-fundamentals.ts",
     "refresh-bvl-eeff": "tsx scripts/refresh-bvl-eeff.ts"
