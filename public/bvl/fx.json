@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-24T22:48:39.453Z",
+ "updated": "2026-12-25T22:45:38.458Z",
  "source": "https://www.bvl.com.pe/",
  "note": "Soles per dollar, implied by the exchange's own books: for a dollar-quoted line, the turnover it reports in soles over price times volume. Year ends only, since a filed year was struck at its own.",
- "sessions": 3739,
+ "sessions": 3740,
  "latest": {
-  "date": "2026-12-23",
-  "rate": 3.49
+  "date": "2026-12-24",
+  "rate": 3.493
  },
  "yearEnd": {
   "2012": 2.5511,
@@ -22,6 +22,6 @@
   "2023": 3.7,
   "2024": 3.764,
   "2025": 3.3645,
-  "2026": 3.49
+  "2026": 3.493
  }
 }
