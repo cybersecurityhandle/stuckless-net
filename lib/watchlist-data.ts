@@ -3,7 +3,7 @@
 
 export const WATCHLIST_TICKERS = [
   // Market infrastructure & data monopolies
-  "IBKR", "VRSN", "CME", "ICE", "NDAQ", "SPGI", "MCO", "MSCI", "FICO", "VRSK",
+  "IBKR", "VRSN", "CME", "ICE", "NDAQ", "CBOE", "SPGI", "MCO", "MSCI", "FICO", "VRSK",
   // Payments
   "MA", "V",
   // Serial acquirers & proprietary-parts industrials
@@ -12,6 +12,15 @@ export const WATCHLIST_TICKERS = [
   "COST", "CPRT", "ORLY", "AZO", "CTAS", "WCN", "BRO",
   // More compounders
   "MSFT", "ASML", "INTU", "IDXX", "ZTS", "ODFL", "POOL", "FAST", "KNSL", "RACE",
+  // Embedded in the customer's own output: EDA duopoly, legal and tax workflow
+  "CDNS", "SNPS", "REL.L",
+  // Process monopoly at the leading edge (ASML sells the tool, TSMC prices the wafer;
+  // Keyence sells direct, which no competitor can copy without wrecking its channel)
+  "TSM", "6861.T",
+  // Installed-base aftermarket, certification as the barrier
+  "SAF.PA",
+  // Supply-constrained brand
+  "RMS.PA",
   // Deep value / cyclical (P/E-vs-median verdict reads these backwards:
   // cyclicals look cheapest at peak earnings and richest at trough)
   "DAC",
