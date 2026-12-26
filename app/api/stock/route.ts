@@ -5,7 +5,7 @@ import lookThroughData from "@/data/lookthrough.json";
 
 export const runtime = "nodejs";
 
-const API_VERSION = "1.26.0"; // 1.26.0 = operatingRevenue, IFRS weighted shares, bullion trusts
+const API_VERSION = "1.27.0"; // 1.27.0 = minor-unit (pence) listings, Yahoo gap-year FX and split basis
 
 // Tickers whose EDGAR filings report share counts for a different share
 // class than the listed ticker. BRK filings carry Class A equivalents;
@@ -54,6 +54,12 @@ const REPORTING_FX: Record<string, string> = {
   "0700.HK": "CNY", // Tencent — HKEX-listed in HKD, reports in RMB
   "PRX.AS": "USD", // Prosus — Euronext-listed in EUR, reports in USD
 };
+
+// Yahoo quotes some listings in a currency's minor unit while serving the
+// financials in the major one: London in pence, Johannesburg in cents, Tel
+// Aviv in agorot. The conversion is a fixed 100, not an FX pair (GBPGBp=X
+// does not exist), so these never reach Yahoo's currency endpoints.
+const MINOR_UNITS: Record<string, string> = { GBp: "GBP", ZAc: "ZAR", ILA: "ILS" };
 
 // Yahoo-sourced tickers whose EPS uses weighted-average rather than year-end
 // shares (year-end still fills years with no average). PRX.AS: Yahoo's FY23
@@ -1130,15 +1136,27 @@ export async function GET(req: NextRequest) {
     // BAP/IFS happen to list in USD (reportCur→USD), but TOI.V lists in CAD,
     // so the pair has to follow the actual quote currency, not assume USD.
     const listingCurrency: string = yfSummary?.price?.currency || "USD";
-    const fetchFx = async (from: string | undefined): Promise<number | null> => {
-      if (!from || from === listingCurrency) return null;
+    // Quote the pair in major units and scale: Yahoo answers EURGBp=X with the
+    // EURGBP rate, which would price a London listing 100x off, and GBPGBp=X
+    // not at all.
+    const fxPair = (from: string, to: string) => {
+      const majorFrom = MINOR_UNITS[from] ?? from;
+      const majorTo = MINOR_UNITS[to] ?? to;
+      const mult = (MINOR_UNITS[to] ? 100 : 1) * (MINOR_UNITS[from] ? 0.01 : 1);
+      return { pair: majorFrom === majorTo ? null : `${majorFrom}${majorTo}=X`, mult };
+    };
+    const fetchRate = async (from: string | undefined, to: string): Promise<number | null> => {
+      if (!from || from === to) return null;
+      const { pair, mult } = fxPair(from, to);
+      if (!pair) return mult; // same currency, different unit: pounds → pence
       try {
-        const q: any = await yahooFinance.quote(`${from}${listingCurrency}=X`);
-        return q?.regularMarketPrice ?? null;
+        const q: any = await yahooFinance.quote(pair);
+        return q?.regularMarketPrice != null ? q.regularMarketPrice * mult : null;
       } catch {
         return null;
       }
     };
+    const fetchFx = (from: string | undefined) => fetchRate(from, listingCurrency);
     // EDGAR values are USD for domestic filers; a 20-F/40-F filer reports in
     // its own currency, which fetchEdgarData reports back. Hard-coded
     // financials are in the listing currency already
@@ -1150,30 +1168,52 @@ export async function GET(req: NextRequest) {
     const fxRate = await fetchFx(reportCur); // null → serve unconverted rather than fail
     // Monthly closes of the pair, so each year converts at its own rate: P&L
     // at the period's average, balance sheet at period end. Spot fills gaps.
-    const fxHistory: any[] = fxRate
-      ? await yahooFinance
-          .chart(`${reportCur}${listingCurrency}=X`, {
-            period1: startDate,
-            period2: new Date(),
-            interval: "1mo",
-            return: "array",
-          } as any)
-          .then((c: any) => (c?.quotes ?? []).filter((q: any) => q.close > 0))
-          .catch(() => [])
-      : [];
-    const fxAt = (end: string) => (fxHistory.length && getClosestPrice(fxHistory, new Date(end))) || fxRate!;
-    const fxAvg = (end: string, days: number) => {
-      const from = new Date(new Date(end).getTime() - (days - 1) * 86400000).toISOString().slice(0, 10);
-      const closes = fxHistory
-        .filter((q) => {
-          const d = (q.date instanceof Date ? q.date : new Date(q.date)).toISOString().slice(0, 10);
-          return d >= from && d <= end;
-        })
-        .map((q) => q.close);
-      return closes.length ? closes.reduce((a, b) => a + b, 0) / closes.length : fxAt(end);
+    const fetchFxHistory = async (from: string | undefined, to: string, rate: number | null) => {
+      if (!rate || !from || from === to) return [];
+      const { pair, mult } = fxPair(from, to);
+      if (!pair) return []; // a fixed 100: spot is the historical rate too
+      return await yahooFinance
+        .chart(pair, {
+          period1: startDate,
+          period2: new Date(),
+          interval: "1mo",
+          return: "array",
+        } as any)
+        .then((c: any) =>
+          (c?.quotes ?? []).filter((q: any) => q.close > 0).map((q: any) => ({ ...q, close: q.close * mult }))
+        )
+        .catch(() => []);
     };
+    const converter = (rate: number | null, history: any[]) => {
+      const at = (end: string) => (history.length && getClosestPrice(history, new Date(end))) || rate!;
+      return {
+        at,
+        avg: (end: string, days: number) => {
+          const from = new Date(new Date(end).getTime() - (days - 1) * 86400000).toISOString().slice(0, 10);
+          const closes = history
+            .filter((q) => {
+              const d = (q.date instanceof Date ? q.date : new Date(q.date)).toISOString().slice(0, 10);
+              return d >= from && d <= end;
+            })
+            .map((q) => q.close);
+          return closes.length ? closes.reduce((a, b) => a + b, 0) / closes.length : at(end);
+        },
+      };
+    };
+    const fxHistory: any[] = await fetchFxHistory(reportCur, listingCurrency, fxRate);
+    const { at: fxAt, avg: fxAvg } = converter(fxRate, fxHistory);
     const backfillCur = BACKFILL_FX[ticker.toUpperCase()];
     const backfillFx = await fetchFx(backfillCur);
+    // Yahoo's fundamentals need not be in the same currency as the EDGAR series
+    // they fill gaps in: TSMC's 20-F carries a USD convenience translation of a
+    // TWD income statement, so the year after the last 20-F, pulled from Yahoo,
+    // would drop NT$3.8T of revenue in beside US$88B. Convert those years into
+    // the series currency; the reporting-currency pass below then takes the
+    // whole series to the listing currency. Hard-coded series have no
+    // reportCur, and BACKFILL_FX already covers them.
+    const yahooFxRate = reportCur ? await fetchRate(yahooFinCur, reportCur) : null;
+    const yahooFx = converter(yahooFxRate, await fetchFxHistory(yahooFinCur, reportCur ?? "", yahooFxRate));
+    const yahooMult = (end: string) => (yahooFxRate ? yahooFx.avg(end, 365) : 1);
 
     const beta12w =
       dailyCloses && marketCloses ? computeBeta(dailyCloses, marketCloses) : null;
@@ -1242,8 +1282,11 @@ export async function GET(req: NextRequest) {
     const stripDiscontinued = STRIP_DISCONTINUED[ticker.toUpperCase()];
     const bullion = BULLION_TRUSTS.has(ticker.toUpperCase());
     const discontinued: Record<number, number> = {}; // reporting currency, by fiscal year
+    const yahooYears = new Set<number>();
     for (const entry of bullion ? [] : (yfFundamentals as any[])) {
       const endDate = entry.date instanceof Date ? entry.date : new Date(entry.date);
+      const endIso = endDate.toISOString().split("T")[0];
+      const toSeries = yahooMult(endIso);
       const year = endDate.getMonth() < 5 ? endDate.getFullYear() - 1 : endDate.getFullYear();
 
       const yfFcf =
@@ -1259,9 +1302,10 @@ export async function GET(req: NextRequest) {
       if (yearMap[year]) {
         const yfDiv = entry.commonStockDividendPaid ?? entry.cashDividendsPaid;
         if (yearMap[year].dps == null && yfDiv != null && entry.ordinarySharesNumber > 0)
-          yearMap[year].dps = Math.abs(yfDiv) / entry.ordinarySharesNumber;
+          yearMap[year].dps = (Math.abs(yfDiv) / entry.ordinarySharesNumber) * toSeries;
         if (yearMap[year].fcf == null && yfFcf != null) {
-          if (!backfillCur || backfillCur === listingCurrency) yearMap[year].fcf = yfFcf;
+          if (yahooFxRate) yearMap[year].fcf = yfFcf * toSeries;
+          else if (!backfillCur || backfillCur === listingCurrency) yearMap[year].fcf = yfFcf;
           else if (backfillFx) yearMap[year].fcf = yfFcf * backfillFx;
         }
         continue;
@@ -1283,14 +1327,15 @@ export async function GET(req: NextRequest) {
       );
       const dpsVal = sharesOut > 0 ? dividendsPaid / sharesOut : 0;
 
+      yahooYears.add(year);
       yearMap[year] = {
-        endDate: endDate.toISOString().split("T")[0],
-        revenue,
-        netIncome,
+        endDate: endIso,
+        revenue: revenue * toSeries,
+        netIncome: netIncome * toSeries,
         sharesOutstanding: sharesOut,
-        eps: epsVal,
-        dps: dpsVal,
-        fcf: yfFcf,
+        eps: epsVal * toSeries,
+        dps: dpsVal * toSeries,
+        fcf: yfFcf != null ? yfFcf * toSeries : yfFcf,
       };
     }
 
@@ -1345,6 +1390,37 @@ export async function GET(req: NextRequest) {
         if (d.sharesDiluted != null) d.sharesDiluted *= classMult;
         d.eps /= classMult;
         d.dps /= classMult;
+      }
+    }
+
+    // Split basis of Yahoo's share counts: as the filer reported them for some
+    // listings, back-adjusted for later splits on others. Keyence's FY3/2026
+    // balance-sheet count is pre-split through the 5:1 of Nov 2026, while BSE's
+    // is already restated for its 3:1. Prices are always split-adjusted, so the
+    // as-filed kind would show a P/E a whole split factor too low. Tell them
+    // apart on the latest Yahoo year: if the live count implied by market cap ÷
+    // price sits at the split factor since that year end, the series is
+    // as-filed and every year is restated to the current basis. A split inside
+    // the window with nothing after it is indistinguishable and left alone.
+    if (yahooYears.size && splits.length) {
+      const mc = (yfSummary?.price as any)?.marketCap;
+      const px = (yfSummary?.price as any)?.regularMarketPrice;
+      const latest = yearMap[Math.max(...yahooYears)];
+      if (mc && px && latest?.sharesOutstanding > 0) {
+        const expected = splitFactorAfterDate(splits, new Date(latest.endDate));
+        const observed = mc / px / latest.sharesOutstanding;
+        if (expected > 1.05 && Math.abs(Math.log(observed / expected)) < Math.log(1.1)) {
+          for (const y of yahooYears) {
+            const d = yearMap[y];
+            if (!d) continue;
+            const sf = splitFactorAfterDate(splits, new Date(d.endDate));
+            if (sf === 1) continue;
+            d.sharesOutstanding *= sf;
+            if (d.sharesDiluted != null) d.sharesDiluted *= sf;
+            d.eps /= sf;
+            if (d.dps != null) d.dps /= sf;
+          }
+        }
       }
     }
 
