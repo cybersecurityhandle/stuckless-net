@@ -15,11 +15,73 @@ import {
 import {
   WATCHLIST_TICKERS,
   MAX_ASSUMED_GROWTH,
+  MOAT_HURDLE,
+  MOAT_WIDE,
+  MOAT_NARROW,
+  MOAT_DURABILITY_YEARS,
   buildRow,
+  type MoatEvidence,
   type WatchRow,
 } from "@/lib/watchlist-data";
 import { buildIssuers, issuerKey, type LatestHoldingsJson, type SuperinvestorsJson } from "@/lib/superinvestors";
 import type { InsiderBuysJson } from "@/lib/insiders";
+
+/* ── Formatting ────────────────────────────────── */
+
+// Quote currencies on the watchlist, including the minor units Yahoo prices
+// London, Johannesburg and Tel Aviv in
+const CURRENCY_SYMBOLS: Record<string, string> = {
+  USD: "$", CAD: "C$", AUD: "A$", HKD: "HK$", NZD: "NZ$", SGD: "S$",
+  EUR: "\u20ac", GBP: "\u00a3", JPY: "\u00a5", CNY: "\u00a5", INR: "\u20b9", PEN: "S/",
+};
+
+function fmtPrice(price: number | null, currency: string): string {
+  if (price == null) return "\u2014";
+  const minor = currency === "GBp" || currency === "ZAc" || currency === "ILA";
+  if (minor) return `${price.toFixed(0)}${currency === "GBp" ? "p" : "c"}`;
+  const sym = CURRENCY_SYMBOLS[currency];
+  return sym ? `${sym}${price.toFixed(2)}` : `${price.toFixed(2)} ${currency}`;
+}
+
+/* ── Moat ──────────────────────────────────────── */
+
+const asPct = (v: number | null | undefined) => (v == null ? "n/a" : `${(v * 100).toFixed(0)}%`);
+
+// Score, banded by colour, with everything behind it in the tooltip
+function MoatCell({ moat }: { moat: MoatEvidence | null }) {
+  if (!moat) return <span className="text-muted-foreground">&mdash;</span>;
+  const short = moat.span < MOAT_DURABILITY_YEARS;
+  const title = [
+    `${moat.span} years of filings`,
+    `return on capital ${asPct(moat.roc)} median, over ${asPct(MOAT_HURDLE)} in ${asPct(moat.hurdle)} of years`,
+    `net margin ${asPct(moat.margin)} median` +
+      (moat.marginFloor != null ? ` (20th percentile ${asPct(moat.marginFloor)} of it)` : ""),
+    moat.revUp != null ? `revenue rose in ${asPct(moat.revUp)} of years` : null,
+    moat.drawdown != null ? `worst revenue drawdown ${asPct(moat.drawdown)}` : null,
+    short ? `durability unscored: needs ${MOAT_DURABILITY_YEARS} years of history` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  return (
+    <span
+      title={title}
+      className={
+        moat.score >= MOAT_WIDE
+          ? "text-emerald-400"
+          : moat.score >= MOAT_NARROW
+            ? "text-yellow-400"
+            : "text-muted-foreground"
+      }
+    >
+      {moat.score.toFixed(0)}
+      {short && (
+        <sup className="ml-0.5 text-[9px] text-muted-foreground/70" title="Short history: durability unscored">
+          {moat.span}y
+        </sup>
+      )}
+    </span>
+  );
+}
 
 /* ── Types ─────────────────────────────────────── */
 
@@ -349,7 +411,7 @@ export function Watchlist({
       {/* Watchlist table */}
       <Card>
         <CardContent className="pt-6 overflow-x-auto">
-          <Table className="min-w-[940px] [&_th]:whitespace-normal [&_th]:align-bottom [&_th]:leading-tight">
+          <Table className="min-w-[1010px] [&_th]:whitespace-normal [&_th]:align-bottom [&_th]:leading-tight">
             <TableHeader>
               <TableRow>
                 <TableHead className="sticky left-0 z-10 bg-card">Ticker</TableHead>
@@ -362,6 +424,12 @@ export function Watchlist({
                 <TableHead className="text-right">EPS CAGR (5y)</TableHead>
                 <TableHead className="text-right">Div Yield</TableHead>
                 <TableHead className="text-right">Implied 5y Return</TableHead>
+                <TableHead
+                  className="text-right"
+                  title={`How much durable excess return the filings demonstrate, 0-100 and price-free. Return on capital employed and years above ${(MOAT_HURDLE * 100).toFixed(0)}% (55 points), then revenue resilience, up-years and the margin floor (45). Over ${MOAT_WIDE} reads wide, over ${MOAT_NARROW} narrow. Hover a score for the measures behind it.`}
+                >
+                  Moat
+                </TableHead>
                 <TableHead className="text-right">Quality</TableHead>
                 <TableHead title="Superinvestors holding it: ★ your picks · all tracked managers. Insider buys: last 30 days.">Smart Money</TableHead>
                 <TableHead></TableHead>
@@ -370,7 +438,7 @@ export function Watchlist({
             <TableBody>
               {sortedRows.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={13} className="text-center text-sm text-muted-foreground">
+                  <TableCell colSpan={14} className="text-center text-sm text-muted-foreground">
                     {tickers === null || !staticLoaded ? "Loading..." : "Watchlist is empty — search above to add tickers."}
                   </TableCell>
                 </TableRow>
@@ -380,7 +448,7 @@ export function Watchlist({
                   return (
                     <TableRow key={row.ticker}>
                       <TableCell className="sticky left-0 z-10 bg-card font-semibold text-emerald-400">{row.ticker}</TableCell>
-                      <TableCell colSpan={12} className="text-sm text-muted-foreground animate-pulse">
+                      <TableCell colSpan={13} className="text-sm text-muted-foreground animate-pulse">
                         Fetching...
                       </TableCell>
                     </TableRow>
@@ -390,7 +458,7 @@ export function Watchlist({
                   return (
                     <TableRow key={row.ticker}>
                       <TableCell className="sticky left-0 z-10 bg-card font-semibold text-emerald-400">{row.ticker}</TableCell>
-                      <TableCell colSpan={11} className="text-sm text-red-400">{row.error}</TableCell>
+                      <TableCell colSpan={12} className="text-sm text-red-400">{row.error}</TableCell>
                       <TableCell className="text-right">
                         <button
                           onClick={() => removeTicker(row.ticker)}
@@ -420,7 +488,7 @@ export function Watchlist({
                     </TableCell>
                     <TableCell className="max-w-[150px] truncate text-muted-foreground" title={row.name}>{row.name}</TableCell>
                     <TableCell className="text-right font-mono">
-                      {row.currentPrice != null ? `$${row.currentPrice.toFixed(2)}` : "—"}
+                      {fmtPrice(row.currentPrice, row.currency)}
                     </TableCell>
                     <TableCell className="text-right font-mono">
                       {row.currentPe != null ? `${row.currentPe.toFixed(1)}x` : "N/M"}
@@ -450,6 +518,9 @@ export function Watchlist({
                     }`}>
                       {row.impliedReturn != null ? fmtPct(row.impliedReturn) : "N/M"}
                     </TableCell>
+                    <TableCell className="text-right font-mono font-medium">
+                      <MoatCell moat={row.moat} />
+                    </TableCell>
                     <TableCell className="text-right font-mono">
                       {row.qualityScore != null ? row.qualityScore.toFixed(0) : "—"}
                     </TableCell>
@@ -473,7 +544,14 @@ export function Watchlist({
           <p className="mt-3 text-[10px] text-muted-foreground/60">
             Implied 5y return assumes P/E reverts to its historical median while EPS compounds at the
             5-year rate (capped at {fmtPct(MAX_ASSUMED_GROWTH)}/yr), plus dividends. Quality score uses the
-            same ROE/ROCE/margin/growth/buyback formula as the S&amp;P 500 screener. Not investment advice.
+            same ROE/ROCE/margin/growth/buyback formula as the S&amp;P 500 screener. Moat scores demonstrated
+            durability instead, and uses no price: return on capital employed (equity plus long-term debt,
+            less cash that is not somebody else&apos;s money) and the share of years it beat{" "}
+            {fmtPct(MOAT_HURDLE)}, then how far revenue fell peak-to-trough, how often it rose, and where the
+            margin sat in its worst years. Under {MOAT_DURABILITY_YEARS} years of filings the durability half
+            cannot be scored and the total is capped near 55, marked with the span. Net income sits after
+            acquisition goodwill, so an exchange or serial acquirer that bought its monopoly (CME, ICE, Roper)
+            reads lower than its economics deserve: hover the score and read the measures. Not investment advice.
           </p>
         </CardContent>
       </Card>

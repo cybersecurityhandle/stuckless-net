@@ -5,7 +5,7 @@ import lookThroughData from "@/data/lookthrough.json";
 
 export const runtime = "nodejs";
 
-const API_VERSION = "1.27.0"; // 1.27.0 = minor-unit (pence) listings, Yahoo gap-year FX and split basis
+const API_VERSION = "1.28.0"; // 1.28.0 = Yahoo balance sheets, cash for capital employed
 
 // Tickers whose EDGAR filings report share counts for a different share
 // class than the listed ticker. BRK filings carry Class A equivalents;
@@ -624,6 +624,16 @@ const STOCKHOLDERS_EQUITY_CONCEPTS = [
 
 const TOTAL_ASSETS_CONCEPTS = ["Assets"];
 
+// Liquid assets, for netting off capital employed: a cash pile is not capital
+// at work in the business. Where a filer tags cash and short-term investments
+// together that total wins, since the split is a treasury choice, not an
+// operating one.
+const CASH_CONCEPTS = [
+  "CashCashEquivalentsAndShortTermInvestments",
+  "CashAndCashEquivalentsAtCarryingValue",
+  "CashAndCashEquivalents", // IFRS
+];
+
 const LONG_TERM_DEBT_CONCEPTS = [
   "LongTermDebt",
   "LongTermDebtNoncurrent",
@@ -780,6 +790,7 @@ async function fetchEdgarData(ticker: string) {
   const equity = extractEdgar(allFacts, STOCKHOLDERS_EQUITY_CONCEPTS);
   const totalAssets = extractEdgar(allFacts, TOTAL_ASSETS_CONCEPTS);
   const longTermDebt = extractEdgar(allFacts, LONG_TERM_DEBT_CONCEPTS);
+  const cash = extractEdgar(allFacts, CASH_CONCEPTS);
 
   // Cash flow statement
   const ocf = extractEdgar(allFacts, OPERATING_CASH_FLOW_CONCEPTS);
@@ -802,7 +813,7 @@ async function fetchEdgarData(ticker: string) {
 
   const yearData: Record<
     string,
-    { revenue?: number; netIncome?: number; shares?: number; sharesFiled?: string; diluted?: number; dilutedFiled?: string; dps?: number; equity?: number; totalAssets?: number; longTermDebt?: number; fcf?: number }
+    { revenue?: number; netIncome?: number; shares?: number; sharesFiled?: string; diluted?: number; dilutedFiled?: string; dps?: number; equity?: number; totalAssets?: number; longTermDebt?: number; cash?: number; fcf?: number }
   > = {};
 
   for (const date of allDates) {
@@ -821,6 +832,7 @@ async function fetchEdgarData(ticker: string) {
       equity: equity[date],
       totalAssets: totalAssets[date],
       longTermDebt: longTermDebt[date],
+      cash: cash[date],
       fcf: ocf[date] != null ? ocf[date] - (capex[date] ?? 0) : undefined,
     };
   }
@@ -1273,6 +1285,7 @@ export async function GET(req: NextRequest) {
           equity: data.equity,
           totalAssets: data.totalAssets,
           longTermDebt: data.longTermDebt,
+          cash: (data as { cash?: number }).cash,
           fcf: data.fcf,
         };
       }
@@ -1286,7 +1299,8 @@ export async function GET(req: NextRequest) {
     for (const entry of bullion ? [] : (yfFundamentals as any[])) {
       const endDate = entry.date instanceof Date ? entry.date : new Date(entry.date);
       const endIso = endDate.toISOString().split("T")[0];
-      const toSeries = yahooMult(endIso);
+      const toSeries = yahooMult(endIso); // P&L: the year's average rate
+      const toSeriesEnd = yahooFxRate ? yahooFx.at(endIso) : 1; // balance sheet: period end
       const year = endDate.getMonth() < 5 ? endDate.getFullYear() - 1 : endDate.getFullYear();
 
       const yfFcf =
@@ -1328,6 +1342,10 @@ export async function GET(req: NextRequest) {
       const dpsVal = sharesOut > 0 ? dividendsPaid / sharesOut : 0;
 
       yahooYears.add(year);
+      // Equity is the parent's share and long-term debt excludes leases, the
+      // same basis as the EDGAR concepts, so ROE/ROCE mean one thing across
+      // both sources. Balance-sheet items convert at the period-end rate.
+      const equity = entry.stockholdersEquity ?? entry.totalEquityGrossMinorityInterest;
       yearMap[year] = {
         endDate: endIso,
         revenue: revenue * toSeries,
@@ -1336,6 +1354,12 @@ export async function GET(req: NextRequest) {
         eps: epsVal * toSeries,
         dps: dpsVal * toSeries,
         fcf: yfFcf != null ? yfFcf * toSeries : yfFcf,
+        equity: equity != null ? equity * toSeriesEnd : undefined,
+        totalAssets: entry.totalAssets != null ? entry.totalAssets * toSeriesEnd : undefined,
+        longTermDebt: entry.longTermDebt != null ? entry.longTermDebt * toSeriesEnd : undefined,
+        cash: ((c) => (c != null ? c * toSeriesEnd : undefined))(
+          entry.cashCashEquivalentsAndShortTermInvestments ?? entry.cashAndCashEquivalents
+        ),
       };
     }
 
@@ -1379,6 +1403,7 @@ export async function GET(req: NextRequest) {
         if (d.equity != null) d.equity *= end;
         if (d.totalAssets != null) d.totalAssets *= end;
         if (d.longTermDebt != null) d.longTermDebt *= end;
+        if (d.cash != null) d.cash *= end;
       }
     }
 
@@ -1529,6 +1554,7 @@ export async function GET(req: NextRequest) {
         equity: d.equity,
         totalAssets: d.totalAssets,
         longTermDebt: d.longTermDebt,
+        cash: d.cash,
         fcf: fcfAttr,
         fcfPerShare: fcfPerShare != null ? Math.round(fcfPerShare * 100) / 100 : null,
         fcfMargin: fcfMargin != null ? Math.round(fcfMargin * 10000) / 10000 : null,
