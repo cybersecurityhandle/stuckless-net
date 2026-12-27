@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-27",
  "groups": {
   "volaris": {
-   "updated": "2026-12-20",
+   "updated": "2026-12-27",
    "source": "https://www.volarisgroup.com/portfolio/",
    "companies": [
     {
@@ -1595,7 +1595,7 @@
    ]
   },
   "lumine": {
-   "updated": "2026-12-20",
+   "updated": "2026-12-27",
    "source": "https://www.luminegroup.com/our-companies/",
    "companies": [
     {
@@ -1709,7 +1709,7 @@
    ]
   },
   "modaxo": {
-   "updated": "2026-12-20",
+   "updated": "2026-12-27",
    "source": "https://modaxo.com/people-transportation-brands/index.html",
    "companies": [
     {
@@ -1825,6 +1825,10 @@
      "url": "https://modaxo.com/our-brands/taranto-systems/"
     },
     {
+     "name": "Tavee",
+     "url": "https://modaxo.com/our-brands/tavee/"
+    },
+    {
      "name": "TransLoc",
      "url": "https://modaxo.com/our-brands/transloc/"
     },
@@ -1863,7 +1867,7 @@
    ]
   },
   "perseus": {
-   "updated": "2026-12-20",
+   "updated": "2026-12-27",
    "source": "https://csiperseus.com/portfolio/",
    "companies": [
     {
@@ -1971,7 +1975,7 @@
    ]
   },
   "andromeda": {
-   "updated": "2026-12-20",
+   "updated": "2026-12-27",
    "source": "https://www.csiandromeda.com/our-portfolio",
    "companies": [
     {
@@ -2431,7 +2435,7 @@
    ]
   },
   "jonas": {
-   "updated": "2026-12-20",
+   "updated": "2026-12-27",
    "source": "https://jonassoftware.com/our-companies",
    "companies": [
     {
@@ -3201,7 +3205,7 @@
    ]
   },
   "harris": {
-   "updated": "2026-12-20",
+   "updated": "2026-12-27",
    "source": "https://www.harriscomputer.com/",
    "companies": [
     {
@@ -3687,5 +3691,7 @@
    ]
   }
  },
- "failed": []
+ "failed": [
+  "vela"
+ ]
 }
