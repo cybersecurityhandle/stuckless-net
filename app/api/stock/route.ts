@@ -5,7 +5,7 @@ import lookThroughData from "@/data/lookthrough.json";
 
 export const runtime = "nodejs";
 
-const API_VERSION = "1.28.0"; // 1.28.0 = Yahoo balance sheets, cash for capital employed
+const API_VERSION = "1.29.0"; // 1.29.0 = share counts for class-axis filers (V)
 
 // Tickers whose EDGAR filings report share counts for a different share
 // class than the listed ticker. BRK filings carry Class A equivalents;
@@ -592,6 +592,45 @@ const SHARES_OUTSTANDING_CONCEPTS = [
   "NumberOfSharesOutstanding", // IFRS
 ];
 
+/* Dividends per share, preferring what the filing says but falling back to
+ * what it paid. A tagged figure under 60% of the cash actually paid per share
+ * is a quarterly rate sitting in an annual context (Visa tags it that way), so
+ * the cash flow statement wins; above that the two differ only by declaration
+ * timing and the tagged figure stands. Dividends paid can include preferred,
+ * which is why it only takes over when the gap is this wide.
+ */
+function pickDps(tagged?: number, paid?: number, shares?: number): number | undefined {
+  const perShare = paid != null && shares ? Math.abs(paid) / shares : undefined;
+  if (tagged == null) return perShare;
+  if (perShare != null && tagged < perShare * 0.6) return perShare;
+  return tagged;
+}
+
+/* Share counts for filers whose own tagging hides them. Visa tags every share
+ * count with a class-of-stock axis, so the SEC's dimensionless company-concept
+ * API returns none at all and the series collapsed to the four years Yahoo
+ * serves, which capped its median P/E, its EPS CAGR and its moat score.
+ *
+ * These are the diluted weighted-average Class A equivalent counts from each
+ * 10-K's own statement of operations: Class A plus the converted Class B and C
+ * stakes, so net income ÷ this is the diluted Class A EPS Visa reports, and
+ * each value was checked against the EPS printed in the same filing (FY2024:
+ * $19,743M ÷ 2,029M = $9.73, as filed).
+ *
+ * As filed, like every other share count here: the 4-for-1 split of March 2015
+ * is applied afterwards from Yahoo's split history, which is why FY2014 and
+ * earlier look small. A new 10-K adds one line; until it does, that year comes
+ * from Yahoo as it does today. Mastercard and Amex tag their counts without a
+ * class axis and need nothing.
+ */
+const HARDCODED_SHARES: Record<string, Record<number, number>> = {
+  V: {
+    2009: 759e6, 2010: 739e6, 2011: 707e6, 2012: 678e6, 2013: 656e6, 2014: 631e6,
+    2015: 2457e6, 2016: 2414e6, 2017: 2395e6, 2018: 2329e6, 2019: 2272e6, 2020: 2223e6,
+    2021: 2188e6, 2022: 2136e6, 2023: 2085e6, 2024: 2029e6, 2025: 1966e6, 2026: 1907e6,
+  },
+};
+
 // Basic EPS, used only to derive a share count for filers that tag none.
 // Shell tags no share concept at all, but reports basic EPS every year.
 const BASIC_EPS_CONCEPTS = [
@@ -612,6 +651,20 @@ const EPS_CONCEPTS = [
 const DPS_CONCEPTS = [
   "CommonStockDividendsPerShareDeclared",
   "CommonStockDividendsPerShareCashPaid",
+];
+
+// Cash actually paid to common holders, to check the tagged per-share figure
+// against. Visa tags its quarterly rate against the annual period (FY2024
+// reads $0.52 for a year in which it paid $2.08), and a dividend yield four
+// times too small is worse than one taken from the cash flow statement. Where
+// only the total is tagged, distributions to noncontrolling interests and
+// preferred come out of it: IBKR's total is mostly member distributions to
+// IBG Holdings, which no public shareholder receives.
+const DIVIDENDS_PAID_COMMON_CONCEPTS = ["PaymentsOfDividendsCommonStock"];
+const DIVIDENDS_PAID_TOTAL_CONCEPTS = ["PaymentsOfDividends"];
+const DIVIDENDS_PAID_OTHER_CONCEPTS = [
+  "PaymentsOfDividendsMinorityInterest",
+  "PaymentsOfDividendsPreferredStockAndPreferenceStock",
 ];
 
 // Balance sheet concepts for ROCE/ROE
@@ -793,6 +846,23 @@ async function fetchEdgarData(ticker: string) {
   const cash = extractEdgar(allFacts, CASH_CONCEPTS);
 
   // Cash flow statement
+  const paidCommon = extractEdgar(allFacts, DIVIDENDS_PAID_COMMON_CONCEPTS);
+  const paidTotal = extractEdgar(allFacts, DIVIDENDS_PAID_TOTAL_CONCEPTS);
+  const paidNci = extractEdgar(allFacts, DIVIDENDS_PAID_OTHER_CONCEPTS[0] ? [DIVIDENDS_PAID_OTHER_CONCEPTS[0]] : []);
+  const paidPreferred = extractEdgar(allFacts, [DIVIDENDS_PAID_OTHER_CONCEPTS[1]]);
+  const dividendsPaid: Record<string, number> = {};
+  for (const date of new Set([...Object.keys(paidCommon), ...Object.keys(paidTotal)])) {
+    const common = paidCommon[date];
+    if (common != null) {
+      dividendsPaid[date] = common;
+      continue;
+    }
+    const total = paidTotal[date];
+    if (total == null) continue;
+    const rest = Math.abs(paidNci[date] ?? 0) + Math.abs(paidPreferred[date] ?? 0);
+    const net = Math.abs(total) - rest;
+    if (net > 0) dividendsPaid[date] = net;
+  }
   const ocf = extractEdgar(allFacts, OPERATING_CASH_FLOW_CONCEPTS);
   const capex = extractEdgar(allFacts, CAPEX_CONCEPTS);
 
@@ -804,6 +874,9 @@ async function fetchEdgarData(ticker: string) {
     const fiscalYear = month < 5 ? yr - 1 : yr;
     if (!sharesByYear[fiscalYear]) sharesByYear[fiscalYear] = val;
   }
+
+  // Only where the filer tags no count of its own
+  const hardShares = HARDCODED_SHARES[ticker.toUpperCase()];
 
   // Build fiscal year-end map
   const allDates = new Set([
@@ -824,11 +897,11 @@ async function fetchEdgarData(ticker: string) {
         operatingBasis && netIncomes[date] != null
           ? netIncomes[date] - (investmentGains[date] ?? 0)
           : netIncomes[date],
-      shares: shares[date] ?? sharesByYear[yr],
+      shares: shares[date] ?? sharesByYear[yr] ?? hardShares?.[yr],
       sharesFiled: shares[date] != null ? sharesFiled[date] : undefined,
       diluted: diluted[date],
       dilutedFiled: dilutedFiled[date],
-      dps: dps[date],
+      dps: pickDps(dps[date], dividendsPaid[date], shares[date] ?? sharesByYear[yr] ?? hardShares?.[yr]),
       equity: equity[date],
       totalAssets: totalAssets[date],
       longTermDebt: longTermDebt[date],
