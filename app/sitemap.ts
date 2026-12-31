@@ -44,6 +44,7 @@ const PAGES: { path: string; changeFrequency: "daily" | "weekly" | "monthly"; pr
   { path: "/asseco/analysis", changeFrequency: "monthly", priority: 0.7 },
   { path: "/lvmh/analysis", changeFrequency: "monthly", priority: 0.7 },
   { path: "/hermes/analysis", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/prosus/analysis", changeFrequency: "monthly", priority: 0.7 },
   { path: "/ferrari/analysis", changeFrequency: "monthly", priority: 0.7 },
   { path: "/insiders", changeFrequency: "daily", priority: 0.7 },
   { path: "/digest", changeFrequency: "weekly", priority: 0.7 },

@@ -48,7 +48,17 @@ function layout(rows: WaterfallRow[]): WaterfallBar[] {
   return bars;
 }
 
-export function Waterfall({ rows, caption, foot }: { rows: WaterfallRow[]; caption: string; foot?: string }) {
+export function Waterfall({
+  rows,
+  caption,
+  unit = "EUR m",
+  foot,
+}: {
+  rows: WaterfallRow[];
+  caption: string;
+  unit?: string;
+  foot?: string;
+}) {
   const bars = layout(rows);
   const max = Math.max(...bars.map((b) => b.to));
 
@@ -80,7 +90,7 @@ export function Waterfall({ rows, caption, foot }: { rows: WaterfallRow[]; capti
         ))}
       </div>
       <TableView
-        head={["", "EUR m"]}
+        head={["", unit]}
         rows={bars.map((b) => [b.label, fmt(b.value)])}
       />
       {foot ? <figcaption className="mt-2 text-xs text-muted-foreground">{foot}</figcaption> : null}
