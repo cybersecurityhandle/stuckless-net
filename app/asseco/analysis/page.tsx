@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/asseco/analysis" },
   title: "Asseco Poland: the Formula segment is 62% of revenue and 12% of the profit | Stuckless",
   description:
-    "A value read of Asseco Poland (WSE:ACP) on its own filings: PLN 14.2bn of nine-month revenue against PLN 656.1m attributable to shareholders, PLN 932.6m of dividends paid out to minorities, 12.31% effective ownership of Matrix IT, and 12.3m treasury shares sold to Topicus at PLN 85 when the stock was PLN 212.",
+    "A value read of Asseco Poland (WSE:ACP) on its own filings: PLN 14.2bn of consolidated nine-month revenue but PLN 5.4bn on the company's own proportional basis, PLN 656.1m attributable to shareholders against PLN 932.6m of dividends paid to minorities, 6.7x EBITDA consolidated against 15.3x look-through, and 12.3m treasury shares sold to Topicus at PLN 85 when the stock was PLN 212.",
 };
 
 /* Figures are from Asseco Poland S.A.'s consolidated quarterly report for the
@@ -67,6 +67,31 @@ const EARNINGS = [
   ["Trailing twelve months, total", "1,341.6", "16.66", "15.9x"],
 ];
 
+const PROPORTIONAL = [
+  ["Asseco Poland", "1,954.8", "1,921.0", "98.3%", "469.2", "24.4%"],
+  ["Asseco International", "3,509.5", "2,495.5", "71.1%", "277.0", "11.1%"],
+  ["Formula Systems", "8,772.0", "1,047.8", "11.9%", "83.2", "7.9%"],
+  ["Group after eliminations", "14,205.9", "5,433.9", "38.3%", "833.3", "15.3%"],
+];
+
+const MULTIPLES = [
+  ["Revenue", "18,731.2", "7,264.7", "2.93x", "1.14x"],
+  ["EBITDA", "2,841.5", "1,341.6", "15.3x", "6.7x"],
+  ["Operating profit", "2,087.7", "1,052.7", "19.5x", "9.1x"],
+  ["Attributable net profit, continuing", "839.2", "839.2", "25.4x", "25.4x"],
+  ["Attributable net profit, non-IFRS", "952.6", "952.6", "22.3x", "22.3x"],
+  ["Net cash", "2,252.7", "773.9", "", ""],
+];
+
+const PUTS = [
+  ["Asseco Poland segment", "22.7", "21.7"],
+  ["Asseco International segment", "137.1", "220.7"],
+  ["Formula Systems segment", "584.2", "439.0"],
+  ["Put options granted to minority shareholders", "744.0", "681.4"],
+  ["Deferred and conditional payments for controlling interests", "129.2", "106.9"],
+  ["Total, all measured at level 3", "873.2", "788.3"],
+];
+
 const SOTP = [
   ["Asseco South Eastern Europe", "3,758.0", "50.89%", "1,912.4"],
   ["Asseco Business Solutions", "2,890.3", "44.03%", "1,272.6"],
@@ -98,7 +123,7 @@ const PRICE = [
 const QUESTIONS = [
   {
     q: "Why does the Formula segment produce 62% of revenue and 12% of the profit?",
-    why: "Because Asseco owns 25.81% of it and consolidates 100% of it. IFRS 10 asks who controls, not who owns, and Asseco's management says it controls Formula Systems with a minority stake. So every zloty of Formula's revenue goes on Asseco's top line and roughly a quarter of Formula's profit reaches Asseco's shareholders. It compounds one level down: Formula holds 47.68% of Matrix IT, so an Asseco shareholder owns 25.81% of 47.68%, or 12.31%, of Matrix. A zloty of profit at Matrix IT is 12.3 groszy to an Asseco shareholder, while the whole zloty of Matrix revenue is in Asseco's revenue line. The accounting is correct and the consolidated revenue figure tells you almost nothing about what you own.",
+    why: "Because Asseco owns 25.81% of it and consolidates 100% of it. IFRS 10 asks who controls, not who owns, and Asseco's management says it controls Formula Systems with a minority stake. So every zloty of Formula's revenue goes on Asseco's top line and roughly a quarter of Formula's profit reaches Asseco's shareholders. It compounds one level down: Formula holds 47.68% of Matrix IT, so an Asseco shareholder owns 25.81% of 47.68%, or 12.31%, of Matrix. A zloty of profit at Matrix IT is 12.3 groszy to an Asseco shareholder, while the whole zloty of Matrix revenue is in Asseco's revenue line. The accounting is correct and the consolidated revenue figure tells you almost nothing about what you own. Asseco agrees, which is why it publishes proportional accounts alongside the IFRS ones: on that basis the Formula segment contributes PLN 1,047.8m of revenue, not PLN 8,772.0m.",
   },
   {
     q: "Is the PLN 932.6m paid to minorities a fair measure of the leakage?",
@@ -168,8 +193,9 @@ export default function Page() {
         PLN 14,205.9m of revenue and PLN 1,345.1m of net profit, and PLN 656.1m of that profit belonged to Asseco&apos;s
         shareholders. The other PLN 689.0m, 51.2% of it, belonged to minority shareholders in subsidiaries Asseco
         controls without owning. Over the same nine months the group paid PLN 932.6m of dividends to those minorities,
-        more than its own shareholders earned. There are 80,510,294 shares outstanding and the stock is PLN 264.30, or
-        25.4x trailing attributable earnings from continuing operations.
+        more than its own shareholders earned. Asseco publishes the look-through version of its own accounts, and on
+        that basis the PLN 14,205.9m of revenue becomes PLN 5,433.9m. There are 80,510,294 shares outstanding and the
+        stock is PLN 264.30, or 25.4x trailing attributable earnings from continuing operations.
       </p>
       <p className="mt-2 text-xs text-muted-foreground">{AS_AT}</p>
 
@@ -225,6 +251,52 @@ export default function Page() {
           rows={PRIOR}
           foot="The 2025 comparatives are restated to show Sapiens as a discontinued operation. The change column is mine."
         />
+      </Section>
+
+      <Section id="proportional" title="Asseco does this arithmetic for you">
+        <p>
+          The table above is my own cut of the segment note, and it turns out to be unnecessary, because Asseco
+          publishes the look-through accounts itself. It calls them proportional data, and defines them as &quot;the
+          recalculation of the standalone financial data of Asseco Group subsidiary companies by a percentage
+          reflecting the effective equity interest held by Asseco Poland in these companies&quot;. That is the cascade,
+          computed by the company, down every chain, and it runs to a full income statement, cash flow statement and
+          net cash position by segment. Anyone screening Asseco on consolidated figures is using the wrong set, and
+          the right set is in the same document.
+        </p>
+        <Table
+          head={[
+            "Nine months to 30 Sep 2026",
+            "Consolidated revenue PLN m",
+            "Proportional revenue PLN m",
+            "Share retained",
+            "Proportional operating profit PLN m",
+            "Proportional margin",
+          ]}
+          rows={PROPORTIONAL}
+          foot="Both revenue columns, the proportional operating profit and the segment margins are Asseco's own, from the consolidated accounts and from the proportional presentation in the same report. The share retained column and the group margin are mine. Segment proportional revenues include inter-segment sales and so sum to PLN 5,464.3m before the eliminations in the group row."
+        />
+        <p>
+          Three readings come out of it. The first is the scale of the difference: PLN 5,433.9m of revenue against PLN
+          14,205.9m consolidated, so 61.7% of the reported top line belongs to other people. The Formula segment
+          retains 11.9%, which is lower than the 25.81% Asseco owns of Formula because Formula in turn consolidates
+          Matrix IT at 47.68% and TSG at 32.87%. The company has multiplied the whole chain out.
+        </p>
+        <p>
+          The second is that the look-through business is a better business than the consolidated one. The proportional
+          operating margin is 15.3% against 11.9% on consolidated figures, because the revenue being stripped out is
+          mostly the low-margin Israeli and infrastructure revenue. The part Asseco owns is 24.4% margin software sold
+          to Polish institutions and 11.1% margin software and payments sold across Central and South Eastern Europe.
+          Consolidation flatters the size of this company and understates its quality.
+        </p>
+        <p>
+          The third is the balance sheet. Proportional cash was PLN 2,112.3m at 30 September 2026 against PLN 4,946.2m
+          consolidated, and proportional net cash including leases was PLN 773.9m, down from PLN 2,020.7m at the start
+          of the year after the dividend. Proportional free cash flow for the nine months was PLN 914.0m against PLN
+          1,494.2m consolidated. Asseco flags that none of the proportional data is audited or reviewed, that it is not
+          IFRS, and that it &quot;should not be considered more significant than financial data disclosed in the
+          consolidated financial statements&quot;. For working out what a share is worth, it is the more significant
+          set.
+        </p>
       </Section>
 
       <Section id="ownership" title="What Asseco actually owns">
@@ -319,7 +391,9 @@ export default function Page() {
           moved from the float to one buyer on a price set eight months earlier, and that the holders who were diluted
           were not asked. What is not in dispute is the resulting register: TSS Europe holds 23.14% and the Góral
           Family Foundation 10.96%, and they act under a shareholders&apos; agreement, so 34.10% of the votes are
-          coordinated.
+          coordinated. Allianz and Nationale-Nederlanden&apos;s Polish pension funds hold 9.99% and 9.12%, and 3.00%
+          is still in treasury, so once those are counted the genuinely free float is about 44% of the company. That
+          is my arithmetic on the shareholder table in the report.
         </p>
         <p>
           For anyone who already owns Topicus or Constellation, this is also the reason to read Asseco twice. A stake
@@ -340,6 +414,16 @@ export default function Page() {
           time is no, and by a wide margin. Asseco South Eastern Europe carries net assets of PLN 1,380.2m against a
           market value of PLN 3,758.0m, Asseco Business Solutions PLN 373.6m against PLN 2,890.3m, and Formula PLN
           4,585.6m against PLN 6,607.4m.
+        </p>
+        <p>
+          The unlisted units get the same test without the market price, and three of them failed the first screen. At
+          30 September 2026 Asseco found indications of possible impairment at Asseco PST, Asseco Spain and Asseco
+          Lietuva, all in the Asseco International segment, on &quot;the achievement of weaker than budgeted results
+          for the first three quarters of 2026&quot;. The value-in-use tests cleared them, and the carrying amounts
+          are small, PLN 184.4m, PLN 36.3m and PLN 15.1m. The sensitivity disclosure is the useful part: Asseco Spain
+          breaks even at a 13.6% terminal discount rate against the 8.8% applied, and Asseco PST at free cash flows
+          falling 45.4% a year. Those are wide margins, and the company publishes them rather than asserting the
+          conclusion.
         </p>
         <p>
           Read as a sum of the parts rather than as an impairment test, the same table says the three listed stakes are
@@ -367,9 +451,29 @@ export default function Page() {
         <p>
           The second is where the cash is. The group holds PLN 4,946.2m, which looks like a fortress, and PLN 3,319.7m
           of it is in the Formula segment, where an Asseco shareholder owns 25.81%. The Asseco Poland segment holds PLN
-          568.9m. Look-through cash attributable to Asseco&apos;s shareholders is well under half the consolidated
-          figure, and that is the general rule for reading this balance sheet: every consolidated total needs the
-          ownership percentage applied before it means anything.
+          568.9m. Asseco&apos;s own proportional statement of financial position puts look-through cash at PLN 2,112.3m
+          and look-through net cash, after all borrowings and leases, at PLN 773.9m. That is the general rule for
+          reading this balance sheet: every consolidated total needs the ownership percentage applied before it means
+          anything, and for the balance sheet the company applies it for you.
+        </p>
+        <p>
+          The third is not on the face of the balance sheet at all. Asseco has granted put options to minority
+          shareholders in its subsidiaries, which let them sell their stakes back to the group at a price set by
+          &quot;a given company&apos;s profit for the contractual term multiplied by a predetermined coefficient&quot;.
+        </p>
+        <Table
+          head={["Liabilities to minority shareholders", "30 Sep 2026 PLN m", "31 Dec 2025 PLN m"]}
+          rows={PUTS}
+          foot="All figures are Asseco's, from the other financial liabilities note. The two totals are my subtotals of the rows above them. Level 3 means the fair value is modelled on inputs that are not observable in any market."
+        />
+        <p>
+          PLN 744.0m of puts, up from PLN 681.4m, of which PLN 584.2m sits in the Formula segment and grew by a third
+          over nine months. Add the PLN 129.2m of deferred and conditional payments owed for controlling interests
+          already bought and the group owes PLN 873.2m of consideration measured entirely at level 3. None of it is
+          debt and all of it is a claim on future cash, on top of the PLN 294.9m of minority buyouts already paid in
+          the period and the PLN 932.6m of dividends. The carrying amounts of non-controlling interests in the equity
+          note are already written down for these options, so the puts and the PLN 5,264.1m of minority equity are not
+          additive.
         </p>
       </Section>
 
@@ -390,6 +494,29 @@ export default function Page() {
           block agreed in February 2025 and it carried obligations with it, so it is not a mark. It is still the most
           recent price at which a sophisticated buyer with full access to the company put PLN 1bn into these shares,
           and that buyer is now up 3.1x in fifteen months.
+        </p>
+        <p>
+          Everything above the earnings line looks completely different depending on which set of accounts you use, and
+          this is where screening Asseco goes wrong.
+        </p>
+        <Table
+          head={[
+            "Trailing twelve months",
+            "Consolidated PLN m",
+            "Proportional PLN m",
+            "Multiple on proportional",
+            "Multiple on consolidated",
+          ]}
+          rows={MULTIPLES}
+          foot="Trailing twelve month figures are mine, built as full year 2025 less the nine months to 30 September 2025 plus the nine months to 30 September 2026, on Asseco's own consolidated and proportional disclosures for each of those periods. Revenue is on market capitalisation of PLN 21,278.9m; EBITDA and operating profit are on enterprise value, which is that market capitalisation less the relevant net cash figure. The consolidated enterprise value makes no allowance for the PLN 5,264.1m of minority interests: adding them at book value takes the consolidated EBITDA multiple from 6.7x to 8.5x, which is still barely half the proportional figure."
+        />
+        <p>
+          A screen run on consolidated figures shows a Polish software group on 1.14x sales and 6.7x EBITDA, which
+          against any Western European vertical software comparable looks like a mistake in the data. Run on the
+          company&apos;s own proportional figures it is 2.93x sales and 15.3x EBITDA, which is a normal price for a
+          decent business and not a bargain at all. The two numbers that do not move are the ones that were always
+          attributable: 25.4x reported earnings, 22.3x on the company&apos;s non-IFRS measure. The cheapness of this
+          company exists only in the consolidated accounts.
         </p>
       </Section>
 
@@ -414,8 +541,9 @@ export default function Page() {
           quality.
         </p>
         <p>
-          Read on attributable earnings the shares are 25.4x, not the 16x a screen shows, and the difference is a
-          disposal gain that will not repeat. Read on the balance sheet there is no tangible equity behind the
+          The company knows this and says so in its own numbers: PLN 5,433.9m of proportional revenue against PLN
+          14,205.9m consolidated, at a 15.3% operating margin rather than 11.9%. Read on attributable earnings the
+          shares are 25.4x, not the 16x a screen shows, and the difference is a disposal gain that will not repeat. Read on the balance sheet there is no tangible equity behind the
           attributable claim, two thirds of the cash sits at a subsidiary that is three quarters owned by other people,
           and the minorities were paid PLN 1,227.5m in nine months. Read on governance, four entities including the
           largest are consolidated on sub-50% interests by management judgement, and 34.10% of the votes are now
@@ -423,13 +551,15 @@ export default function Page() {
         </p>
         <p>
           None of that is a reason to avoid it, and the operating numbers are genuinely good: 15.9% revenue growth,
-          39.0% operating profit growth, PLN 1,494.2m of free cash flow on the company&apos;s own definition. It is a
-          reason to do the arithmetic before paying the multiple. The cleanest version of the bull case is that
+          39.0% operating profit growth, PLN 914.0m of proportional free cash flow against PLN 1,494.2m consolidated,
+          on the company&apos;s own definition of both. It is a reason to use the right set of accounts before paying
+          the multiple. On consolidated figures this is a 6.7x EBITDA business. On the look-through figures Asseco
+          itself publishes, it is 15.3x. The cleanest version of the bull case is that
           Constellation looked at this structure, concluded the Polish business alone justified PLN 1bn for a quarter
           of the company, and has an agreement in place that lets it push for the simplification the structure
           obviously needs. The cleanest version of the bear case is that you are paying 25x for a holding company whose
-          largest asset is a minority stake in a listed Israeli business you could buy directly at 15.33 million shares
-          on Nasdaq.
+          largest asset is a minority stake in a listed Israeli business whose 15,332,667 shares you could buy
+          directly on Nasdaq.
         </p>
       </Section>
 
@@ -439,13 +569,17 @@ export default function Page() {
           The segment revenue, operating profit and attributable profit figures, the equity interests and
           non-controlling interest percentages, the dividend and minority cash flow lines, the balance sheet, the
           consolidation judgement for entities held below 50%, the subsidiary market capitalisations in the impairment
-          note, the PLN 13.05 dividend and its funding, the PLN 85 treasury share price and the 2025 full year and
-          fourth quarter attributable profits are Asseco&apos;s and Formula&apos;s own figures from the filings above.
+          note, the proportional revenue, operating profit, margins, free cash flow and net cash by segment and for
+          the group, the put option and deferred consideration liabilities, the impairment indications and their
+          sensitivities, the PLN 13.05 dividend and its funding, the PLN 85 treasury share price, Formula&apos;s
+          15,332,667 shares and the 2025 full year and fourth quarter attributable profits are Asseco&apos;s and
+          Formula&apos;s own figures from the filings above.
           The effective ownership percentages down each chain, the revenue per zloty of attributable profit column,
           the trailing twelve month earnings and the multiples on them, the market capitalisations, the price to book
           ratios, the sum of the parts percentages, the implied share counts for the two Warsaw-listed subsidiaries,
-          the net cash figure and the comparisons of the PLN 85 price to market prices are my arithmetic on those
-          figures. Prices are Yahoo closes on 29 December 2026, converted at USD 1 = PLN 4.1510 where needed.
+          the consolidated net cash figure, the share of revenue retained on a proportional basis, the trailing twelve
+          month consolidated and proportional aggregates and every multiple built on them, the free float and the
+          comparisons of the PLN 85 price to market prices are my arithmetic on those figures. Prices are Yahoo closes on 29 December 2026, converted at USD 1 = PLN 4.1510 where needed.
         </p>
         <p className="mt-4 text-xs">Analysis for my own reference, not investment advice.</p>
       </Section>
