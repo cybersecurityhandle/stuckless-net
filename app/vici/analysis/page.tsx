@@ -49,7 +49,93 @@ const ALLOWANCE = [
   ["Recoveries since inception", "0", "0", ""],
 ];
 
-const LEASES = [
+const RENT_ROLL = [
+  ["Caesars Regional Master and Joliet", "16", "740.5", "22.3%", "46.3"],
+  ["MGM Master", "10", "736.2", "22.2%", "73.6"],
+  ["Caesars Las Vegas Master", "2", "505.7", "15.3%", "252.8"],
+  ["MGM Grand and Mandalay Bay Master", "2", "328.8", "9.9%", "164.4"],
+  ["The Venetian Resort Las Vegas", "1", "308.7", "9.3%", "308.7"],
+  ["Hard Rock Mirage", "1", "95.5", "2.9%", "95.5"],
+  ["Golden Entertainment Master", "7", "87.0", "2.6%", "12.4"],
+  ["PENN Master", "2", "81.5", "2.5%", "40.8"],
+  ["JACK Entertainment Master", "2", "74.0", "2.2%", "37.0"],
+  ["Century Master", "8", "63.4", "1.9%", "7.9"],
+  ["Clairvest Northfield Park", "1", "54.0", "1.6%", "54.0"],
+  ["Hard Rock Cincinnati", "1", "50.4", "1.5%", "50.4"],
+  ["CNE Gold Strike", "1", "43.3", "1.3%", "43.3"],
+  ["EBCI Southern Indiana", "1", "35.8", "1.1%", "35.8"],
+  ["Lucky Strike Master", "38", "33.2", "1.0%", "0.9"],
+  ["PURE Master", "6", "27.3", "0.8%", "4.5"],
+  ["Foundation Gaming Master", "2", "25.4", "0.8%", "12.7"],
+  ["Chelsea Piers", "1", "24.3", "0.7%", "24.3"],
+  ["Club Med St. Croix, under development", "1", "0.0", "0.0%", "0.0"],
+  ["Total", "103", "3,315.0", "100%", "32.2"],
+];
+
+const PROPERTIES = [
+  {
+    lease: "Caesars Las Vegas Master, expires 31 July 2035",
+    list: "Caesars Palace Las Vegas, Harrah's Las Vegas",
+  },
+  {
+    lease: "Caesars Joliet, 31 July 2035",
+    list: "Harrah's Joliet, held in a joint venture of which VICI LP owns 80% and is managing member",
+  },
+  {
+    lease: "Caesars Regional Master, 31 July 2035",
+    list: "Caesars Atlantic City, Caesars New Orleans, Caesars Republic Lake Tahoe, Harrah's Atlantic City, Harrah's Council Bluffs, Harrah's Gulf Coast, Harrah's Lake Tahoe, Harrah's Laughlin, Harrah's Metropolis, Harrah's North Kansas City, Harrah's Philadelphia, Horseshoe Bossier City, Horseshoe Council Bluffs, Horseshoe Hammond, Horseshoe Tunica",
+  },
+  {
+    lease: "MGM Master, 30 April 2047",
+    list: "Beau Rivage, Borgata, Empire City, Excalibur, Luxor, MGM Grand Detroit, MGM National Harbor, MGM Springfield, New York-New York and The Park, Park MGM",
+  },
+  {
+    lease: "MGM Grand and Mandalay Bay Master, 28 February 2050",
+    list: "MGM Grand Las Vegas, Mandalay Bay",
+  },
+  {
+    lease: "The Venetian, 29 February 2052",
+    list: "The Venetian Resort, Las Vegas",
+  },
+  {
+    lease: "Hard Rock, 31 December 2047 on both leases",
+    list: "The Mirage, Las Vegas; Hard Rock Cincinnati",
+  },
+  {
+    lease: "Golden Entertainment Master, 30-year initial term from April 2026",
+    list: "Aquarius Casino Resort, Arizona Charlie's Boulder, Arizona Charlie's Decatur, Edgewater Casino Resort, Lakeside RV Park and Casino, Pahrump Nugget, STRAT Hotel",
+  },
+  {
+    lease: "Century Master, 30 September 2038",
+    list: "Century Casino and Hotel Edmonton, Century Casino Cape Girardeau, Century Casino Caruthersville, Century Casino St. Albert, Century Downs Racetrack, Century Mile Racetrack, Mountaineer Casino Resort, Rocky Gap Casino Resort",
+  },
+  {
+    lease: "PURE Master, 31 January 2048",
+    list: "PURE Casino Calgary, PURE Casino Edmonton, PURE Casino Lethbridge, PURE Casino Yellowhead, plus Deerfoot Inn and Casino and Great Northern Casino acquired in the June 2026 Gamehost transaction",
+  },
+  {
+    lease: "JACK Master, 31 January 2040",
+    list: "JACK Cleveland, JACK Thistledown Racino",
+  },
+  {
+    lease: "PENN Master, 23 May 2034",
+    list: "Hollywood Casino at Greektown, Margaritaville Resort Casino",
+  },
+  {
+    lease: "Foundation Master, 31 December 2037",
+    list: "Fitz, WaterView",
+  },
+  {
+    lease: "Single-property gaming leases",
+    list: "Gold Strike Tunica, leased to Cherokee Nation Businesses to 30 April 2048; Caesars Southern Indiana, leased to the Eastern Band of Cherokee Indians to 31 August 2036; Northfield Park, leased to a Clairvest affiliate after MGM sold the operations",
+  },
+  {
+    lease: "Other experiential",
+    list: "38 Lucky Strike bowling entertainment centres across various US cities to 18 October 2048; Chelsea Piers, New York, to 31 December 2055; and Club Med St. Croix, a build-to-suit still under development",
+  },
+];
+
+const TERMS = [
   ["Caesars Regional Master and Joliet", "Caesars Entertainment", "740.5", "above 2% or CPI", "18 years, four 5-year options"],
   ["MGM Master", "MGM Resorts International", "736.2", "2% to year 10, then above 2% or CPI, capped at 3%", "25 years, three 10-year options"],
   ["Caesars Las Vegas Master", "Caesars Entertainment", "505.7", "above 2% or CPI", "18 years, four 5-year options"],
@@ -140,7 +226,7 @@ export default function Page() {
 
       <Section id="shape" title="A landlord that the accounting treats as a lender">
         <p>
-          VICI owns 63 gaming properties across 26 states, a US territory and a Canadian province, plus about 33 acres
+          VICI owns 103 properties across 26 states, a US territory and a Canadian province, of which 63 are gaming facilities, 38 are Lucky Strike bowling entertainment centres, one is Chelsea Piers in Manhattan and one is a Club Med being built in St. Croix. It also owns about 33 acres
           of undeveloped and underdeveloped land around the Las Vegas Strip. Occupancy is 100%, there are 16 tenants,
           88% of the rent carries a parent guarantee, and the weighted average lease term is 39.4 years. Caesars
           Palace, the Venetian, MGM Grand and Mandalay Bay are in there. The tenants pay everything: taxes, insurance,
@@ -241,9 +327,21 @@ export default function Page() {
 
       <Section id="portfolio" title="The rent roll and what escalates it">
         <Table
+          head={["Lease", "Properties", "Annual rent $m", "Share of rent", "Rent per property $m"]}
+          rows={RENT_ROLL}
+          foot="Property counts and rents are VICI's, from the lease schedule in the third quarter supplemental data, stated as at October 2026. The share of rent and the rent per property columns are mine. The 103 properties are 63 gaming facilities, 38 Lucky Strike bowling entertainment centres, Chelsea Piers and the Club Med build-to-suit. The leases sum to $3,315.0m and the loan and security book adds $304.0m, giving the $3,619.0m of total annualised contractual rent and loan income the company reports."
+        />
+        <p>
+          The right-hand column is the concentration stated plainly. The Venetian on its own pays $308.7m, which is
+          more than the 38 bowling centres, the eight Century casinos, the six PURE casinos and the seven Golden
+          properties put together. Two Las Vegas properties, Caesars Palace and Harrah&apos;s Las Vegas, pay $505.7m
+          between them. At the other end, a Lucky Strike centre pays $0.9m and a PURE casino $4.5m, so about
+          two-fifths of the properties produce about a fortieth of the rent.
+        </p>
+        <Table
           head={["Lease", "Tenant", "Annual rent $m", "Escalator", "Initial term"]}
-          rows={LEASES}
-          foot="Rents and terms are VICI's, from the lease schedule in the third quarter supplemental data, stated as at October 2026. The bottom row aggregates nine leases ranging from $63.4m to $24.3m; that total is mine. The eighteen leases sum to $3,315.0m, and the loan and security book adds $304.0m, giving the $3,619.0m of total annualised contractual rent and loan income the company reports."
+          rows={TERMS}
+          foot="Escalators and terms are VICI's, from the same schedule. The bottom row aggregates nine leases ranging from $63.4m to $24.3m; that total is mine."
         />
         <p>
           The escalator structure is the asset. Most of the big leases move at the greater of 2% or CPI, several with
@@ -259,6 +357,26 @@ export default function Page() {
           The Gamehost real estate in Alberta closed on 24 June for C$200.6m with C$16.1m of rent, an 8.0% yield. VICI
           issued 24,296,255 shares for the Golden transaction, which is most of the increase in the share count from
           1,068,811,371 to 1,101,083,124 across the nine months.
+        </p>
+        <p>
+          One date is worth separating out. All three Caesars leases, covering 18 properties and 38% of the rent,
+          expire on 31 July 2035, and the renewal periods that the credit loss model is estimating losses for begin
+          the following day. The concentration is not only in a tenant. It is in a tenant and a date.
+        </p>
+        <h3 className="mt-8 font-medium text-foreground">Every property, by lease</h3>
+        <dl className="mt-3 space-y-3">
+          {PROPERTIES.map((p) => (
+            <div key={p.lease}>
+              <dt className="font-medium text-foreground">{p.lease}</dt>
+              <dd className="mt-1">{p.list}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-4">
+          Property names, locations and initial expiration dates are from the lease and property tables in Item 2 of
+          the 2025 annual report, updated for the transactions that have closed since: the Golden portfolio in April
+          2026, the Gamehost properties in June 2026, and the move of Northfield Park from the MGM Master Lease to a
+          new Clairvest lease. Locations are omitted here for length and are in the annual report.
         </p>
       </Section>
 
