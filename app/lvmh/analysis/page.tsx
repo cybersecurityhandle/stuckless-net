@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Section, SourceList, Table } from "@/components/analysis";
+import { Movements, Tiles, Waterfall } from "@/components/bridge";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/lvmh/analysis" },
@@ -34,6 +35,42 @@ const INCOME = [
   ["Net profit before minority interests", "12,958", "11,222", "5,915", "6,019", "11,326"],
   ["Net profit, Group share", "12,550", "10,878", "5,698", "5,697", "10,877"],
   ["Basic earnings per share, Group share (EUR)", "", "21.86", "11.43", "11.52", "21.95"],
+];
+
+const PROFIT_BRIDGE = [
+  { label: "Operating profit fell", value: -284 },
+  { label: "Financial expense lower", value: 323 },
+  { label: "Tax charge lower", value: 65 },
+  { label: "Minorities took more", value: -105 },
+];
+
+const FCF_WATERFALL = [
+  { label: "Cash from operations, before working capital", total: 12055 },
+  { label: "Interest paid on net financial debt", delta: -139 },
+  { label: "Interest paid on lease liabilities", delta: -252 },
+  { label: "Tax paid", delta: -1571 },
+  { label: "Change in working capital", delta: -2446 },
+  { label: "Net cash from operating activities", total: 7647 },
+  { label: "Operating investments", delta: -2061 },
+  { label: "Repayment of lease liabilities", delta: -1486 },
+  { label: "Operating free cash flow", total: 4100 },
+];
+
+const FCF_MOVES = [
+  { label: "Tax paid", value: 472 },
+  { label: "Operating investments", value: 298 },
+  { label: "Interest on lease liabilities", value: 17 },
+  { label: "Repayment of lease liabilities", value: 4 },
+  { label: "Interest on net financial debt", value: -35 },
+  { label: "Cash from operations, before working capital", value: -233 },
+  { label: "Change in working capital", value: -456 },
+];
+
+const WORKING_CAPITAL = [
+  { label: "Inventories rose", value: -1412 },
+  { label: "Other receivables and payables", value: -1040 },
+  { label: "Trade payables fell", value: -450 },
+  { label: "Trade receivables fell", value: 415 },
 ];
 
 const SEGMENTS = [
@@ -206,6 +243,24 @@ export default function Page() {
           adjusted figure, LVMH&apos;s adjustment is immaterial, so the recurring number can be used without much
           argument. The effective tax rate in the half was 30.0%, which is high and is not flattering anything.
         </p>
+        <p>
+          The line that needs explaining is why operating profit fell 4% and the profit belonging to shareholders did
+          not move at all. Four things, between €5,698m and €5,697m:
+        </p>
+        <Movements
+          rows={PROFIT_BRIDGE}
+          caption="From €5,698m to €5,697m of profit for shareholders, first half (EUR m)"
+          foot="Each movement is the difference between the two half-year income statements as LVMH reports them. Grouping them into these four steps is mine. A bar to the right added to shareholders' profit, a bar to the left took away."
+        />
+        <p>
+          The operating business got worse by €284m and a €323m swing in the financial line covered it almost exactly.
+          That swing is mostly &quot;other financial income&quot; going from €54m to €341m, which is LVMH&apos;s
+          investment portfolio being marked up rather than anything to do with trading. Interest costs barely moved. At
+          the bottom, minority interests went from €217m to €322m, up 48%, because the divisions that recovered are
+          the part-owned ones: Wines and Spirits, where Diageo holds 34% of Moet Hennessy, and Loro Piana, which has 6%
+          minorities. Same reported profit, less of it from operations, more from markets and tax, and a bigger slice
+          to partners.
+        </p>
       </Section>
 
       <Section id="segments" title="It is one division wearing five">
@@ -244,27 +299,98 @@ export default function Page() {
         </p>
       </Section>
 
-      <Section id="cash" title="The cash, which is the part that has not moved">
+      <Section id="cash" title="Where the cash actually goes">
+        <p>
+          LVMH publishes the full bridge from operating cash to free cash flow, so this is its arithmetic, not mine.
+          Read top to bottom: the blue bars are the level of cash at each stage, the red bars are what comes out of it
+          between one level and the next.
+        </p>
+        <Waterfall
+          rows={FCF_WATERFALL}
+          caption="From operating cash to free cash flow, six months to 30 June 2026 (EUR m)"
+          foot="Every figure is LVMH's own, from section 8 of the interim report. The three blue bars are levels the company states; the red bars are the deductions between them and tie to those levels exactly."
+        />
+        <p>
+          Two of those deductions are larger than most readers expect. Working capital took €2,446m, more than tax did.
+          And the two lease lines together, €252m of interest and €1,486m of principal, take €1,738m, which is most of
+          what the dividend costs. That is the price of 6,217 shop leases and it is why LVMH&apos;s own definition of
+          free cash flow, which deducts lease principal, is the conservative one and can be used as published.
+        </p>
         <Table
           head={["EUR millions", "FY 2025", "H1 2025", "H1 2026", "Trailing twelve months"]}
           rows={CASH}
-          foot="All period figures are LVMH's own, including its definition of operating free cash flow, which deducts both operating investments and the repayment of lease liabilities from net cash from operating activities. The trailing twelve month column and the implied full year 2025 lease repayment are mine. The dividend and share purchase rows are for the stated periods only."
+          foot="All period figures are LVMH's own. The trailing twelve month column and the implied full year 2025 lease repayment are mine. The dividend and share purchase rows are for the stated periods only."
         />
         <p>
-          Operating free cash flow of €11,401m on a trailing basis against a market capitalisation of €182,186m is a
-          6.3% yield, and it was €4,100m in the first half against €4,032m a year earlier, so it is not falling. Worth
-          noting that LVMH&apos;s own definition is the conservative one: it deducts the €1,486m of lease principal
-          repaid in the half, which many retailers leave out, and interest on the leases takes another €261m through
-          the income statement. This is a free cash flow figure that can be used as published.
+          What the company does with the money is worth stating plainly, because it is not aggressive. €6,463m of
+          dividends to its own shareholders in 2025 at €13.00 a share, held flat, with a €5.50 interim paid on 3
+          December 2026. And €1,659m of its own shares bought in the first half of 2026 against €1,617m in the whole of
+          2025, with 1,875,860 shares retired in the half and 2,654,760 in 2025. That is a 0.9% reduction in the share
+          count over eighteen months, from 500,341,700 to 495,811,080. A company this cheap on its own numbers, with
+          this balance sheet, buying back less than 1% a year is a choice, and it tells you the family is not treating
+          the price as an opportunity.
+        </p>
+      </Section>
+
+      <Section id="problems" title="Where the problems are">
+        <p>
+          Free cash flow rose 2%, from €4,032m to €4,100m, which sounds like a half that went fine. It did not. Here is
+          every line that moved, on LVMH&apos;s own change column, sorted from the biggest help to the biggest hurt.
+        </p>
+        <Movements
+          rows={FCF_MOVES}
+          caption="What changed in free cash flow against the first half of 2025 (EUR m)"
+          foot="LVMH's own change column from the same table. A bar to the right of the line added to free cash flow, a bar to the left took away from it. The seven movements net to the €67m improvement the company reports."
+        />
+        <p>
+          <span className="font-medium text-foreground">The tax bill did the heavy lifting, and only because profit
+          fell.</span> LVMH says so directly: tax paid was lower &quot;in connection with the change in profit&quot;.
+          That is €472m of cash handed to them by earning less. Operating cash still fell €235m after receiving it.
         </p>
         <p>
-          What the company does with it is worth stating plainly, because it is not aggressive. €6,463m of dividends to
-          its own shareholders in 2025 at €13.00 a share, held flat, with a €5.50 interim paid on 3 December 2026. And
-          €1,659m of its own shares bought in the first half of 2026 against €1,617m in the whole of 2025, with
-          1,875,860 shares retired in the half and 2,654,760 in 2025. That is a 0.9% reduction in the share count over
-          eighteen months, from 500,341,700 to 495,811,080. A company this cheap on its own numbers, with this balance
-          sheet, buying back less than 1% a year is a choice, and it tells you the family is not treating the price as
-          an opportunity.
+          <span className="font-medium text-foreground">Working capital was the biggest drag, and it is nearly all
+          inventory.</span> These are the components the company gives for the half.
+        </p>
+        <Movements
+          rows={WORKING_CAPITAL}
+          caption="What moved inside the €2,446m working capital outflow (EUR m)"
+          foot="LVMH's own components. They sum to €2,487m against a stated total of €2,446m; the company does not itemise the €41m difference. Fashion and Leather Goods, Wines and Spirits and Perfumes and Cosmetics were named as the main contributors."
+        />
+        <p>
+          Inventory on the balance sheet went from €22,659m to €24,184m. Building €1.4bn of stock in a half when
+          revenue fell 3% and China was weak is the thing worth asking about. LVMH&apos;s explanation is that it
+          reflects &quot;a balance between the ongoing actions taken to manage inventory levels and to meet anticipated
+          future demand&quot;, naming Wines and Spirits, Fashion and Leather Goods and Selective Retailing. That may
+          well be right. It is still cash out, and it is a bet on demand returning.
+        </p>
+        <p>
+          <span className="font-medium text-foreground">The improvement came from spending less.</span> Operating cash
+          fell €235m and capital expenditure fell €298m, on what LVMH names as investments by Louis Vuitton, Christian
+          Dior, Tiffany and Sephora in their stores and production. The whole of the €67m rise in free cash flow, and
+          more, is that cut.
+        </p>
+        <p>So the headline figure depends on two things that are not operating improvements. Hold both flat:</p>
+        <Tiles
+          tiles={[
+            { value: "+2%", label: "Reported operating free cash flow, €4,100m", tone: "up" },
+            { value: "-10%", label: "Holding tax paid flat at €2,043m, €3,628m", tone: "down" },
+            { value: "-17%", label: "Also holding capex flat at €2,360m, €3,330m", tone: "down" },
+          ]}
+        />
+        <p className="text-xs text-muted-foreground">
+          The two adjusted figures are my arithmetic on LVMH&apos;s own lines, not alternative measures the company
+          publishes.
+        </p>
+        <p>
+          That is the honest shape of it. Cash generation deteriorated by roughly a tenth before any investment
+          decision, and by about a sixth if you also insist they keep investing at last year&apos;s rate.
+        </p>
+        <p>
+          <span className="font-medium text-foreground">One thing that looks bad and is not.</span> Below free cash
+          flow, equity-related transactions took €5,978m against €4,100m of free cash flow, and net financial debt rose
+          from €6,857m to €8,245m. That is the dividend calendar, not a funding problem: LVMH pays its final dividend
+          in the first half, and the same comparison a year earlier was €5,366m against €4,032m. Across the whole of
+          2025, free cash flow of €11,333m covered €6,463m of dividends and €1,617m of buybacks 1.4 times over.
         </p>
       </Section>
 
