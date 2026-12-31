@@ -40,6 +40,7 @@ const PAGES: { path: string; changeFrequency: "daily" | "weekly" | "monthly"; pr
   { path: "/fairfax/analysis", changeFrequency: "monthly", priority: 0.7 },
   { path: "/mkl/analysis", changeFrequency: "monthly", priority: 0.7 },
   { path: "/vici/analysis", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/wtm/analysis", changeFrequency: "monthly", priority: 0.7 },
   { path: "/insiders", changeFrequency: "daily", priority: 0.7 },
   { path: "/digest", changeFrequency: "weekly", priority: 0.7 },
   { path: "/screener", changeFrequency: "daily", priority: 0.7 },
