@@ -125,7 +125,7 @@ const VERSUS = [
   ["Fall in the share price in 2026", "44%", "43%"],
   ["Multiple of trailing earnings", "27.7x", "16.7x"],
   ["Enterprise value to recurring operating profit, before leases", "17.0x", "10.9x"],
-  ["Free cash flow yield", "3.4%", "6.3%"],
+  ["Free cash flow yield, after minorities", "3.4%", "6.0%"],
   ["Dividend yield", "1.5%", "3.5%"],
   ["Trailing recurring operating margin", "40.9%", "21.9%"],
   ["Nine-month growth at constant rates", "5.5%", "2%"],
@@ -352,7 +352,7 @@ export default function Page() {
         />
         <p>
           Hermès has nearly twice the margin, more than twice the growth and net cash instead of debt. For that you pay
-          about two-thirds more per euro of earnings and accept about half the free cash flow yield. The better business
+          about two-thirds more per euro of earnings and accept a little over half the free cash flow yield. The better business
           is clear. The cheaper stock is also clear, and they are not the same one.
         </p>
       </Section>

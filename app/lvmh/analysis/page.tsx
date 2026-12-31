@@ -88,6 +88,8 @@ const CASH = [
   ["Operating investments", "(4,567)", "(2,360)", "(2,061)", "(4,268)"],
   ["Repayment of lease liabilities", "(2,974)", "(1,489)", "(1,486)", "(2,971)"],
   ["Operating free cash flow", "11,333", "4,032", "4,100", "11,401"],
+  ["Minorities' share of profit", "(344)", "(217)", "(322)", "(449)"],
+  ["Free cash flow after minorities", "10,989", "3,815", "3,778", "10,952"],
   ["Dividends paid, Group share", "(6,463)", "", "(3,706)", ""],
   ["LVMH shares acquired, net", "(1,617)", "", "(1,659)", ""],
 ];
@@ -119,7 +121,7 @@ const PRICE = [
   ["EUR 645.00 (31 December 2025)", "319,798", "29.4x", "2.02%", ""],
   ["EUR 484.10 (30 June 2026)", "240,022", "22.1x", "2.69%", ""],
   ["EUR 390.00 (30 September 2026)", "193,366", "17.8x", "3.33%", ""],
-  ["EUR 367.45 (31 December 2026)", "182,186", "16.7x", "3.54%", "6.3% free cash flow yield, 2.7x book."],
+  ["EUR 367.45 (31 December 2026)", "182,186", "16.7x", "3.54%", "6.0% free cash flow yield after minorities, 2.7x book."],
   ["EUR 357.15 (52-week low)", "177,049", "16.3x", "3.64%", ""],
 ];
 
@@ -130,7 +132,7 @@ const QUESTIONS = [
   },
   {
     q: "So is the derating the opportunity or the correct answer?",
-    why: "The honest position is that 29.5x was indefensible and 16.7x is arguable. At the end of 2025 the market was paying €321bn for €10.9bn of profit that had just fallen 13%, which only works if you assume the 2021 to 2023 earnings level returns quickly. It has not. Profit from recurring operations is €17.4bn on a trailing basis against €19.6bn in 2024 and a peak above €21bn, and Asia excluding Japan, 27% of revenue, is still declining. What 16.7x prices is roughly today's earnings continuing, with a 6.3% free cash flow yield and a 3.5% dividend. That is not a distressed price for the best collection of luxury brands in existence, but it is no longer a price that requires heroic assumptions either.",
+    why: "The honest position is that 29.5x was indefensible and 16.7x is arguable. At the end of 2025 the market was paying €321bn for €10.9bn of profit that had just fallen 13%, which only works if you assume the 2021 to 2023 earnings level returns quickly. It has not. Profit from recurring operations is €17.4bn on a trailing basis against €19.6bn in 2024 and a peak above €21bn, and Asia excluding Japan, 27% of revenue, is still declining. What 16.7x prices is roughly today's earnings continuing, with a 6.0% free cash flow yield after minorities and a 3.5% dividend. That is not a distressed price for the best collection of luxury brands in existence, but it is no longer a price that requires heroic assumptions either.",
   },
   {
     q: "How dependent is this on one division?",
@@ -197,7 +199,7 @@ export default function Page() {
         went from €10,878m to €10,877m on a trailing basis, revenue fell 2% with organic growth of 2%, and operating
         free cash flow rose. Nothing in the accounts broke. The multiple did. On 495,811,080 shares the market
         capitalisation is €182,186m, which is 16.7x trailing earnings, 10.9x recurring operating profit before leases,
-        and a 6.3% free cash flow yield.
+        and a 6.0% free cash flow yield after minorities.
       </p>
       <p className="mt-2 text-xs text-muted-foreground">{AS_AT}</p>
 
@@ -319,8 +321,15 @@ export default function Page() {
         <Table
           head={["EUR millions", "FY 2025", "H1 2025", "H1 2026", "Trailing twelve months"]}
           rows={CASH}
-          foot="All period figures are LVMH's own. The trailing twelve month column and the implied full year 2025 lease repayment are mine. The dividend and share purchase rows are for the stated periods only."
+          foot="All period figures are LVMH's own, except free cash flow after minorities, which is my subtraction. The trailing twelve month column and the implied full year 2025 lease repayment are also mine. The dividend and share purchase rows are for the stated periods only."
         />
+        <p>
+          LVMH&apos;s free cash flow is the whole group&apos;s, including the part that belongs to Diageo and the other
+          outside holders. Taking off their €449m share of trailing profit leaves €10,952m for LVMH shareholders, a
+          6.0% yield rather than 6.3%. I use their share of profit rather than the dividends they were actually paid,
+          €175m in the first half, because profit is what they are owed. On this basis first-half free cash flow fell
+          1% instead of rising 2%.
+        </p>
         <p>
           What the company does with the money is worth stating plainly, because it is not aggressive. €6,463m of
           dividends to its own shareholders in 2025 at €13.00 a share, held flat, with a €5.50 interim paid on 3
@@ -460,7 +469,7 @@ export default function Page() {
           At €367.45 the shares are 16.7x trailing earnings, 2.29x trailing revenue, 2.7x the €68,095m of equity
           attributable to shareholders, and 10.9x trailing recurring operating profit on enterprise value including net
           financial debt. Add the leases and the Diageo put to enterprise value and the last figure becomes 12.2x. The
-          free cash flow yield is 6.3% and the dividend yield 3.5%.
+          free cash flow yield is 6.0% after minorities, or 6.3% on the figure LVMH reports, and the dividend yield is 3.5%.
         </p>
         <p>
           For context on what that multiple has been: the same trailing earnings at the April 2023 high of €902.00
@@ -490,7 +499,7 @@ export default function Page() {
           16.7x and the share price fell 43%.
         </p>
         <p>
-          The case for buying is that 16.7x, a 6.3% free cash flow yield and a 3.5% dividend is a reasonable price for
+          The case for buying is that 16.7x, a 6.0% free cash flow yield after minorities and a 3.5% dividend is a reasonable price for
           Louis Vuitton, Dior, Tiffany, Bvlgari, Hennessy, Moet, Sephora and Loro Piana, held by an owner with 50.33%
           of the capital and 66.27% of the votes who has compounded this collection for forty years. The case against
           is concentration and China: 71.3% of the profit comes from one division whose organic revenue is falling, and
@@ -521,7 +530,7 @@ export default function Page() {
           Christian Dior and Agache ownership percentages, the merger and conversion terms and the €426.00 offer price
           and its 95% basis are LVMH&apos;s and Christian Dior&apos;s own figures from the filings above. The trailing
           twelve month columns, the segment share and margin columns, the market capitalisations, all multiples and
-          yields, the combined obligations subtotal, the LVMH shares standing behind one Christian Dior share, the
+          yields, free cash flow after minorities, the combined obligations subtotal, the LVMH shares standing behind one Christian Dior share, the
           implied revalued net assets of €448.42 and the look-through value of €427.23 are my arithmetic on those
           figures. The one-month LVMH average of roughly €383 is my own volume-weighted calculation over the stated
           window from Yahoo data, not the official figure, which will use Euronext volumes. Prices are Yahoo quotes on
